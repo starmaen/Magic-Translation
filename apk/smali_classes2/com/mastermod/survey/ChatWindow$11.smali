@@ -17,11 +17,21 @@
 .end annotation
 
 
-# direct methods
-.method constructor <init>()V
-    .registers 1
+# instance fields
+.field final synthetic val$ctx:Landroid/content/Context;
 
-    .line 439
+.field final synthetic val$toCopy:Ljava/lang/String;
+
+
+# direct methods
+.method constructor <init>(Landroid/content/Context;Ljava/lang/String;)V
+    .registers 3
+
+    .line 491
+    iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$11;->val$ctx:Landroid/content/Context;
+
+    iput-object p2, p0, Lcom/mastermod/survey/ChatWindow$11;->val$toCopy:Ljava/lang/String;
+
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -30,30 +40,54 @@
 
 # virtual methods
 .method public run()V
-    .registers 3
+    .registers 4
 
-    .line 443
+    .line 495
     :try_start_0
-    invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetH()Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
+    iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$11;->val$ctx:Landroid/content/Context;
+
+    const-string v1, "clipboard"
+
+    invoke-virtual {v0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v0
 
-    iget-object v0, v0, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;->scroll:Landroid/widget/ScrollView;
+    check-cast v0, Landroid/content/ClipboardManager;
 
-    const/16 v1, 0x82
+    .line 496
+    const-string v1, "msg"
 
-    invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->fullScroll(I)Z
-    :try_end_b
-    .catchall {:try_start_0 .. :try_end_b} :catchall_c
+    iget-object v2, p0, Lcom/mastermod/survey/ChatWindow$11;->val$toCopy:Ljava/lang/String;
 
-    .line 445
-    goto :goto_d
+    invoke-static {v1, v2}, Landroid/content/ClipData;->newPlainText(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Landroid/content/ClipData;
 
-    .line 444
-    :catchall_c
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/content/ClipboardManager;->setPrimaryClip(Landroid/content/ClipData;)V
+
+    .line 497
+    iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$11;->val$ctx:Landroid/content/Context;
+
+    const-string v1, "\u2705 \u062a\u0645 \u0627\u0644\u0646\u0633\u062e"
+
+    const/4 v2, 0x0
+
+    invoke-static {v0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+    :try_end_21
+    .catchall {:try_start_0 .. :try_end_21} :catchall_22
+
+    .line 499
+    goto :goto_23
+
+    .line 498
+    :catchall_22
     move-exception v0
 
-    .line 446
-    :goto_d
+    .line 500
+    :goto_23
     return-void
 .end method

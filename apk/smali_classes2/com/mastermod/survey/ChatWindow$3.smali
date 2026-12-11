@@ -25,7 +25,7 @@
 .method constructor <init>(Landroid/content/Context;)V
     .registers 2
 
-    .line 161
+    .line 220
     iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$3;->val$ctx:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -36,45 +36,13 @@
 
 # virtual methods
 .method public run()V
-    .registers 4
+    .registers 2
 
-    .line 164
-    invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetHISTORY()Ljava/util/List;
-
-    move-result-object v0
-
-    invoke-interface {v0}, Ljava/util/List;->clear()V
-
-    .line 165
-    invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetH()Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_16
-
-    .line 166
-    invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetH()Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
-
-    move-result-object v0
-
-    iget-object v0, v0, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;->messages:Landroid/widget/LinearLayout;
-
-    invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
-
-    .line 168
-    :cond_16
+    .line 223
     iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$3;->val$ctx:Landroid/content/Context;
 
-    const-string v1, "\ud83d\uddd1 \u062a\u0645 \u0645\u0633\u062d \u0627\u0644\u0645\u062d\u0627\u062f\u062b\u0629"
+    invoke-static {v0}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$smcopyConversation(Landroid/content/Context;)V
 
-    const/4 v2, 0x0
-
-    invoke-static {v0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
-
-    .line 169
+    .line 224
     return-void
 .end method

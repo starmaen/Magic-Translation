@@ -3,12 +3,12 @@
 .source "ChatWindow.java"
 
 # interfaces
-.implements Lkotlin/jvm/functions/Function2;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/mastermod/survey/ChatWindow;->stream(Landroid/content/Context;Ljava/lang/String;Z)V
+    value = Lcom/mastermod/survey/ChatWindow;->addBubble(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -16,41 +16,12 @@
     name = null
 .end annotation
 
-.annotation system Ldalvik/annotation/Signature;
-    value = {
-        "Ljava/lang/Object;",
-        "Lkotlin/jvm/functions/Function2<",
-        "Ljava/lang/String;",
-        "Ljava/lang/Object;",
-        "Lkotlin/Unit;",
-        ">;"
-    }
-.end annotation
-
-
-# instance fields
-.field final synthetic val$answer:Ljava/lang/StringBuilder;
-
-.field final synthetic val$bubble:Landroid/widget/TextView;
-
-.field final synthetic val$gen:I
-
-.field final synthetic val$newTurn:Z
-
 
 # direct methods
-.method constructor <init>(ILandroid/widget/TextView;Ljava/lang/StringBuilder;Z)V
-    .registers 5
+.method constructor <init>()V
+    .registers 1
 
-    .line 523
-    iput p1, p0, Lcom/mastermod/survey/ChatWindow$13;->val$gen:I
-
-    iput-object p2, p0, Lcom/mastermod/survey/ChatWindow$13;->val$bubble:Landroid/widget/TextView;
-
-    iput-object p3, p0, Lcom/mastermod/survey/ChatWindow$13;->val$answer:Ljava/lang/StringBuilder;
-
-    iput-boolean p4, p0, Lcom/mastermod/survey/ChatWindow$13;->val$newTurn:Z
-
+    .line 521
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -58,31 +29,31 @@
 
 
 # virtual methods
-.method public bridge synthetic invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+.method public run()V
     .registers 3
 
-    .line 523
-    check-cast p1, Ljava/lang/String;
+    .line 525
+    :try_start_0
+    invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetH()Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
 
-    invoke-virtual {p0, p1, p2}, Lcom/mastermod/survey/ChatWindow$13;->invoke(Ljava/lang/String;Ljava/lang/Object;)Lkotlin/Unit;
+    move-result-object v0
 
-    move-result-object p1
+    iget-object v0, v0, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;->scroll:Landroid/widget/ScrollView;
 
-    return-object p1
-.end method
+    const/16 v1, 0x82
 
-.method public invoke(Ljava/lang/String;Ljava/lang/Object;)Lkotlin/Unit;
-    .registers 4
+    invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->fullScroll(I)Z
+    :try_end_b
+    .catchall {:try_start_0 .. :try_end_b} :catchall_c
+
+    .line 527
+    goto :goto_d
 
     .line 526
-    new-instance v0, Lcom/mastermod/survey/ChatWindow$13$1;
+    :catchall_c
+    move-exception v0
 
-    invoke-direct {v0, p0, p2, p1}, Lcom/mastermod/survey/ChatWindow$13$1;-><init>(Lcom/mastermod/survey/ChatWindow$13;Ljava/lang/Object;Ljava/lang/String;)V
-
-    invoke-static {v0}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$smpost(Ljava/lang/Runnable;)V
-
-    .line 555
-    sget-object p1, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
-
-    return-object p1
+    .line 528
+    :goto_d
+    return-void
 .end method

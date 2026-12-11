@@ -17,11 +17,17 @@
 .end annotation
 
 
-# direct methods
-.method constructor <init>()V
-    .registers 1
+# instance fields
+.field final synthetic val$ctx:Landroid/content/Context;
 
-    .line 174
+
+# direct methods
+.method constructor <init>(Landroid/content/Context;)V
+    .registers 2
+
+    .line 229
+    iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$4;->val$ctx:Landroid/content/Context;
+
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -30,20 +36,45 @@
 
 # virtual methods
 .method public run()V
-    .registers 2
+    .registers 4
 
-    .line 177
-    invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetgeneration()I
+    .line 232
+    invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetHISTORY()Ljava/util/List;
 
-    move-result v0
+    move-result-object v0
 
-    add-int/lit8 v0, v0, 0x1
+    invoke-interface {v0}, Ljava/util/List;->clear()V
 
-    invoke-static {v0}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfputgeneration(I)V
+    .line 233
+    invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetH()Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
 
-    .line 178
-    invoke-static {}, Lcom/mastermod/survey/ChatWindow;->hide()V
+    move-result-object v0
 
-    .line 179
+    if-eqz v0, :cond_16
+
+    .line 234
+    invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetH()Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
+
+    move-result-object v0
+
+    iget-object v0, v0, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;->messages:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
+
+    .line 236
+    :cond_16
+    iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$4;->val$ctx:Landroid/content/Context;
+
+    const-string v1, "\ud83d\uddd1 \u062a\u0645 \u0645\u0633\u062d \u0627\u0644\u0645\u062d\u0627\u062f\u062b\u0629"
+
+    const/4 v2, 0x0
+
+    invoke-static {v0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+
+    .line 237
     return-void
 .end method

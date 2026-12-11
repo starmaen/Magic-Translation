@@ -62,6 +62,68 @@ public final class ChatWindow {
     private ChatWindow() {
     }
 
+    interface InsetSink {
+        void onBottom(int bottomPx);
+    }
+
+    /** true physical screen size incl. system bars (API 17 getRealSize via reflection). */
+    private static int[] realSize(android.view.WindowManager wm) {
+        android.graphics.Point pt = new android.graphics.Point();
+        try {
+            java.lang.reflect.Method m =
+                    android.view.Display.class.getMethod("getRealSize", android.graphics.Point.class);
+            m.invoke(wm.getDefaultDisplay(), pt);
+        } catch (Throwable t) {
+            try {
+                android.util.DisplayMetrics dm = new android.util.DisplayMetrics();
+                wm.getDefaultDisplay().getMetrics(dm);
+                pt.x = dm.widthPixels;
+                pt.y = dm.heightPixels;
+            } catch (Throwable ignored) {
+            }
+        }
+        return new int[]{pt.x, pt.y};
+    }
+
+    /** keyboard/system-bar bottom inset watcher (View.OnApplyWindowInsetsListener via reflection). */
+    private static void watchInsets(View root, final InsetSink sink) {
+        try {
+            final Class<?> iface = Class.forName("android.view.View$OnApplyWindowInsetsListener");
+            Object proxy = java.lang.reflect.Proxy.newProxyInstance(
+                    iface.getClassLoader(), new Class<?>[]{iface},
+                    new java.lang.reflect.InvocationHandler() {
+                        @Override
+                        public Object invoke(Object p, java.lang.reflect.Method mm, Object[] args) {
+                            try {
+                                if (args != null && args.length == 2 && args[1] != null
+                                        && "onApplyWindowInsets".equals(mm.getName())) {
+                                    Object insets = args[1];
+                                    Object val = insets.getClass()
+                                            .getMethod("getSystemWindowInsetBottom")
+                                            .invoke(insets);
+                                    sink.onBottom((Integer) val);
+                                }
+                            } catch (Throwable ignored) {
+                            }
+                            return args != null && args.length == 2 ? args[1] : null;
+                        }
+                    });
+            View.class.getMethod("setOnApplyWindowInsetsListener", iface).invoke(root, proxy);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static int resId(Context c, String name, int fallback) {
+        try {
+            int id = c.getResources().getIdentifier(name, "dimen", "android");
+            if (id > 0) {
+                return c.getResources().getDimensionPixelSize(id);
+            }
+        } catch (Throwable ignored) {
+        }
+        return fallback;
+    }
+
     private static int dp(Context c, float d) {
         return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, d,
                 c.getResources().getDisplayMetrics());
@@ -111,10 +173,16 @@ public final class ChatWindow {
                 return;
             }
 
-            final int screenW = ctx.getResources().getDisplayMetrics().widthPixels;
-            final int screenH = ctx.getResources().getDisplayMetrics().heightPixels;
-            final int topMargin = dp(ctx, 14);
-            final int bottomMargin = dp(ctx, 14);
+            // true physical screen (incl. status + nav bars) — reflection-safe
+            final int[] realSz = realSize(wm);
+            final int screenW = realSz[0];
+            final int screenH = realSz[1];
+            final int statusH = resId(ctx, "status_bar_height", dp(ctx, 28));
+            final int navH = Math.max(resId(ctx, "navigation_bar_height", 0),
+                    screenH - ctx.getResources().getDisplayMetrics().heightPixels);
+            final int topMargin = statusH + dp(ctx, 4);   // tiny gap under the clock
+            final int tinyGap = dp(ctx, 4);               // tiny gap above keyboard/nav
+            final int bottomMargin = navH + tinyGap;
 
             final LinearLayout root = new LinearLayout(ctx);
             root.setOrientation(LinearLayout.VERTICAL);
@@ -250,29 +318,53 @@ public final class ChatWindow {
             wm.addView(root, params);
             H = holder;
 
-            // ---------- fit the VISIBLE screen area (input bar never hides behind nav bar) ----------
-            final int[] baseHeight = new int[]{params.height};
-            root.post(new Runnable() {
+            // ---------- layered keyboard/screen tracking (input bar ALWAYS visible) ----------
+            final int baseHeight = screenH - topMargin - bottomMargin;
+
+            // one place that resizes the window: bottomLimit = what covers the bottom
+            // (keyboard height when typing, else the nav bar) — tiny gap above it
+            final Runnable[] applyBottom = new Runnable[1];
+            final int[] lastBottom = new int[]{bottomMargin};
+            applyBottom[0] = new Runnable() {
                 @Override
                 public void run() {
                     try {
-                        Rect v = new Rect();
-                        root.getWindowVisibleDisplayFrame(v);
-                        if (v.bottom > dp(ctx, 200)) {
-                            params.height = v.bottom - topMargin - dp(ctx, 6);
-                            baseHeight[0] = params.height;
-                            wm.updateViewLayout(root, params);
+                        if (H == null || H.root != root) {
+                            return;
                         }
+                        int limit = lastBottom[0];
+                        params.gravity = Gravity.TOP | Gravity.START;
+                        params.x = 0;
+                        params.y = topMargin;
+                        params.width = screenW;
+                        params.height = Math.max(dp(ctx, 180), screenH - topMargin - limit - tinyGap);
+                        wm.updateViewLayout(root, params);
                     } catch (Throwable ignored) {
                     }
                 }
+            };
+
+            // layer 1 (primary): window insets via reflection — reliable for overlay windows
+            watchInsets(root, new InsetSink() {
+                @Override
+                public void onBottom(int bottomPx) {
+                    lastBottom[0] = Math.max(navH, bottomPx);
+                    applyBottom[0].run();
+                    scroll.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            try {
+                                scroll.fullScroll(View.FOCUS_DOWN);
+                            } catch (Throwable ignored) {
+                            }
+                        }
+                    });
+                }
             });
 
-            // ---------- keyboard follow ----------
+            // layer 2 (fallback): visible display frame
             root.getViewTreeObserver().addOnGlobalLayoutListener(
                     new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
-                        private boolean kbOpen = false;
-
                         @Override
                         public void onGlobalLayout() {
                             try {
@@ -281,27 +373,17 @@ public final class ChatWindow {
                                 }
                                 Rect visible = new Rect();
                                 root.getWindowVisibleDisplayFrame(visible);
-                                int kbHeight = screenH - visible.bottom;
-                                boolean open = kbHeight > screenH / 6;
-                                if (open && !kbOpen) {
-                                    kbOpen = true;
-                                    params.height = Math.max(dp(ctx, 200),
-                                            visible.bottom - topMargin - dp(ctx, 6));
-                                    wm.updateViewLayout(root, params);
-                                    scroll.post(new Runnable() {
-                                        @Override
-                                        public void run() {
-                                            try {
-                                                scroll.fullScroll(View.FOCUS_DOWN);
-                                            } catch (Throwable ignored) {
-                                            }
-                                        }
-                                    });
-                                } else if (!open && kbOpen) {
-                                    kbOpen = false;
-                                    params.height = baseHeight[0];
-                                    wm.updateViewLayout(root, params);
+                                if (visible.bottom <= dp(ctx, 200)) {
+                                    return;
                                 }
+                                int guess = screenH - visible.bottom;
+                                if (guess > navH + dp(ctx, 50)) {
+                                    // clearly a keyboard
+                                    lastBottom[0] = guess;
+                                } else {
+                                    lastBottom[0] = navH;
+                                }
+                                applyBottom[0].run();
                             } catch (Throwable ignored) {
                             }
                         }

@@ -3,7 +3,7 @@
 .source "ChatWindow.java"
 
 # interfaces
-.implements Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
@@ -18,11 +18,9 @@
 
 
 # instance fields
-.field private kbOpen:Z
-
-.field final synthetic val$baseHeight:[I
-
 .field final synthetic val$ctx:Landroid/content/Context;
+
+.field final synthetic val$lastBottom:[I
 
 .field final synthetic val$params:Landroid/view/WindowManager$LayoutParams;
 
@@ -30,7 +28,9 @@
 
 .field final synthetic val$screenH:I
 
-.field final synthetic val$scroll:Landroid/widget/ScrollView;
+.field final synthetic val$screenW:I
+
+.field final synthetic val$tinyGap:I
 
 .field final synthetic val$topMargin:I
 
@@ -38,48 +38,45 @@
 
 
 # direct methods
-.method constructor <init>(Landroid/widget/LinearLayout;ILandroid/view/WindowManager$LayoutParams;Landroid/content/Context;ILandroid/view/WindowManager;Landroid/widget/ScrollView;[I)V
-    .registers 9
+.method constructor <init>(Landroid/widget/LinearLayout;[ILandroid/view/WindowManager$LayoutParams;IILandroid/content/Context;IILandroid/view/WindowManager;)V
+    .registers 10
 
-    .line 273
+    .line 328
     iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$6;->val$root:Landroid/widget/LinearLayout;
 
-    iput p2, p0, Lcom/mastermod/survey/ChatWindow$6;->val$screenH:I
+    iput-object p2, p0, Lcom/mastermod/survey/ChatWindow$6;->val$lastBottom:[I
 
     iput-object p3, p0, Lcom/mastermod/survey/ChatWindow$6;->val$params:Landroid/view/WindowManager$LayoutParams;
 
-    iput-object p4, p0, Lcom/mastermod/survey/ChatWindow$6;->val$ctx:Landroid/content/Context;
+    iput p4, p0, Lcom/mastermod/survey/ChatWindow$6;->val$topMargin:I
 
-    iput p5, p0, Lcom/mastermod/survey/ChatWindow$6;->val$topMargin:I
+    iput p5, p0, Lcom/mastermod/survey/ChatWindow$6;->val$screenW:I
 
-    iput-object p6, p0, Lcom/mastermod/survey/ChatWindow$6;->val$wm:Landroid/view/WindowManager;
+    iput-object p6, p0, Lcom/mastermod/survey/ChatWindow$6;->val$ctx:Landroid/content/Context;
 
-    iput-object p7, p0, Lcom/mastermod/survey/ChatWindow$6;->val$scroll:Landroid/widget/ScrollView;
+    iput p7, p0, Lcom/mastermod/survey/ChatWindow$6;->val$screenH:I
 
-    iput-object p8, p0, Lcom/mastermod/survey/ChatWindow$6;->val$baseHeight:[I
+    iput p8, p0, Lcom/mastermod/survey/ChatWindow$6;->val$tinyGap:I
+
+    iput-object p9, p0, Lcom/mastermod/survey/ChatWindow$6;->val$wm:Landroid/view/WindowManager;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    .line 274
-    const/4 p1, 0x0
-
-    iput-boolean p1, p0, Lcom/mastermod/survey/ChatWindow$6;->kbOpen:Z
 
     return-void
 .end method
 
 
 # virtual methods
-.method public onGlobalLayout()V
+.method public run()V
     .registers 6
 
-    .line 279
+    .line 332
     :try_start_0
     invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetH()Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
 
     move-result-object v0
 
-    if-eqz v0, :cond_80
+    if-eqz v0, :cond_50
 
     invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetH()Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
 
@@ -89,93 +86,74 @@
 
     iget-object v1, p0, Lcom/mastermod/survey/ChatWindow$6;->val$root:Landroid/widget/LinearLayout;
 
-    if-eq v0, v1, :cond_12
+    if-eq v0, v1, :cond_11
 
-    goto/16 :goto_80
+    goto :goto_50
 
-    .line 282
-    :cond_12
-    new-instance v0, Landroid/graphics/Rect;
+    .line 335
+    :cond_11
+    iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$6;->val$lastBottom:[I
 
-    invoke-direct {v0}, Landroid/graphics/Rect;-><init>()V
+    const/4 v1, 0x0
 
-    .line 283
-    iget-object v1, p0, Lcom/mastermod/survey/ChatWindow$6;->val$root:Landroid/widget/LinearLayout;
+    aget v0, v0, v1
 
-    invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->getWindowVisibleDisplayFrame(Landroid/graphics/Rect;)V
+    .line 336
+    iget-object v2, p0, Lcom/mastermod/survey/ChatWindow$6;->val$params:Landroid/view/WindowManager$LayoutParams;
 
-    .line 284
-    iget v1, p0, Lcom/mastermod/survey/ChatWindow$6;->val$screenH:I
+    const v3, 0x800033
 
-    iget v2, v0, Landroid/graphics/Rect;->bottom:I
+    iput v3, v2, Landroid/view/WindowManager$LayoutParams;->gravity:I
 
-    sub-int/2addr v1, v2
+    .line 337
+    iget-object v2, p0, Lcom/mastermod/survey/ChatWindow$6;->val$params:Landroid/view/WindowManager$LayoutParams;
 
-    .line 285
-    iget v2, p0, Lcom/mastermod/survey/ChatWindow$6;->val$screenH:I
+    iput v1, v2, Landroid/view/WindowManager$LayoutParams;->x:I
 
-    div-int/lit8 v2, v2, 0x6
+    .line 338
+    iget-object v1, p0, Lcom/mastermod/survey/ChatWindow$6;->val$params:Landroid/view/WindowManager$LayoutParams;
 
-    const/4 v3, 0x1
+    iget v2, p0, Lcom/mastermod/survey/ChatWindow$6;->val$topMargin:I
 
-    const/4 v4, 0x0
+    iput v2, v1, Landroid/view/WindowManager$LayoutParams;->y:I
 
-    if-le v1, v2, :cond_2b
+    .line 339
+    iget-object v1, p0, Lcom/mastermod/survey/ChatWindow$6;->val$params:Landroid/view/WindowManager$LayoutParams;
 
-    move v1, v3
+    iget v2, p0, Lcom/mastermod/survey/ChatWindow$6;->val$screenW:I
 
-    goto :goto_2c
+    iput v2, v1, Landroid/view/WindowManager$LayoutParams;->width:I
 
-    :cond_2b
-    move v1, v4
-
-    .line 286
-    :goto_2c
-    if-eqz v1, :cond_66
-
-    iget-boolean v2, p0, Lcom/mastermod/survey/ChatWindow$6;->kbOpen:Z
-
-    if-nez v2, :cond_66
-
-    .line 287
-    iput-boolean v3, p0, Lcom/mastermod/survey/ChatWindow$6;->kbOpen:Z
-
-    .line 288
+    .line 340
     iget-object v1, p0, Lcom/mastermod/survey/ChatWindow$6;->val$params:Landroid/view/WindowManager$LayoutParams;
 
     iget-object v2, p0, Lcom/mastermod/survey/ChatWindow$6;->val$ctx:Landroid/content/Context;
 
-    const/high16 v3, 0x43480000    # 200.0f
+    const/high16 v3, 0x43340000    # 180.0f
 
     invoke-static {v2, v3}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$smdp(Landroid/content/Context;F)I
 
     move-result v2
 
-    iget v0, v0, Landroid/graphics/Rect;->bottom:I
+    iget v3, p0, Lcom/mastermod/survey/ChatWindow$6;->val$screenH:I
 
-    iget v3, p0, Lcom/mastermod/survey/ChatWindow$6;->val$topMargin:I
+    iget v4, p0, Lcom/mastermod/survey/ChatWindow$6;->val$topMargin:I
 
-    sub-int/2addr v0, v3
+    sub-int/2addr v3, v4
 
-    iget-object v3, p0, Lcom/mastermod/survey/ChatWindow$6;->val$ctx:Landroid/content/Context;
+    sub-int/2addr v3, v0
 
-    .line 289
-    const/high16 v4, 0x40c00000    # 6.0f
+    iget v0, p0, Lcom/mastermod/survey/ChatWindow$6;->val$tinyGap:I
 
-    invoke-static {v3, v4}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$smdp(Landroid/content/Context;F)I
+    sub-int/2addr v3, v0
 
-    move-result v3
-
-    sub-int/2addr v0, v3
-
-    .line 288
-    invoke-static {v2, v0}, Ljava/lang/Math;->max(II)I
+    invoke-static {v2, v3}, Ljava/lang/Math;->max(II)I
 
     move-result v0
 
     iput v0, v1, Landroid/view/WindowManager$LayoutParams;->height:I
 
-    .line 290
+    .line 341
     iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$6;->val$wm:Landroid/view/WindowManager;
 
     iget-object v1, p0, Lcom/mastermod/survey/ChatWindow$6;->val$root:Landroid/widget/LinearLayout;
@@ -183,64 +161,22 @@
     iget-object v2, p0, Lcom/mastermod/survey/ChatWindow$6;->val$params:Landroid/view/WindowManager$LayoutParams;
 
     invoke-interface {v0, v1, v2}, Landroid/view/WindowManager;->updateViewLayout(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    :try_end_4f
+    .catchall {:try_start_0 .. :try_end_4f} :catchall_51
 
-    .line 291
-    iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$6;->val$scroll:Landroid/widget/ScrollView;
+    .line 343
+    goto :goto_52
 
-    new-instance v1, Lcom/mastermod/survey/ChatWindow$6$1;
-
-    invoke-direct {v1, p0}, Lcom/mastermod/survey/ChatWindow$6$1;-><init>(Lcom/mastermod/survey/ChatWindow$6;)V
-
-    invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->post(Ljava/lang/Runnable;)Z
-
-    goto :goto_7f
-
-    .line 300
-    :cond_66
-    if-nez v1, :cond_7f
-
-    iget-boolean v0, p0, Lcom/mastermod/survey/ChatWindow$6;->kbOpen:Z
-
-    if-eqz v0, :cond_7f
-
-    .line 301
-    iput-boolean v4, p0, Lcom/mastermod/survey/ChatWindow$6;->kbOpen:Z
-
-    .line 302
-    iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$6;->val$params:Landroid/view/WindowManager$LayoutParams;
-
-    iget-object v1, p0, Lcom/mastermod/survey/ChatWindow$6;->val$baseHeight:[I
-
-    aget v1, v1, v4
-
-    iput v1, v0, Landroid/view/WindowManager$LayoutParams;->height:I
-
-    .line 303
-    iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$6;->val$wm:Landroid/view/WindowManager;
-
-    iget-object v1, p0, Lcom/mastermod/survey/ChatWindow$6;->val$root:Landroid/widget/LinearLayout;
-
-    iget-object v2, p0, Lcom/mastermod/survey/ChatWindow$6;->val$params:Landroid/view/WindowManager$LayoutParams;
-
-    invoke-interface {v0, v1, v2}, Landroid/view/WindowManager;->updateViewLayout(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-    :try_end_7f
-    .catchall {:try_start_0 .. :try_end_7f} :catchall_81
-
-    .line 306
-    :cond_7f
-    :goto_7f
-    goto :goto_82
-
-    .line 280
-    :cond_80
-    :goto_80
+    .line 333
+    :cond_50
+    :goto_50
     return-void
 
-    .line 305
-    :catchall_81
+    .line 342
+    :catchall_51
     move-exception v0
 
-    .line 307
-    :goto_82
+    .line 344
+    :goto_52
     return-void
 .end method
