@@ -2271,7 +2271,7 @@
 
     check-cast v1, Landroid/content/Context;
 
-    const-class v2, Lcom/mastermod/survey/AccountActivity;
+    const-class v2, Lcom/mastermod/survey/ProfileActivity;
 
     invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
