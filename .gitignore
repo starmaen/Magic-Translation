@@ -1,0 +1,10 @@
+tools/
+*.apk
+apk/build/
+apk/dist/
+gemini/tools/
+gemini/classes/
+gemini/dex_out/
+gemini/smali_out/
+gemini/*.jar
+.DS_Store

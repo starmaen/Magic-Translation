@@ -1,0 +1,410 @@
+package com.mastermod.survey;
+
+import android.app.Activity;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Bundle;
+import android.text.InputType;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import okhttp3.Request;
+import okhttp3.RequestBody;
+import okhttp3.Response;
+import okhttp3.ResponseBody;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+/**
+ * Magic Translation — Gemini settings screen.
+ * - Change the API key manually + live verification ("real binding" test).
+ * - Pick a model manually or automatic mode.
+ * - Green/red status indicator: green = model connected.
+ */
+public final class GeminiSettings extends Activity {
+
+    private EditText keyInput;
+    private TextView statusText;
+    private View statusDot;
+    private RadioGroup modelGroup;
+
+    private static final int GREEN = 0xFF16A34A;
+    private static final int RED = 0xFFDC2626;
+    private static final int YELLOW = 0xFFF59E0B;
+    private static final int GRAY = 0xFF64748B;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        try {
+            buildUi();
+            runTest();
+        } catch (Throwable t) {
+            Toast.makeText(this, "خطأ في الإعدادات: " + t, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private int dp(float d) {
+        return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, d,
+                getResources().getDisplayMetrics());
+    }
+
+    private TextView label(String txt, float sp, int color, boolean bold) {
+        TextView t = new TextView(this);
+        t.setText(txt);
+        t.setTextSize(sp);
+        t.setTextColor(color);
+        if (bold) {
+            t.setTypeface(Typeface.DEFAULT_BOLD);
+        }
+        return t;
+    }
+
+    private void buildUi() {
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(0xFF0B1220);
+        root.setPadding(dp(20), dp(24), dp(20), dp(24));
+
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.addView(root, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        // ---- title ----
+        TextView title = label("🌍  Magic Translation", 22, 0xFF22D3EE, true);
+        title.setGravity(Gravity.CENTER);
+        root.addView(title);
+        TextView sub = label("إعدادات الذكاء الاصطناعي", 13, 0xFF94A3B8, false);
+        sub.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        subLp.bottomMargin = dp(18);
+        root.addView(sub, subLp);
+
+        // ---- API key section ----
+        root.addView(label("مفتاح Gemini API", 15, 0xFFE2E8F0, true));
+        keyInput = new EditText(this);
+        keyInput.setSingleLine(true);
+        keyInput.setTextColor(0xFFE2E8F0);
+        keyInput.setHintTextColor(0xFF475569);
+        keyInput.setHint("الصق المفتاح هنا (AIza... أو AQ....)");
+        keyInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+        keyInput.setText(GeminiChat.currentKey());
+        keyInput.setTextSize(13);
+        GradientDrawable fieldBg = new GradientDrawable();
+        fieldBg.setColor(0xFF1E293B);
+        fieldBg.setCornerRadius(dp(12));
+        fieldBg.setStroke(dp(1), 0xFF334155);
+        keyInput.setBackground(fieldBg);
+        keyInput.setPadding(dp(14), dp(12), dp(14), dp(12));
+        LinearLayout.LayoutParams keyLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        keyLp.topMargin = dp(8);
+        keyLp.bottomMargin = dp(12);
+        root.addView(keyInput, keyLp);
+
+        // ---- status card (green/red indicator) ----
+        LinearLayout statusCard = new LinearLayout(this);
+        statusCard.setOrientation(LinearLayout.HORIZONTAL);
+        statusCard.setGravity(Gravity.CENTER_VERTICAL);
+        statusCard.setPadding(dp(14), dp(12), dp(14), dp(12));
+        GradientDrawable cardBg = new GradientDrawable();
+        cardBg.setColor(0xFF111C2E);
+        cardBg.setCornerRadius(dp(14));
+        cardBg.setStroke(dp(1), 0xFF24344E);
+        statusCard.setBackground(cardBg);
+
+        statusDot = new View(this);
+        LinearLayout.LayoutParams dotLp = new LinearLayout.LayoutParams(dp(18), dp(18));
+        dotLp.rightMargin = dp(10);
+        setDot(GRAY);
+        statusCard.addView(statusDot, dotLp);
+
+        statusText = label("⚪ لم يتم الفحص بعد", 13, 0xFFCBD5E1, false);
+        statusCard.addView(statusText, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        cardLp.bottomMargin = dp(14);
+        root.addView(statusCard, cardLp);
+
+        // ---- buttons row ----
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+
+        Button testBtn = new Button(this);
+        testBtn.setText("🔌  اختبار الاتصال");
+        styleButton(testBtn, 0xFF0EA5E9);
+        testBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                runTest();
+            }
+        });
+        LinearLayout.LayoutParams b1 = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        b1.rightMargin = dp(6);
+        row.addView(testBtn, b1);
+
+        Button saveBtn = new Button(this);
+        saveBtn.setText("💾  حفظ");
+        styleButton(saveBtn, 0xFF16A34A);
+        saveBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                saveNow();
+                Toast.makeText(GeminiSettings.this, "✅ تم الحفظ", Toast.LENGTH_SHORT).show();
+            }
+        });
+        LinearLayout.LayoutParams b2 = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        b2.leftMargin = dp(6);
+        row.addView(saveBtn, b2);
+
+        LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        rowLp.bottomMargin = dp(20);
+        root.addView(row, rowLp);
+
+        // ---- model section ----
+        root.addView(label("النموذج", 15, 0xFFE2E8F0, true));
+        TextView modelHint = label("اختيار يدوي أو وضع تلقائي (fallback chain)", 11, 0xFF64748B, false);
+        LinearLayout.LayoutParams mhLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        mhLp.bottomMargin = dp(8);
+        root.addView(modelHint, mhLp);
+
+        modelGroup = new RadioGroup(this);
+        modelGroup.setOrientation(RadioGroup.VERTICAL);
+
+        String current = GeminiChat.prefModel;
+        RadioButton auto = makeRadio("⚙️  تلقائي — يختار الأسرع ويقوم بالتبديل عند الخطأ (موصى به)");
+        auto.setChecked("auto".equals(current) || current.length() == 0);
+        modelGroup.addView(auto);
+
+        for (int i = 0; i < GeminiChat.MODELS.length; i++) {
+            String name = GeminiChat.MODELS[i];
+            RadioButton rb = makeRadio(name);
+            rb.setChecked(name.equals(current));
+            modelGroup.addView(rb);
+        }
+
+        LinearLayout.LayoutParams gLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        gLp.bottomMargin = dp(20);
+        root.addView(modelGroup, gLp);
+
+        // ---- partial translation (lens) ----
+        root.addView(label("الترجمة الجزئية", 15, 0xFFE2E8F0, true));
+        TextView lensHint = label("عدسة صغيرة تمرّرها فوق النص المراد ترجمته فقط — وتظهر أيضًا كخيار ✂️ داخل شريط الكرة العائمة", 11, 0xFF64748B, false);
+        LinearLayout.LayoutParams lhLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lhLp.bottomMargin = dp(8);
+        root.addView(lensHint, lhLp);
+        Button lensBtn = new Button(this);
+        lensBtn.setText("✂️  فتح العدسة الآن");
+        styleButton(lensBtn, 0xFF22C55E);
+        lensBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                LensOverlay.show(GeminiSettings.this);
+            }
+        });
+        LinearLayout.LayoutParams lensLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lensLp.bottomMargin = dp(20);
+        root.addView(lensBtn, lensLp);
+
+        // ---- footer ----
+        TextView foot = label("المفتاح والاختيار يُحفظان داخل الجهاز فقط.\n"
+                + "للأوامر داخل الشات: /نماذج — /موديل رقم — /تلقائي", 11, 0xFF64748B, false);
+        root.addView(foot);
+
+        setContentView(scroll);
+    }
+
+    private void styleButton(Button b, int color) {
+        b.setTextColor(0xFFFFFFFF);
+        b.setTextSize(13);
+        b.setAllCaps(false);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(color);
+        bg.setCornerRadius(dp(12));
+        b.setBackground(bg);
+        b.setPadding(dp(8), dp(12), dp(8), dp(12));
+    }
+
+    private RadioButton makeRadio(String txt) {
+        RadioButton rb = new RadioButton(this);
+        rb.setText(txt);
+        rb.setTextColor(0xFFE2E8F0);
+        rb.setTextSize(12.5f);
+        rb.setPadding(dp(6), dp(10), dp(6), dp(10));
+        return rb;
+    }
+
+    private void setDot(int color) {
+        GradientDrawable d = new GradientDrawable();
+        d.setShape(GradientDrawable.OVAL);
+        d.setColor(color);
+        statusDot.setBackground(d);
+    }
+
+    private void setStatus(final int dotColor, final String msg, final int textColor) {
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                setDot(dotColor);
+                statusText.setText(msg);
+                statusText.setTextColor(textColor);
+            }
+        });
+    }
+
+    private String chosenModel() {
+        int id = modelGroup.getCheckedRadioButtonId();
+        if (id <= 0) {
+            return "auto";
+        }
+        RadioButton rb = (RadioButton) findViewById(id);
+        CharSequence txt = rb.getText();
+        String s = txt == null ? "auto" : txt.toString().trim();
+        return s.startsWith("⚙️") || s.length() == 0 ? "auto" : s;
+    }
+
+    private void saveNow() {
+        String k = keyInput.getText().toString().trim();
+        GeminiChat.applyKey(k);
+        GeminiChat.applyModel(chosenModel());
+    }
+
+    // ---------------- live connection test (green indicator) ----------------
+
+    private void runTest() {
+        final String key = keyInput.getText().toString().trim();
+        final String chosen = chosenModel();
+        setStatus(YELLOW, "🟡  جارٍ اختبار الاتصال ...", 0xFFFDE68A);
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                String keyMsg;
+                int keyDot;
+                int keyTxt;
+                int code = pingModelsList(key.length() > 0 ? key : GeminiChat.currentKey());
+                if (code == 200) {
+                    keyDot = GREEN;
+                    keyTxt = 0xFF86EFAC;
+                    keyMsg = "🟢  المفتاح موثّق ✅ — جارٍ فحص النموذج ...";
+                } else if (code == 401 || code == 403) {
+                    setStatus(RED, "🔴  المفتاح غير صالح (" + code + ") — تحقق منه", 0xFFFCA5A5);
+                    return;
+                } else if (code == 429) {
+                    keyDot = YELLOW;
+                    keyTxt = 0xFFFDE68A;
+                    keyMsg = "🟠  الحصة مستنفدة (429) — المفتاح مقبول";
+                } else {
+                    setStatus(RED, "🔴  تعذّر الاتصال بالخادم (" + code + ")", 0xFFFCA5A5);
+                    return;
+                }
+
+                // model test: manual → that model, auto → fastest chain start
+                String testModel = "auto".equals(chosen) ? GeminiChat.MODELS[0] : chosen;
+                final int mCode = pingModel(key.length() > 0 ? key : GeminiChat.currentKey(), testModel);
+
+                final String msg;
+                final int dot;
+                final int txtColor;
+                if (mCode == 200) {
+                    if (keyDot == GREEN) {
+                        dot = GREEN;
+                        msg = "🟢  متصل — النموذج يعمل: " + testModel;
+                        txtColor = 0xFF86EFAC;
+                    } else {
+                        dot = keyDot;
+                        msg = keyMsg + " — النموذج: " + testModel;
+                        txtColor = keyTxt;
+                    }
+                } else {
+                    dot = keyDot == GREEN ? YELLOW : keyDot;
+                    msg = "🟡  المفتاح يعمل لكن النموذج لا يستجيب ("
+                            + testModel + " → " + mCode + ")";
+                    txtColor = 0xFFFDE68A;
+                }
+
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        setStatus(dot, msg, txtColor);
+                        if (dot == GREEN) {
+                            // real binding verified → persist automatically
+                            saveNow();
+                            Toast.makeText(GeminiSettings.this,
+                                    "✅ تم التحقق من الربط — تم الحفظ", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                });
+            }
+        }).start();
+    }
+
+    private int pingModelsList(String key) {
+        try {
+            Request request = new Request.Builder()
+                    .url("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1&key=" + key)
+                    .get()
+                    .build();
+            Response r = GeminiChat.CLIENT.newCall(request).execute();
+            try {
+                return r.code();
+            } finally {
+                r.close();
+            }
+        } catch (Throwable t) {
+            return 0;
+        }
+    }
+
+    private int pingModel(String key, String model) {
+        try {
+            JSONObject part = new JSONObject();
+            part.put("text", "مرحبا");
+            JSONArray parts = new JSONArray();
+            parts.put(part);
+            JSONObject msg = new JSONObject();
+            msg.put("role", "user");
+            msg.put("parts", parts);
+            JSONArray contents = new JSONArray();
+            contents.put(msg);
+            JSONObject body = new JSONObject();
+            body.put("contents", contents);
+
+            Request request = new Request.Builder()
+                    .url("https://generativelanguage.googleapis.com/v1beta/models/"
+                            + model + ":generateContent?key=" + key)
+                    .post(RequestBody.Companion.create(body.toString(), GeminiChat.JSON_TYPE))
+                    .build();
+            Response r = GeminiChat.CLIENT.newCall(request).execute();
+            try {
+                return r.code();
+            } finally {
+                r.close();
+            }
+        } catch (Throwable t) {
+            return 0;
+        }
+    }
+}
