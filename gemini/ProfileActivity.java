@@ -116,6 +116,44 @@ public final class ProfileActivity extends Activity {
         cardLp.bottomMargin = dp(18);
         root.addView(card, cardLp);
 
+        // ---- app control: settings + chat ----
+        Button settings = new Button(this);
+        settings.setText("⚙️  الإعدادات والمنصات");
+        styleButton(settings, 0xFF7C3AED);
+        LinearLayout.LayoutParams sLp = new LinearLayout.LayoutParams(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+        sLp.bottomMargin = dp(10);
+        root.addView(settings, sLp);
+        settings.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                try {
+                    startActivity(new Intent(ProfileActivity.this,
+                            Class.forName("com.mastermod.survey.GeminiSettings")));
+                } catch (Throwable ignored) {
+                }
+            }
+        });
+
+        Button chat = new Button(this);
+        chat.setText("💬  محادثة الذكاء الاصطناعي");
+        styleButton(chat, 0xFF3B82F6);
+        LinearLayout.LayoutParams cLp = new LinearLayout.LayoutParams(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+        cLp.bottomMargin = dp(10);
+        root.addView(chat, cLp);
+        chat.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                try {
+                    ChatWindow.show(ProfileActivity.this);
+                } catch (Throwable ignored) {
+                }
+            }
+        });
+
         // ---- Google ----
         Button google = new Button(this);
         google.setText("🔗  تسجيل الدخول بحساب Google — ربط تلقائي");

@@ -287,100 +287,174 @@
     invoke-direct {v1, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
 
     .line 121
-    const-string v4, "\ud83d\udd17  \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644 \u0628\u062d\u0633\u0627\u0628 Google \u2014 \u0631\u0628\u0637 \u062a\u0644\u0642\u0627\u0626\u064a"
+    const-string v4, "\u2699\ufe0f  \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0648\u0627\u0644\u0645\u0646\u0635\u0627\u062a"
 
     invoke-virtual {v1, v4}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
     .line 122
-    const v4, -0xda9c15
+    const v4, -0x83c513
 
     invoke-direct {p0, v1, v4}, Lcom/mastermod/survey/ProfileActivity;->styleButton(Landroid/widget/Button;I)V
 
     .line 123
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v4, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 126
+    invoke-direct {p0, v10}, Lcom/mastermod/survey/ProfileActivity;->dp(F)I
+
+    move-result v9
+
+    iput v9, v4, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    .line 127
+    invoke-virtual {v0, v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 128
     new-instance v4, Lcom/mastermod/survey/ProfileActivity$1;
 
     invoke-direct {v4, p0}, Lcom/mastermod/survey/ProfileActivity$1;-><init>(Lcom/mastermod/survey/ProfileActivity;)V
 
     invoke-virtual {v1, v4}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 129
+    .line 139
+    new-instance v1, Landroid/widget/Button;
+
+    invoke-direct {v1, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
+
+    .line 140
+    const-string v4, "\ud83d\udcac  \u0645\u062d\u0627\u062f\u062b\u0629 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a"
+
+    invoke-virtual {v1, v4}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+
+    .line 141
+    const v4, -0xc47d0a
+
+    invoke-direct {p0, v1, v4}, Lcom/mastermod/survey/ProfileActivity;->styleButton(Landroid/widget/Button;I)V
+
+    .line 142
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v4, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 132
+    .line 145
     invoke-direct {p0, v10}, Lcom/mastermod/survey/ProfileActivity;->dp(F)I
 
     move-result v9
 
     iput v9, v4, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
-    .line 133
+    .line 146
     invoke-virtual {v0, v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 136
-    new-instance v1, Landroid/widget/Button;
-
-    invoke-direct {v1, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
-
-    .line 137
-    const-string v4, "\u270f\ufe0f  \u0627\u0644\u062f\u062e\u0648\u0644 \u0623\u0648 \u0627\u0644\u062a\u0633\u062c\u064a\u0644 \u0628\u0627\u0644\u0628\u0631\u064a\u062f \u0648\u0627\u0644\u0631\u0642\u0645 \u0627\u0644\u0633\u0631\u064a"
-
-    invoke-virtual {v1, v4}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
-
-    .line 138
-    const v4, -0xf15a17
-
-    invoke-direct {p0, v1, v4}, Lcom/mastermod/survey/ProfileActivity;->styleButton(Landroid/widget/Button;I)V
-
-    .line 139
+    .line 147
     new-instance v4, Lcom/mastermod/survey/ProfileActivity$2;
 
     invoke-direct {v4, p0}, Lcom/mastermod/survey/ProfileActivity$2;-><init>(Lcom/mastermod/survey/ProfileActivity;)V
 
     invoke-virtual {v1, v4}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 149
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v4, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 152
-    invoke-direct {p0, v10}, Lcom/mastermod/survey/ProfileActivity;->dp(F)I
-
-    move-result v9
-
-    iput v9, v4, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
-
-    .line 153
-    invoke-virtual {v0, v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 156
+    .line 158
     new-instance v1, Landroid/widget/Button;
 
     invoke-direct {v1, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
 
-    .line 157
-    const-string v4, "\ud83d\udeaa  \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062e\u0631\u0648\u062c"
+    .line 159
+    const-string v4, "\ud83d\udd17  \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644 \u0628\u062d\u0633\u0627\u0628 Google \u2014 \u0631\u0628\u0637 \u062a\u0644\u0642\u0627\u0626\u064a"
 
     invoke-virtual {v1, v4}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    .line 158
-    const v4, -0x23d9da
+    .line 160
+    const v4, -0xda9c15
 
     invoke-direct {p0, v1, v4}, Lcom/mastermod/survey/ProfileActivity;->styleButton(Landroid/widget/Button;I)V
 
-    .line 159
+    .line 161
     new-instance v4, Lcom/mastermod/survey/ProfileActivity$3;
 
     invoke-direct {v4, p0}, Lcom/mastermod/survey/ProfileActivity$3;-><init>(Lcom/mastermod/survey/ProfileActivity;)V
 
     invoke-virtual {v1, v4}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    .line 167
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v4, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 170
+    invoke-direct {p0, v10}, Lcom/mastermod/survey/ProfileActivity;->dp(F)I
+
+    move-result v9
+
+    iput v9, v4, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    .line 171
+    invoke-virtual {v0, v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
     .line 174
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    new-instance v1, Landroid/widget/Button;
+
+    invoke-direct {v1, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
+
+    .line 175
+    const-string v4, "\u270f\ufe0f  \u0627\u0644\u062f\u062e\u0648\u0644 \u0623\u0648 \u0627\u0644\u062a\u0633\u062c\u064a\u0644 \u0628\u0627\u0644\u0628\u0631\u064a\u062f \u0648\u0627\u0644\u0631\u0642\u0645 \u0627\u0644\u0633\u0631\u064a"
+
+    invoke-virtual {v1, v4}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
     .line 176
+    const v4, -0xf15a17
+
+    invoke-direct {p0, v1, v4}, Lcom/mastermod/survey/ProfileActivity;->styleButton(Landroid/widget/Button;I)V
+
+    .line 177
+    new-instance v4, Lcom/mastermod/survey/ProfileActivity$4;
+
+    invoke-direct {v4, p0}, Lcom/mastermod/survey/ProfileActivity$4;-><init>(Lcom/mastermod/survey/ProfileActivity;)V
+
+    invoke-virtual {v1, v4}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 187
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v4, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 190
+    invoke-direct {p0, v10}, Lcom/mastermod/survey/ProfileActivity;->dp(F)I
+
+    move-result v9
+
+    iput v9, v4, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    .line 191
+    invoke-virtual {v0, v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 194
+    new-instance v1, Landroid/widget/Button;
+
+    invoke-direct {v1, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
+
+    .line 195
+    const-string v4, "\ud83d\udeaa  \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062e\u0631\u0648\u062c"
+
+    invoke-virtual {v1, v4}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+
+    .line 196
+    const v4, -0x23d9da
+
+    invoke-direct {p0, v1, v4}, Lcom/mastermod/survey/ProfileActivity;->styleButton(Landroid/widget/Button;I)V
+
+    .line 197
+    new-instance v4, Lcom/mastermod/survey/ProfileActivity$5;
+
+    invoke-direct {v4, p0}, Lcom/mastermod/survey/ProfileActivity$5;-><init>(Lcom/mastermod/survey/ProfileActivity;)V
+
+    invoke-virtual {v1, v4}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 212
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 214
     const/high16 v1, 0x41300000    # 11.0f
 
     const v4, -0x9b8b75
@@ -391,31 +465,31 @@
 
     move-result-object v1
 
-    .line 177
+    .line 215
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 178
+    .line 216
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v2, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 181
+    .line 219
     invoke-direct {p0, v7}, Lcom/mastermod/survey/ProfileActivity;->dp(F)I
 
     move-result v4
 
     iput v4, v2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 182
+    .line 220
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 184
+    .line 222
     invoke-virtual {p0, v3}, Lcom/mastermod/survey/ProfileActivity;->setContentView(Landroid/view/View;)V
 
-    .line 185
+    .line 223
     invoke-direct {p0}, Lcom/mastermod/survey/ProfileActivity;->refresh()V
 
-    .line 186
+    .line 224
     return-void
 .end method
 
@@ -479,12 +553,12 @@
 .method private pickGoogle()V
     .registers 15
 
-    .line 222
+    .line 260
     const-string v0, "com.google"
 
     const-string v1, "newChooseAccountIntent"
 
-    .line 224
+    .line 262
     const/4 v2, 0x5
 
     const/4 v3, 0x4
@@ -540,7 +614,7 @@
 
     move-result-object v10
 
-    .line 227
+    .line 265
     new-array v11, v11, [Ljava/lang/Object;
 
     aput-object v9, v11, v7
@@ -569,14 +643,14 @@
     :try_end_4b
     .catchall {:try_start_c .. :try_end_4b} :catchall_4c
 
-    .line 235
+    .line 273
     goto :goto_86
 
-    .line 229
+    .line 267
     :catchall_4c
     move-exception v10
 
-    .line 230
+    .line 268
     :try_start_4d
     const-class v10, Landroid/accounts/AccountManager;
 
@@ -610,7 +684,7 @@
 
     move-result-object v1
 
-    .line 233
+    .line 271
     new-array v6, v6, [Ljava/lang/Object;
 
     aput-object v9, v6, v7
@@ -637,19 +711,19 @@
 
     check-cast v10, Landroid/content/Intent;
 
-    .line 236
+    .line 274
     :goto_86
     if-eqz v10, :cond_8e
 
-    .line 237
+    .line 275
     const/16 v0, 0x1e20
 
     invoke-virtual {p0, v10, v0}, Lcom/mastermod/survey/ProfileActivity;->startActivityForResult(Landroid/content/Intent;I)V
 
-    .line 238
+    .line 276
     return-void
 
-    .line 240
+    .line 278
     :cond_8e
     const-string v0, "\u062a\u0639\u0630\u0651\u0631 \u0641\u062a\u062d \u0627\u062e\u062a\u064a\u0627\u0631 \u062d\u0633\u0627\u0628 Google"
 
@@ -661,24 +735,24 @@
     :try_end_97
     .catchall {:try_start_4d .. :try_end_97} :catchall_98
 
-    .line 245
+    .line 283
     goto :goto_a2
 
-    .line 241
+    .line 279
     :catchall_98
     move-exception v0
 
-    .line 242
+    .line 280
     const-string v0, "\u0644\u0627 \u064a\u0648\u062c\u062f \u062d\u0633\u0627\u0628 Google \u0639\u0644\u0649 \u0627\u0644\u062c\u0647\u0627\u0632 \u2014 \u0627\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0628\u0631\u064a\u062f \u0623\u0648 \u0627\u0644\u062f\u062e\u0648\u0644 \u0643\u0636\u064a\u0641"
 
     invoke-static {p0, v0, v8}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
     move-result-object v0
 
-    .line 244
+    .line 282
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 246
+    .line 284
     :goto_a2
     return-void
 .end method
@@ -686,23 +760,23 @@
 .method private refresh()V
     .registers 6
 
-    .line 190
+    .line 228
     :try_start_0
     invoke-static {}, Lcom/mastermod/survey/LoginManager;->isLoggedIn()Z
 
     move-result v0
 
-    .line 191
+    .line 229
     invoke-static {}, Lcom/mastermod/survey/LoginManager;->getType()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 192
+    .line 230
     invoke-static {}, Lcom/mastermod/survey/LoginManager;->getEmail()Ljava/lang/String;
 
     move-result-object v2
 
-    .line 193
+    .line 231
     const v3, -0xe95cb6
 
     if-eqz v0, :cond_35
@@ -715,10 +789,10 @@
 
     if-eqz v4, :cond_35
 
-    .line 194
+    .line 232
     invoke-direct {p0, v3}, Lcom/mastermod/survey/ProfileActivity;->setDot(I)V
 
-    .line 195
+    .line 233
     iget-object v0, p0, Lcom/mastermod/survey/ProfileActivity;->statusText:Landroid/widget/TextView;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -743,7 +817,7 @@
 
     goto :goto_78
 
-    .line 196
+    .line 234
     :cond_35
     if-eqz v0, :cond_4d
 
@@ -755,12 +829,12 @@
 
     if-eqz v1, :cond_4d
 
-    .line 197
+    .line 235
     const v0, -0xa61f5
 
     invoke-direct {p0, v0}, Lcom/mastermod/survey/ProfileActivity;->setDot(I)V
 
-    .line 198
+    .line 236
     iget-object v0, p0, Lcom/mastermod/survey/ProfileActivity;->statusText:Landroid/widget/TextView;
 
     const-string v1, "\ud83d\udfe1  \u062a\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0643\u0636\u064a\u0641"
@@ -769,14 +843,14 @@
 
     goto :goto_78
 
-    .line 199
+    .line 237
     :cond_4d
     if-eqz v0, :cond_6b
 
-    .line 200
+    .line 238
     invoke-direct {p0, v3}, Lcom/mastermod/survey/ProfileActivity;->setDot(I)V
 
-    .line 201
+    .line 239
     iget-object v0, p0, Lcom/mastermod/survey/ProfileActivity;->statusText:Landroid/widget/TextView;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -801,13 +875,13 @@
 
     goto :goto_78
 
-    .line 203
+    .line 241
     :cond_6b
     const v0, -0x9b8b75
 
     invoke-direct {p0, v0}, Lcom/mastermod/survey/ProfileActivity;->setDot(I)V
 
-    .line 204
+    .line 242
     iget-object v0, p0, Lcom/mastermod/survey/ProfileActivity;->statusText:Landroid/widget/TextView;
 
     const-string v1, "\u26aa  \u063a\u064a\u0631 \u0645\u0633\u062c\u0644 \u2014 \u0627\u062e\u062a\u0631 \u0637\u0631\u064a\u0642\u0629 \u0627\u0644\u062f\u062e\u0648\u0644"
@@ -816,15 +890,15 @@
     :try_end_78
     .catchall {:try_start_0 .. :try_end_78} :catchall_79
 
-    .line 207
+    .line 245
     :goto_78
     goto :goto_7a
 
-    .line 206
+    .line 244
     :catchall_79
     move-exception v0
 
-    .line 208
+    .line 246
     :goto_7a
     return-void
 .end method
@@ -832,35 +906,35 @@
 .method private setDot(I)V
     .registers 4
 
-    .line 212
+    .line 250
     :try_start_0
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 213
+    .line 251
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 214
+    .line 252
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 215
+    .line 253
     iget-object p1, p0, Lcom/mastermod/survey/ProfileActivity;->statusDot:Landroid/widget/TextView;
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
     :try_end_11
     .catchall {:try_start_0 .. :try_end_11} :catchall_12
 
-    .line 217
+    .line 255
     goto :goto_13
 
-    .line 216
+    .line 254
     :catchall_12
     move-exception p1
 
-    .line 218
+    .line 256
     :goto_13
     return-void
 .end method
@@ -937,10 +1011,10 @@
 .method protected onActivityResult(IILandroid/content/Intent;)V
     .registers 5
 
-    .line 250
+    .line 288
     invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onActivityResult(IILandroid/content/Intent;)V
 
-    .line 251
+    .line 289
     const/16 v0, 0x1e20
 
     if-ne p1, v0, :cond_2c
@@ -951,14 +1025,14 @@
 
     if-eqz p3, :cond_2c
 
-    .line 252
+    .line 290
     const-string p1, "authAccount"
 
     invoke-virtual {p3, p1}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 253
+    .line 291
     if-eqz p1, :cond_2c
 
     invoke-virtual {p1}, Ljava/lang/String;->length()I
@@ -967,12 +1041,12 @@
 
     if-lez p2, :cond_2c
 
-    .line 254
+    .line 292
     const-string p2, "google"
 
     invoke-static {p2, p1}, Lcom/mastermod/survey/LoginManager;->login(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 255
+    .line 293
     const-string p1, "\u2705 \u062a\u0645 \u0627\u0644\u0631\u0628\u0637 \u0628\u062d\u0633\u0627\u0628 Google"
 
     const/4 p2, 0x0
@@ -983,10 +1057,10 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 256
+    .line 294
     invoke-direct {p0}, Lcom/mastermod/survey/ProfileActivity;->refresh()V
 
-    .line 259
+    .line 297
     :cond_2c
     return-void
 .end method

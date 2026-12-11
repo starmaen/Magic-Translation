@@ -21,67 +21,8 @@ public final class SettingsLauncher implements View.OnClickListener {
     }
 
     public static void attach(Activity a) {
-        try {
-            View content = a.findViewById(android.R.id.content);
-            if (!(content instanceof ViewGroup)) {
-                return;
-            }
-            ViewGroup g = (ViewGroup) content;
-            for (int i = 0; i < g.getChildCount(); i++) {
-                Object tag = g.getChildAt(i).getTag();
-                if ("gemini_settings_btn".equals(tag)) {
-                    return;
-                }
-            }
-            Button b = new Button(a);
-            b.setTag("gemini_settings_btn");
-            b.setText("⚙️  إعدادات Gemini");
-            b.setTextSize(13);
-            b.setAllCaps(false);
-            b.setTextColor(Color.WHITE);
-            GradientDrawable bg = new GradientDrawable();
-            bg.setColor(0xE6111C2E);
-            bg.setCornerRadius(22);
-            bg.setStroke(dp(a, 1), 0xFF22D3EE);
-            b.setBackground(bg);
-            b.setOnClickListener(new SettingsLauncher(a));
-
-            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                    Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
-            lp.bottomMargin = dp(a, 72);
-            g.addView(b, lp);
-
-            // second floating button: providers hub
-            Button pb = new Button(a);
-            pb.setTag("gemini_providers_btn");
-            pb.setText("🔌  المزودون");
-            pb.setTextSize(13);
-            pb.setAllCaps(false);
-            pb.setTextColor(Color.WHITE);
-            GradientDrawable pbg = new GradientDrawable();
-            pbg.setColor(0xE6111C2E);
-            pbg.setCornerRadius(22);
-            pbg.setStroke(dp(a, 1), 0xFF16A34A);
-            pb.setBackground(pbg);
-            pb.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    try {
-                        a.startActivity(new Intent(a, ProvidersActivity.class));
-                    } catch (Throwable ignored) {
-                    }
-                }
-            });
-            FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                    Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
-            plp.bottomMargin = dp(a, 130);
-            g.addView(pb, plp);
-        } catch (Throwable ignored) {
-        }
+        // v8.1: main screen kept clean — Gemini/providers controls live
+        // inside the ball menu and account page (after login).
     }
 
     /** Injects a "providers" button at the top of an Activity's content (e.g. GeminiSettings). */

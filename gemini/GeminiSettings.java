@@ -231,6 +231,30 @@ public final class GeminiSettings extends Activity {
         lensLp.bottomMargin = dp(20);
         root.addView(lensBtn, lensLp);
 
+        // ---- AI chat window ----
+        root.addView(label("المحادثة الذكية", 15, 0xFFE2E8F0, true));
+        TextView chatHint = label("نافذة دردشة كاملة مع النموذج المفعّل — أسئلة عامة وترجمات مستقلة", 11, 0xFF64748B, false);
+        LinearLayout.LayoutParams chLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        chLp.bottomMargin = dp(8);
+        root.addView(chatHint, chLp);
+        Button chatBtn = new Button(this);
+        chatBtn.setText("💬  فتح محادثة الذكاء الاصطناعي");
+        styleButton(chatBtn, 0xFF3B82F6);
+        chatBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                try {
+                    ChatWindow.show(GeminiSettings.this);
+                } catch (Throwable ignored) {
+                }
+            }
+        });
+        LinearLayout.LayoutParams cbLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        cbLp.bottomMargin = dp(20);
+        root.addView(chatBtn, cbLp);
+
         // ---- footer ----
         TextView foot = label("المفتاح والاختيار يُحفظان داخل الجهاز فقط.\n"
                 + "للأوامر داخل الشات: /نماذج — /موديل رقم — /تلقائي\n"

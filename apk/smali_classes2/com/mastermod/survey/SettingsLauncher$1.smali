@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/mastermod/survey/SettingsLauncher;->attach(Landroid/app/Activity;)V
+    value = Lcom/mastermod/survey/SettingsLauncher;->injectProvidersButton(Landroid/app/Activity;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -25,7 +25,7 @@
 .method constructor <init>(Landroid/app/Activity;)V
     .registers 2
 
-    .line 68
+    .line 66
     iput-object p1, p0, Lcom/mastermod/survey/SettingsLauncher$1;->val$a:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 5
 
-    .line 72
+    .line 70
     :try_start_0
     iget-object p1, p0, Lcom/mastermod/survey/SettingsLauncher$1;->val$a:Landroid/app/Activity;
 
@@ -54,14 +54,14 @@
     :try_end_e
     .catchall {:try_start_0 .. :try_end_e} :catchall_f
 
-    .line 74
+    .line 72
     goto :goto_10
 
-    .line 73
+    .line 71
     :catchall_f
     move-exception p1
 
-    .line 75
+    .line 73
     :goto_10
     return-void
 .end method
