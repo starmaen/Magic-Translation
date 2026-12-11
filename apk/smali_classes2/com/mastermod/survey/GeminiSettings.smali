@@ -840,28 +840,31 @@
     invoke-virtual {v0, v4}, Lcom/mastermod/survey/GeminiSettings;->setContentView(Landroid/view/View;)V
 
     .line 238
+    invoke-static/range {p0 .. p0}, Lcom/mastermod/survey/SettingsLauncher;->injectProvidersButton(Landroid/app/Activity;)V
+
+    .line 239
     return-void
 .end method
 
 .method private chosenModel()Ljava/lang/String;
     .registers 4
 
-    .line 279
+    .line 280
     iget-object v0, p0, Lcom/mastermod/survey/GeminiSettings;->modelGroup:Landroid/widget/RadioGroup;
 
     invoke-virtual {v0}, Landroid/widget/RadioGroup;->getCheckedRadioButtonId()I
 
     move-result v0
 
-    .line 280
+    .line 281
     const-string v1, "auto"
 
     if-gtz v0, :cond_b
 
-    .line 281
+    .line 282
     return-object v1
 
-    .line 283
+    .line 284
     :cond_b
     invoke-virtual {p0, v0}, Lcom/mastermod/survey/GeminiSettings;->findViewById(I)Landroid/view/View;
 
@@ -869,12 +872,12 @@
 
     check-cast v0, Landroid/widget/RadioButton;
 
-    .line 284
+    .line 285
     invoke-virtual {v0}, Landroid/widget/RadioButton;->getText()Ljava/lang/CharSequence;
 
     move-result-object v0
 
-    .line 285
+    .line 286
     if-nez v0, :cond_19
 
     move-object v0, v1
@@ -890,7 +893,7 @@
 
     move-result-object v0
 
-    .line 286
+    .line 287
     :goto_21
     const-string v2, "\u2699\ufe0f"
 
@@ -976,25 +979,25 @@
 .method private makeRadio(Ljava/lang/String;)Landroid/widget/RadioButton;
     .registers 6
 
-    .line 252
+    .line 253
     new-instance v0, Landroid/widget/RadioButton;
 
     invoke-direct {v0, p0}, Landroid/widget/RadioButton;-><init>(Landroid/content/Context;)V
 
-    .line 253
+    .line 254
     invoke-virtual {v0, p1}, Landroid/widget/RadioButton;->setText(Ljava/lang/CharSequence;)V
 
-    .line 254
+    .line 255
     const p1, -0x1d1710
 
     invoke-virtual {v0, p1}, Landroid/widget/RadioButton;->setTextColor(I)V
 
-    .line 255
+    .line 256
     const/high16 p1, 0x41480000    # 12.5f
 
     invoke-virtual {v0, p1}, Landroid/widget/RadioButton;->setTextSize(F)V
 
-    .line 256
+    .line 257
     const/high16 p1, 0x40c00000    # 6.0f
 
     invoke-direct {p0, p1}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
@@ -1017,70 +1020,70 @@
 
     invoke-virtual {v0, v1, v3, p1, v2}, Landroid/widget/RadioButton;->setPadding(IIII)V
 
-    .line 257
+    .line 258
     return-object v0
 .end method
 
 .method private pingModel(Ljava/lang/String;Ljava/lang/String;)I
     .registers 7
 
-    .line 383
+    .line 384
     :try_start_0
     new-instance v0, Lorg/json/JSONObject;
 
     invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
 
-    .line 384
+    .line 385
     const-string v1, "text"
 
     const-string v2, "\u0645\u0631\u062d\u0628\u0627"
 
     invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 385
+    .line 386
     new-instance v1, Lorg/json/JSONArray;
 
     invoke-direct {v1}, Lorg/json/JSONArray;-><init>()V
 
-    .line 386
+    .line 387
     invoke-virtual {v1, v0}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    .line 387
+    .line 388
     new-instance v0, Lorg/json/JSONObject;
 
     invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
 
-    .line 388
+    .line 389
     const-string v2, "role"
 
     const-string v3, "user"
 
     invoke-virtual {v0, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 389
+    .line 390
     const-string v2, "parts"
 
     invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 390
+    .line 391
     new-instance v1, Lorg/json/JSONArray;
 
     invoke-direct {v1}, Lorg/json/JSONArray;-><init>()V
 
-    .line 391
+    .line 392
     invoke-virtual {v1, v0}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    .line 392
+    .line 393
     new-instance v0, Lorg/json/JSONObject;
 
     invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
 
-    .line 393
+    .line 394
     const-string v2, "contents"
 
     invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 395
+    .line 396
     new-instance v1, Lokhttp3/Request$Builder;
 
     invoke-direct {v1}, Lokhttp3/Request$Builder;-><init>()V
@@ -1113,14 +1116,14 @@
 
     move-result-object p1
 
-    .line 396
+    .line 397
     invoke-virtual {v1, p1}, Lokhttp3/Request$Builder;->url(Ljava/lang/String;)Lokhttp3/Request$Builder;
 
     move-result-object p1
 
     sget-object p2, Lokhttp3/RequestBody;->Companion:Lokhttp3/RequestBody$Companion;
 
-    .line 398
+    .line 399
     invoke-virtual {v0}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
 
     move-result-object v0
@@ -1135,12 +1138,12 @@
 
     move-result-object p1
 
-    .line 399
+    .line 400
     invoke-virtual {p1}, Lokhttp3/Request$Builder;->build()Lokhttp3/Request;
 
     move-result-object p1
 
-    .line 400
+    .line 401
     sget-object p2, Lcom/mastermod/survey/GeminiChat;->CLIENT:Lokhttp3/OkHttpClient;
 
     invoke-virtual {p2, p1}, Lokhttp3/OkHttpClient;->newCall(Lokhttp3/Request;)Lokhttp3/Call;
@@ -1153,7 +1156,7 @@
     :try_end_7b
     .catchall {:try_start_0 .. :try_end_7b} :catchall_88
 
-    .line 402
+    .line 403
     :try_start_7b
     invoke-virtual {p1}, Lokhttp3/Response;->code()I
 
@@ -1161,29 +1164,29 @@
     :try_end_7f
     .catchall {:try_start_7b .. :try_end_7f} :catchall_83
 
-    .line 404
+    .line 405
     :try_start_7f
     invoke-virtual {p1}, Lokhttp3/Response;->close()V
 
-    .line 402
+    .line 403
     return p2
 
-    .line 404
+    .line 405
     :catchall_83
     move-exception p2
 
     invoke-virtual {p1}, Lokhttp3/Response;->close()V
 
-    .line 405
+    .line 406
     throw p2
     :try_end_88
     .catchall {:try_start_7f .. :try_end_88} :catchall_88
 
-    .line 406
+    .line 407
     :catchall_88
     move-exception p1
 
-    .line 407
+    .line 408
     const/4 p1, 0x0
 
     return p1
@@ -1192,7 +1195,7 @@
 .method private pingModelsList(Ljava/lang/String;)I
     .registers 5
 
-    .line 366
+    .line 367
     :try_start_0
     new-instance v0, Lokhttp3/Request$Builder;
 
@@ -1216,22 +1219,22 @@
 
     move-result-object p1
 
-    .line 367
+    .line 368
     invoke-virtual {v0, p1}, Lokhttp3/Request$Builder;->url(Ljava/lang/String;)Lokhttp3/Request$Builder;
 
     move-result-object p1
 
-    .line 368
+    .line 369
     invoke-virtual {p1}, Lokhttp3/Request$Builder;->get()Lokhttp3/Request$Builder;
 
     move-result-object p1
 
-    .line 369
+    .line 370
     invoke-virtual {p1}, Lokhttp3/Request$Builder;->build()Lokhttp3/Request;
 
     move-result-object p1
 
-    .line 370
+    .line 371
     sget-object v0, Lcom/mastermod/survey/GeminiChat;->CLIENT:Lokhttp3/OkHttpClient;
 
     invoke-virtual {v0, p1}, Lokhttp3/OkHttpClient;->newCall(Lokhttp3/Request;)Lokhttp3/Call;
@@ -1244,7 +1247,7 @@
     :try_end_2e
     .catchall {:try_start_0 .. :try_end_2e} :catchall_3b
 
-    .line 372
+    .line 373
     :try_start_2e
     invoke-virtual {p1}, Lokhttp3/Response;->code()I
 
@@ -1252,29 +1255,29 @@
     :try_end_32
     .catchall {:try_start_2e .. :try_end_32} :catchall_36
 
-    .line 374
+    .line 375
     :try_start_32
     invoke-virtual {p1}, Lokhttp3/Response;->close()V
 
-    .line 372
+    .line 373
     return v0
 
-    .line 374
+    .line 375
     :catchall_36
     move-exception v0
 
     invoke-virtual {p1}, Lokhttp3/Response;->close()V
 
-    .line 375
+    .line 376
     throw v0
     :try_end_3b
     .catchall {:try_start_32 .. :try_end_3b} :catchall_3b
 
-    .line 376
+    .line 377
     :catchall_3b
     move-exception p1
 
-    .line 377
+    .line 378
     const/4 p1, 0x0
 
     return p1
@@ -1283,7 +1286,7 @@
 .method private runTest()V
     .registers 6
 
-    .line 298
+    .line 299
     iget-object v0, p0, Lcom/mastermod/survey/GeminiSettings;->keyInput:Landroid/widget/EditText;
 
     invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
@@ -1298,12 +1301,12 @@
 
     move-result-object v0
 
-    .line 299
+    .line 300
     invoke-direct {p0}, Lcom/mastermod/survey/GeminiSettings;->chosenModel()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 300
+    .line 301
     const-string v2, "\ud83d\udfe1  \u062c\u0627\u0631\u064d \u0627\u062e\u062a\u0628\u0627\u0631 \u0627\u0644\u0627\u062a\u0635\u0627\u0644 ..."
 
     const v3, -0x21976
@@ -1312,7 +1315,7 @@
 
     invoke-direct {p0, v4, v2, v3}, Lcom/mastermod/survey/GeminiSettings;->setStatus(ILjava/lang/String;I)V
 
-    .line 301
+    .line 302
     new-instance v2, Ljava/lang/Thread;
 
     new-instance v3, Lcom/mastermod/survey/GeminiSettings$5;
@@ -1321,17 +1324,17 @@
 
     invoke-direct {v2, v3}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
 
-    .line 361
+    .line 362
     invoke-virtual {v2}, Ljava/lang/Thread;->start()V
 
-    .line 362
+    .line 363
     return-void
 .end method
 
 .method private saveNow()V
     .registers 2
 
-    .line 290
+    .line 291
     iget-object v0, p0, Lcom/mastermod/survey/GeminiSettings;->keyInput:Landroid/widget/EditText;
 
     invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
@@ -1346,86 +1349,86 @@
 
     move-result-object v0
 
-    .line 291
+    .line 292
     invoke-static {v0}, Lcom/mastermod/survey/GeminiChat;->applyKey(Ljava/lang/String;)V
 
-    .line 292
+    .line 293
     invoke-direct {p0}, Lcom/mastermod/survey/GeminiSettings;->chosenModel()Ljava/lang/String;
 
     move-result-object v0
 
     invoke-static {v0}, Lcom/mastermod/survey/GeminiChat;->applyModel(Ljava/lang/String;)V
 
-    .line 293
+    .line 294
     return-void
 .end method
 
 .method private setDot(I)V
     .registers 4
 
-    .line 261
+    .line 262
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 262
+    .line 263
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 263
+    .line 264
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 264
+    .line 265
     iget-object p1, p0, Lcom/mastermod/survey/GeminiSettings;->statusDot:Landroid/view/View;
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 265
+    .line 266
     return-void
 .end method
 
 .method private setStatus(ILjava/lang/String;I)V
     .registers 5
 
-    .line 268
+    .line 269
     new-instance v0, Lcom/mastermod/survey/GeminiSettings$4;
 
     invoke-direct {v0, p0, p1, p2, p3}, Lcom/mastermod/survey/GeminiSettings$4;-><init>(Lcom/mastermod/survey/GeminiSettings;ILjava/lang/String;I)V
 
     invoke-virtual {p0, v0}, Lcom/mastermod/survey/GeminiSettings;->runOnUiThread(Ljava/lang/Runnable;)V
 
-    .line 276
+    .line 277
     return-void
 .end method
 
 .method private styleButton(Landroid/widget/Button;I)V
     .registers 6
 
-    .line 241
+    .line 242
     const/4 v0, -0x1
 
     invoke-virtual {p1, v0}, Landroid/widget/Button;->setTextColor(I)V
 
-    .line 242
+    .line 243
     const/high16 v0, 0x41500000    # 13.0f
 
     invoke-virtual {p1, v0}, Landroid/widget/Button;->setTextSize(F)V
 
-    .line 243
+    .line 244
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Landroid/widget/Button;->setAllCaps(Z)V
 
-    .line 244
+    .line 245
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 245
+    .line 246
     invoke-virtual {v0, p2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 246
+    .line 247
     const/high16 p2, 0x41400000    # 12.0f
 
     invoke-direct {p0, p2}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
@@ -1436,10 +1439,10 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 247
+    .line 248
     invoke-virtual {p1, v0}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 248
+    .line 249
     const/high16 v0, 0x41000000    # 8.0f
 
     invoke-direct {p0, v0}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
@@ -1460,7 +1463,7 @@
 
     invoke-virtual {p1, v1, v2, v0, p2}, Landroid/widget/Button;->setPadding(IIII)V
 
-    .line 249
+    .line 250
     return-void
 .end method
 

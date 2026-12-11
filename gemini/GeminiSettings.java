@@ -235,6 +235,7 @@ public final class GeminiSettings extends Activity {
         root.addView(foot);
 
         setContentView(scroll);
+        SettingsLauncher.injectProvidersButton(this);
     }
 
     private void styleButton(Button b, int color) {

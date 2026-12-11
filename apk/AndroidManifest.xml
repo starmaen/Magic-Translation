@@ -18,6 +18,7 @@
         <activity android:exported="false" android:label="الإعدادات" android:name="com.mastermod.survey.GeminiSettings" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
         <activity android:exported="false" android:label="الدخول" android:name="com.mastermod.survey.LoginGateActivity" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
         <activity android:exported="false" android:label="حسابي الشخصي" android:name="com.mastermod.survey.ProfileActivity" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
+        <activity android:exported="false" android:label="المزودون" android:name="com.mastermod.survey.ProvidersActivity" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
         <activity android:exported="false" android:name="com.mastermod.survey.PermissionActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
         <activity android:exported="false" android:name="com.mastermod.survey.LoginActivity"/>
         <activity android:exported="false" android:name="com.mastermod.survey.AccountActivity"/>

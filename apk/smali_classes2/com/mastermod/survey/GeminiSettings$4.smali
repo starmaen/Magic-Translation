@@ -31,7 +31,7 @@
 .method constructor <init>(Lcom/mastermod/survey/GeminiSettings;ILjava/lang/String;I)V
     .registers 5
 
-    .line 268
+    .line 269
     iput-object p1, p0, Lcom/mastermod/survey/GeminiSettings$4;->this$0:Lcom/mastermod/survey/GeminiSettings;
 
     iput p2, p0, Lcom/mastermod/survey/GeminiSettings$4;->val$dotColor:I
@@ -50,14 +50,14 @@
 .method public run()V
     .registers 3
 
-    .line 271
+    .line 272
     iget-object v0, p0, Lcom/mastermod/survey/GeminiSettings$4;->this$0:Lcom/mastermod/survey/GeminiSettings;
 
     iget v1, p0, Lcom/mastermod/survey/GeminiSettings$4;->val$dotColor:I
 
     invoke-static {v0, v1}, Lcom/mastermod/survey/GeminiSettings;->-$$Nest$msetDot(Lcom/mastermod/survey/GeminiSettings;I)V
 
-    .line 272
+    .line 273
     iget-object v0, p0, Lcom/mastermod/survey/GeminiSettings$4;->this$0:Lcom/mastermod/survey/GeminiSettings;
 
     invoke-static {v0}, Lcom/mastermod/survey/GeminiSettings;->-$$Nest$fgetstatusText(Lcom/mastermod/survey/GeminiSettings;)Landroid/widget/TextView;
@@ -68,7 +68,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 273
+    .line 274
     iget-object v0, p0, Lcom/mastermod/survey/GeminiSettings$4;->this$0:Lcom/mastermod/survey/GeminiSettings;
 
     invoke-static {v0}, Lcom/mastermod/survey/GeminiSettings;->-$$Nest$fgetstatusText(Lcom/mastermod/survey/GeminiSettings;)Landroid/widget/TextView;
@@ -79,6 +79,6 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 274
+    .line 275
     return-void
 .end method

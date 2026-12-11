@@ -196,6 +196,19 @@ public final class GeminiChat {
     private static void handleCommand(String cmd, Function1<String, Unit> onChunk,
                                       Function2<String, Object, Unit> onDone) {
         String reply;
+        // custom provider aware commands
+        try {
+            if (appCtx != null) {
+                ProviderStore.Provider prov = ProviderStore.getActive(appCtx);
+                if (prov != null && !prov.builtin) {
+                    reply = customCommand(prov, cmd);
+                    onChunk.invoke(reply);
+                    onDone.invoke(reply, null);
+                    return;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
         if (isListCmd(cmd)) {
             StringBuilder sb = new StringBuilder("النماذج — اكتب /موديل رقم أو /تلقائي:\n");
             sb.append("0) تلقائي — fallback chain");
@@ -245,6 +258,75 @@ public final class GeminiChat {
         onDone.invoke(reply, null);
     }
 
+    // ---------------- custom provider commands ----------------
+
+    private static String customCommand(ProviderStore.Provider prov, String cmd) {
+        String c = cmd.trim();
+        if (isListCmd(c)) {
+            List<String> models = new java.util.ArrayList<String>();
+            try {
+                JSONArray arr = new JSONArray(prov.modelsJson == null ? "[]" : prov.modelsJson);
+                for (int i = 0; i < arr.length(); i++) {
+                    models.add(arr.getString(i));
+                }
+            } catch (Throwable ignored) {
+            }
+            StringBuilder sb = new StringBuilder("نماذج المزود «" + prov.name + "» — اكتب /موديل رقم:\n");
+            if (models.isEmpty()) {
+                sb.append("(لم تُجلب النماذج بعد — عدّل المزود من الإعدادات لجلبها)\n");
+                sb.append("النموذج الحالي: ").append(prov.model).append("  ← نشط ⭐");
+                return sb.toString();
+            }
+            for (int i = 0; i < models.size(); i++) {
+                sb.append(i + 1).append(") ").append(models.get(i));
+                if (models.get(i).equals(prov.model)) {
+                    sb.append("  ← نشط ⭐");
+                }
+                sb.append('\n');
+            }
+            return sb.toString();
+        }
+        if (isSwitchCmd(c)) {
+            String arg = c;
+            int sp = arg.indexOf(' ');
+            arg = sp >= 0 ? arg.substring(sp + 1).trim() : "";
+            List<String> models = new java.util.ArrayList<String>();
+            try {
+                JSONArray arr = new JSONArray(prov.modelsJson == null ? "[]" : prov.modelsJson);
+                for (int i = 0; i < arr.length(); i++) {
+                    models.add(arr.getString(i));
+                }
+            } catch (Throwable ignored) {
+            }
+            int idx = -1;
+            try {
+                int n = Integer.parseInt(arg);
+                if (n >= 1 && n <= models.size()) {
+                    idx = n - 1;
+                }
+            } catch (NumberFormatException ignored) {
+            }
+            if (idx < 0) {
+                for (int i = 0; i < models.size(); i++) {
+                    if (models.get(i).equalsIgnoreCase(arg)) {
+                        idx = i;
+                    }
+                }
+            }
+            if (idx >= 0) {
+                prov.model = models.get(idx);
+                if (appCtx != null) {
+                    ProviderStore.save(appCtx, prov);
+                }
+                return "✅ تم التبديل إلى النموذج: " + prov.model + "\n(المزود: " + prov.name + ")";
+            }
+            return "❌ رقم غير صحيح — اكتب /نماذج لعرض قائمة «" + prov.name + "»";
+        }
+        return "المزود النشط: «" + prov.name + "» • " + prov.model
+                + "\nالأوامر: /نماذج — عرض النماذج • /موديل رقم — التبديل"
+                + "\n(للتغيير إلى Google Gemini أو مزود آخر: الإعدادات ← المزودون)";
+    }
+
     // ---------------- request dispatch with fallback ----------------
 
     static Call dispatch(final JSONObject body, final int modelIdx,
@@ -276,6 +358,17 @@ public final class GeminiChat {
             if (trimmed.startsWith("/") || isListCmd(trimmed)) {
                 handleCommand(trimmed, onChunk, onDone);
                 return null;
+            }
+
+            // ---- multi-provider routing: custom provider active? ----
+            try {
+                if (appCtx != null) {
+                    ProviderStore.Provider prov = ProviderStore.getActive(appCtx);
+                    if (prov != null && !prov.builtin) {
+                        return startCustom(prov, history, prompt, image, system, onChunk, onDone);
+                    }
+                }
+            } catch (Throwable ignored) {
             }
 
             JSONArray contents = new JSONArray();
@@ -359,6 +452,159 @@ public final class GeminiChat {
             body.put("generationConfig", genCfg);
 
             return dispatch(body, activeModel, onChunk, onDone);
+        } catch (Throwable t) {
+            fail(onDone, "network");
+            return null;
+        }
+    }
+
+    // ---------------- custom provider path (OpenAI-compatible / Gemini-compatible) ----------------
+
+    private static Call startCustom(ProviderStore.Provider prov, List<?> history, String prompt,
+                                    byte[] image, String system,
+                                    Function1<String, Unit> onChunk,
+                                    Function2<String, Object, Unit> onDone) {
+        try {
+            byte[] effImage = image;
+            if (cropRect != null && image != null && image.length > 0) {
+                effImage = cropJpeg(image, cropRect);
+                cropRect = null;
+            }
+            String effPrompt = prompt;
+            if (overridePrompt != null) {
+                effPrompt = overridePrompt;
+                overridePrompt = null;
+            }
+            if (effPrompt == null || (effPrompt.length() == 0 && effImage != null)) {
+                effPrompt = "اقرأ الشاشة وأجب.";
+            }
+
+            String base = ProviderStore.normalizeBase(prov.baseUrl);
+            String model = prov.model == null ? "" : prov.model.trim();
+            if (model.length() == 0 || prov.apiKey == null || prov.apiKey.length() == 0) {
+                fail(onDone, "nokey");
+                return null;
+            }
+
+            boolean geminiFmt = "gemini".equals(prov.format);
+            JSONObject body;
+            String url;
+            String auth = null;
+
+            if (geminiFmt) {
+                JSONArray contents = new JSONArray();
+                if (history != null) {
+                    int n = history.size();
+                    int from = Math.max(0, n - 24);
+                    for (int i = from; i < n; i++) {
+                        Object item = history.get(i);
+                        if (!(item instanceof kotlin.Pair)) {
+                            continue;
+                        }
+                        kotlin.Pair<?, ?> pair = (kotlin.Pair<?, ?>) item;
+                        String role = String.valueOf(pair.getFirst());
+                        String text = String.valueOf(pair.getSecond());
+                        JSONObject part = new JSONObject();
+                        part.put("text", text);
+                        JSONArray parts = new JSONArray();
+                        parts.put(part);
+                        JSONObject msg = new JSONObject();
+                        msg.put("role", ("model".equals(role) || "assistant".equals(role))
+                                ? "model" : "user");
+                        msg.put("parts", parts);
+                        contents.put(msg);
+                    }
+                }
+                JSONArray userParts = new JSONArray();
+                JSONObject textPart = new JSONObject();
+                textPart.put("text", effPrompt == null ? "" : effPrompt);
+                userParts.put(textPart);
+                if (effImage != null && effImage.length > 0) {
+                    JSONObject inline = new JSONObject();
+                    inline.put("mime_type", "image/jpeg");
+                    inline.put("data", okio.ByteString.of(effImage).base64());
+                    JSONObject imgPart = new JSONObject();
+                    imgPart.put("inline_data", inline);
+                    userParts.put(imgPart);
+                }
+                JSONObject userMsg = new JSONObject();
+                userMsg.put("role", "user");
+                userMsg.put("parts", userParts);
+                contents.put(userMsg);
+
+                body = new JSONObject();
+                if (system != null && system.length() > 0) {
+                    JSONObject sysPart = new JSONObject();
+                    sysPart.put("text", system);
+                    JSONArray sysParts = new JSONArray();
+                    sysParts.put(sysPart);
+                    JSONObject sysInstr = new JSONObject();
+                    sysInstr.put("parts", sysParts);
+                    body.put("systemInstruction", sysInstr);
+                }
+                body.put("contents", contents);
+                JSONObject genCfg = new JSONObject();
+                genCfg.put("maxOutputTokens", 4096);
+                body.put("generationConfig", genCfg);
+                url = base + "/v1beta/models/" + model
+                        + ":streamGenerateContent?alt=sse&key=" + prov.apiKey;
+            } else {
+                // OpenAI-compatible chat completions
+                JSONArray messages = new JSONArray();
+                if (system != null && system.length() > 0) {
+                    messages.put(new JSONObject().put("role", "system").put("content", system));
+                }
+                if (history != null) {
+                    int n = history.size();
+                    int from = Math.max(0, n - 24);
+                    for (int i = from; i < n; i++) {
+                        Object item = history.get(i);
+                        if (!(item instanceof kotlin.Pair)) {
+                            continue;
+                        }
+                        kotlin.Pair<?, ?> pair = (kotlin.Pair<?, ?>) item;
+                        String role = String.valueOf(pair.getFirst());
+                        String text = String.valueOf(pair.getSecond());
+                        String oaiRole = ("model".equals(role) || "assistant".equals(role))
+                                ? "assistant" : "user";
+                        messages.put(new JSONObject().put("role", oaiRole).put("content", text));
+                    }
+                }
+                JSONObject userMsg = new JSONObject();
+                userMsg.put("role", "user");
+                if (effImage != null && effImage.length > 0) {
+                    JSONArray content = new JSONArray();
+                    content.put(new JSONObject().put("type", "text")
+                            .put("text", effPrompt == null ? "" : effPrompt));
+                    JSONObject img = new JSONObject();
+                    img.put("url", "data:image/jpeg;base64,"
+                            + okio.ByteString.of(effImage).base64());
+                    content.put(new JSONObject().put("type", "image_url").put("image_url", img));
+                    userMsg.put("content", content);
+                } else {
+                    userMsg.put("content", effPrompt == null ? "" : effPrompt);
+                }
+                messages.put(userMsg);
+
+                body = new JSONObject();
+                body.put("model", model);
+                body.put("stream", true);
+                body.put("max_tokens", 4096);
+                body.put("messages", messages);
+                url = base + "/chat/completions";
+                auth = "Bearer " + prov.apiKey;
+            }
+
+            Request.Builder rb = new Request.Builder()
+                    .url(url)
+                    .post(RequestBody.Companion.create(body.toString(), JSON_TYPE));
+            if (auth != null) {
+                rb = rb.addHeader("Authorization", auth);
+            }
+            Call call = CLIENT.newCall(rb.build());
+            call.enqueue(new CustomCb(onChunk, onDone, !geminiFmt,
+                    model + " • " + prov.name));
+            return call;
         } catch (Throwable t) {
             fail(onDone, "network");
             return null;
