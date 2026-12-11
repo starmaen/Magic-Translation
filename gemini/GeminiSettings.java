@@ -231,7 +231,8 @@ public final class GeminiSettings extends Activity {
 
         // ---- footer ----
         TextView foot = label("المفتاح والاختيار يُحفظان داخل الجهاز فقط.\n"
-                + "للأوامر داخل الشات: /نماذج — /موديل رقم — /تلقائي", 11, 0xFF64748B, false);
+                + "للأوامر داخل الشات: /نماذج — /موديل رقم — /تلقائي\n"
+                + "Magic Translation — الإصدار 7.0", 11, 0xFF64748B, false);
         root.addView(foot);
 
         setContentView(scroll);
