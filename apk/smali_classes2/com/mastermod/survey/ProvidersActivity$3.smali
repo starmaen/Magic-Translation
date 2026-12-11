@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/mastermod/survey/ProvidersActivity;->buildRow(Lcom/mastermod/survey/ProviderStore$Provider;Z)Landroid/view/View;
+    value = Lcom/mastermod/survey/ProvidersActivity;->buildPlatform(Lcom/mastermod/survey/ProviderStore$Provider;Z)Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -27,7 +27,7 @@
 .method constructor <init>(Lcom/mastermod/survey/ProvidersActivity;Lcom/mastermod/survey/ProviderStore$Provider;)V
     .registers 3
 
-    .line 218
+    .line 247
     iput-object p1, p0, Lcom/mastermod/survey/ProvidersActivity$3;->this$0:Lcom/mastermod/survey/ProvidersActivity;
 
     iput-object p2, p0, Lcom/mastermod/survey/ProvidersActivity$3;->val$p:Lcom/mastermod/survey/ProviderStore$Provider;
@@ -42,13 +42,13 @@
 .method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 221
+    .line 250
     iget-object p1, p0, Lcom/mastermod/survey/ProvidersActivity$3;->this$0:Lcom/mastermod/survey/ProvidersActivity;
 
     iget-object v0, p0, Lcom/mastermod/survey/ProvidersActivity$3;->val$p:Lcom/mastermod/survey/ProviderStore$Provider;
 
-    invoke-static {p1, v0}, Lcom/mastermod/survey/ProvidersActivity;->-$$Nest$mdoTest(Lcom/mastermod/survey/ProvidersActivity;Lcom/mastermod/survey/ProviderStore$Provider;)V
+    invoke-static {p1, v0}, Lcom/mastermod/survey/ProvidersActivity;->-$$Nest$mfetchAndPick(Lcom/mastermod/survey/ProvidersActivity;Lcom/mastermod/survey/ProviderStore$Provider;)V
 
-    .line 222
+    .line 251
     return-void
 .end method

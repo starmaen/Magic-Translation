@@ -31,7 +31,7 @@
 .method constructor <init>(Lcom/mastermod/survey/GeminiSettings$5;ILjava/lang/String;I)V
     .registers 5
 
-    .line 349
+    .line 350
     iput-object p1, p0, Lcom/mastermod/survey/GeminiSettings$5$1;->this$1:Lcom/mastermod/survey/GeminiSettings$5;
 
     iput p2, p0, Lcom/mastermod/survey/GeminiSettings$5$1;->val$dot:I
@@ -50,7 +50,7 @@
 .method public run()V
     .registers 5
 
-    .line 352
+    .line 353
     iget-object v0, p0, Lcom/mastermod/survey/GeminiSettings$5$1;->this$1:Lcom/mastermod/survey/GeminiSettings$5;
 
     iget-object v0, v0, Lcom/mastermod/survey/GeminiSettings$5;->this$0:Lcom/mastermod/survey/GeminiSettings;
@@ -63,21 +63,21 @@
 
     invoke-static {v0, v1, v2, v3}, Lcom/mastermod/survey/GeminiSettings;->-$$Nest$msetStatus(Lcom/mastermod/survey/GeminiSettings;ILjava/lang/String;I)V
 
-    .line 353
+    .line 354
     iget v0, p0, Lcom/mastermod/survey/GeminiSettings$5$1;->val$dot:I
 
     const v1, -0xe95cb6
 
     if-ne v0, v1, :cond_29
 
-    .line 355
+    .line 356
     iget-object v0, p0, Lcom/mastermod/survey/GeminiSettings$5$1;->this$1:Lcom/mastermod/survey/GeminiSettings$5;
 
     iget-object v0, v0, Lcom/mastermod/survey/GeminiSettings$5;->this$0:Lcom/mastermod/survey/GeminiSettings;
 
     invoke-static {v0}, Lcom/mastermod/survey/GeminiSettings;->-$$Nest$msaveNow(Lcom/mastermod/survey/GeminiSettings;)V
 
-    .line 356
+    .line 357
     iget-object v0, p0, Lcom/mastermod/survey/GeminiSettings$5$1;->this$1:Lcom/mastermod/survey/GeminiSettings$5;
 
     iget-object v0, v0, Lcom/mastermod/survey/GeminiSettings$5;->this$0:Lcom/mastermod/survey/GeminiSettings;
@@ -90,10 +90,10 @@
 
     move-result-object v0
 
-    .line 357
+    .line 358
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 359
+    .line 360
     :cond_29
     return-void
 .end method

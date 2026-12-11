@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/mastermod/survey/ProvidersActivity;)V
     .registers 2
 
-    .line 106
+    .line 114
     iput-object p1, p0, Lcom/mastermod/survey/ProvidersActivity$1;->this$0:Lcom/mastermod/survey/ProvidersActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,13 +38,13 @@
 .method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 109
+    .line 117
     iget-object p1, p0, Lcom/mastermod/survey/ProvidersActivity$1;->this$0:Lcom/mastermod/survey/ProvidersActivity;
 
     const/4 v0, 0x0
 
     invoke-static {p1, v0}, Lcom/mastermod/survey/ProvidersActivity;->-$$Nest$mshowEditor(Lcom/mastermod/survey/ProvidersActivity;Lcom/mastermod/survey/ProviderStore$Provider;)V
 
-    .line 110
+    .line 118
     return-void
 .end method

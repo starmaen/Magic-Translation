@@ -2850,6 +2850,16 @@
 .method private final sendToServer(Ljava/lang/String;Ljava/lang/String;[B)V
     .locals 8
 
+    invoke-static {p3}, Lcom/mastermod/survey/LensOverlay;->onCaptured([B)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_lens_skip
+
+    return-void
+
+    :cond_lens_skip
+
     .line 742
     iget-boolean v0, p0, Lcom/mastermod/survey/FloatingService;->isChatBusy:Z
 

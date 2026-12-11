@@ -1,6 +1,7 @@
 package com.mastermod.survey;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -38,7 +39,7 @@ public final class GeminiSettings extends Activity {
     private EditText keyInput;
     private TextView statusText;
     private View statusDot;
-    private RadioGroup modelGroup;
+    private TextView activeSummary;
 
     private static final int GREEN = 0xFF16A34A;
     private static final int RED = 0xFFDC2626;
@@ -180,33 +181,34 @@ public final class GeminiSettings extends Activity {
         rowLp.bottomMargin = dp(20);
         root.addView(row, rowLp);
 
-        // ---- model section ----
-        root.addView(label("النموذج", 15, 0xFFE2E8F0, true));
-        TextView modelHint = label("اختيار يدوي أو وضع تلقائي (fallback chain)", 11, 0xFF64748B, false);
-        LinearLayout.LayoutParams mhLp = new LinearLayout.LayoutParams(
+        // ---- UNIFIED platform/model picker ----
+        root.addView(label("المنصة والنموذج", 15, 0xFFE2E8F0, true));
+        activeSummary = label("", 12, 0xFF16A34A, true);
+        activeSummary.setPadding(dp(2), dp(6), dp(2), dp(6));
+        root.addView(activeSummary);
+        TextView pickHint = label("الاختيار الموحّد: كل منصة تعرض نماذجها عند الضغط عليها", 11, 0xFF64748B, false);
+        LinearLayout.LayoutParams phLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        mhLp.bottomMargin = dp(8);
-        root.addView(modelHint, mhLp);
+        phLp.bottomMargin = dp(8);
+        root.addView(pickHint, phLp);
 
-        modelGroup = new RadioGroup(this);
-        modelGroup.setOrientation(RadioGroup.VERTICAL);
-
-        String current = GeminiChat.prefModel;
-        RadioButton auto = makeRadio("⚙️  تلقائي — يختار الأسرع ويقوم بالتبديل عند الخطأ (موصى به)");
-        auto.setChecked("auto".equals(current) || current.length() == 0);
-        modelGroup.addView(auto);
-
-        for (int i = 0; i < GeminiChat.MODELS.length; i++) {
-            String name = GeminiChat.MODELS[i];
-            RadioButton rb = makeRadio(name);
-            rb.setChecked(name.equals(current));
-            modelGroup.addView(rb);
-        }
-
-        LinearLayout.LayoutParams gLp = new LinearLayout.LayoutParams(
+        Button platformsBtn = new Button(this);
+        platformsBtn.setText("🌐  المنصات والمزودون — اضغط للاختيار");
+        styleButton(platformsBtn, 0xFF7C3AED);
+        platformsBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                try {
+                    startActivity(new Intent(GeminiSettings.this,
+                            Class.forName("com.mastermod.survey.ProvidersActivity")));
+                } catch (Throwable ignored) {
+                }
+            }
+        });
+        LinearLayout.LayoutParams pbLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        gLp.bottomMargin = dp(20);
-        root.addView(modelGroup, gLp);
+        pbLp.bottomMargin = dp(20);
+        root.addView(platformsBtn, pbLp);
 
         // ---- partial translation (lens) ----
         root.addView(label("الترجمة الجزئية", 15, 0xFFE2E8F0, true));
@@ -232,11 +234,11 @@ public final class GeminiSettings extends Activity {
         // ---- footer ----
         TextView foot = label("المفتاح والاختيار يُحفظان داخل الجهاز فقط.\n"
                 + "للأوامر داخل الشات: /نماذج — /موديل رقم — /تلقائي\n"
-                + "Magic Translation — الإصدار 7.0", 11, 0xFF64748B, false);
+                + "Magic Translation — الإصدار 8.0", 11, 0xFF64748B, false);
         root.addView(foot);
 
         setContentView(scroll);
-        SettingsLauncher.injectProvidersButton(this);
+        refreshActive();
     }
 
     private void styleButton(Button b, int color) {
@@ -278,20 +280,32 @@ public final class GeminiSettings extends Activity {
     }
 
     private String chosenModel() {
-        int id = modelGroup.getCheckedRadioButtonId();
-        if (id <= 0) {
-            return "auto";
-        }
-        RadioButton rb = (RadioButton) findViewById(id);
-        CharSequence txt = rb.getText();
-        String s = txt == null ? "auto" : txt.toString().trim();
-        return s.startsWith("⚙️") || s.length() == 0 ? "auto" : s;
+        String m = GeminiChat.prefModel;
+        return m == null || m.length() == 0 ? "auto" : m;
     }
 
     private void saveNow() {
         String k = keyInput.getText().toString().trim();
         GeminiChat.applyKey(k);
-        GeminiChat.applyModel(chosenModel());
+    }
+
+    private void refreshActive() {
+        try {
+            ProviderStore.Provider act = ProviderStore.getActive(this);
+            String m = act.model != null && act.model.length() > 0 ? act.model
+                    : ("auto".equals(chosenModel()) ? "تلقائي" : chosenModel());
+            activeSummary.setText("●  " + act.name + "  •  " + m);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        try {
+            refreshActive();
+        } catch (Throwable ignored) {
+        }
     }
 
     // ---------------- live connection test (green indicator) ----------------
