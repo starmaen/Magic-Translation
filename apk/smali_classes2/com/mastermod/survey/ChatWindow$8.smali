@@ -3,12 +3,12 @@
 .source "ChatWindow.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/widget/TextView$OnEditorActionListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/mastermod/survey/ChatWindow;->addBubble(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)V
+    value = Lcom/mastermod/survey/ChatWindow;->show(Landroid/content/Context;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,19 +18,15 @@
 
 
 # instance fields
-.field final synthetic val$ctx:Landroid/content/Context;
-
-.field final synthetic val$toCopy:Ljava/lang/String;
+.field final synthetic val$send:Landroid/widget/TextView;
 
 
 # direct methods
-.method constructor <init>(Landroid/content/Context;Ljava/lang/String;)V
-    .registers 3
+.method constructor <init>(Landroid/widget/TextView;)V
+    .registers 2
 
-    .line 387
-    iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$8;->val$ctx:Landroid/content/Context;
-
-    iput-object p2, p0, Lcom/mastermod/survey/ChatWindow$8;->val$toCopy:Ljava/lang/String;
+    .line 323
+    iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$8;->val$send:Landroid/widget/TextView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -39,55 +35,27 @@
 
 
 # virtual methods
-.method public run()V
+.method public onEditorAction(Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z
     .registers 4
 
-    .line 391
-    :try_start_0
-    iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$8;->val$ctx:Landroid/content/Context;
+    .line 326
+    const/4 p1, 0x4
 
-    const-string v1, "clipboard"
+    if-ne p2, p1, :cond_a
 
-    invoke-virtual {v0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+    .line 327
+    iget-object p1, p0, Lcom/mastermod/survey/ChatWindow$8;->val$send:Landroid/widget/TextView;
 
-    move-result-object v0
+    invoke-virtual {p1}, Landroid/widget/TextView;->performClick()Z
 
-    check-cast v0, Landroid/content/ClipboardManager;
+    .line 328
+    const/4 p1, 0x1
 
-    .line 392
-    const-string v1, "msg"
+    return p1
 
-    iget-object v2, p0, Lcom/mastermod/survey/ChatWindow$8;->val$toCopy:Ljava/lang/String;
+    .line 330
+    :cond_a
+    const/4 p1, 0x0
 
-    invoke-static {v1, v2}, Landroid/content/ClipData;->newPlainText(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Landroid/content/ClipData;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Landroid/content/ClipboardManager;->setPrimaryClip(Landroid/content/ClipData;)V
-
-    .line 393
-    iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$8;->val$ctx:Landroid/content/Context;
-
-    const-string v1, "\u2705 \u062a\u0645 \u0627\u0644\u0646\u0633\u062e"
-
-    const/4 v2, 0x0
-
-    invoke-static {v0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
-    :try_end_21
-    .catchall {:try_start_0 .. :try_end_21} :catchall_22
-
-    .line 395
-    goto :goto_23
-
-    .line 394
-    :catchall_22
-    move-exception v0
-
-    .line 396
-    :goto_23
-    return-void
+    return p1
 .end method

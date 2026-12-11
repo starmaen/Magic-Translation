@@ -20,13 +20,17 @@
 # instance fields
 .field final synthetic val$ctx:Landroid/content/Context;
 
+.field final synthetic val$toCopy:Ljava/lang/String;
+
 
 # direct methods
-.method constructor <init>(Landroid/content/Context;)V
-    .registers 2
+.method constructor <init>(Landroid/content/Context;Ljava/lang/String;)V
+    .registers 3
 
-    .line 403
+    .line 409
     iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$9;->val$ctx:Landroid/content/Context;
+
+    iput-object p2, p0, Lcom/mastermod/survey/ChatWindow$9;->val$toCopy:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -36,13 +40,54 @@
 
 # virtual methods
 .method public run()V
-    .registers 2
+    .registers 4
 
-    .line 406
+    .line 413
+    :try_start_0
     iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$9;->val$ctx:Landroid/content/Context;
 
-    invoke-static {v0}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$smregenerate(Landroid/content/Context;)V
+    const-string v1, "clipboard"
 
-    .line 407
+    invoke-virtual {v0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/content/ClipboardManager;
+
+    .line 414
+    const-string v1, "msg"
+
+    iget-object v2, p0, Lcom/mastermod/survey/ChatWindow$9;->val$toCopy:Ljava/lang/String;
+
+    invoke-static {v1, v2}, Landroid/content/ClipData;->newPlainText(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Landroid/content/ClipData;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/content/ClipboardManager;->setPrimaryClip(Landroid/content/ClipData;)V
+
+    .line 415
+    iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$9;->val$ctx:Landroid/content/Context;
+
+    const-string v1, "\u2705 \u062a\u0645 \u0627\u0644\u0646\u0633\u062e"
+
+    const/4 v2, 0x0
+
+    invoke-static {v0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+    :try_end_21
+    .catchall {:try_start_0 .. :try_end_21} :catchall_22
+
+    .line 417
+    goto :goto_23
+
+    .line 416
+    :catchall_22
+    move-exception v0
+
+    .line 418
+    :goto_23
     return-void
 .end method

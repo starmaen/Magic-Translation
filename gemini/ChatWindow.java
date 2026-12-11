@@ -199,8 +199,13 @@ public final class ChatWindow {
             LinearLayout inputRow = new LinearLayout(ctx);
             inputRow.setOrientation(LinearLayout.HORIZONTAL);
             inputRow.setGravity(Gravity.CENTER_VERTICAL);
-            inputRow.setBackground(bg(SURFACE, 12, ctx));
-            inputRow.setPadding(dp(ctx, 6), dp(ctx, 3), dp(ctx, 6), dp(ctx, 3));
+            GradientDrawable inputBg = new GradientDrawable();
+            inputBg.setColor(SURFACE);
+            inputBg.setCornerRadius(dp(ctx, 12));
+            inputBg.setStroke(dp(ctx, 1), 0x4494A3B8);
+            inputRow.setBackground(inputBg);
+            inputRow.setMinimumHeight(dp(ctx, 48));
+            inputRow.setPadding(dp(ctx, 8), dp(ctx, 4), dp(ctx, 8), dp(ctx, 4));
 
             final EditText input = new EditText(ctx);
             input.setHint("اسأل أي شيء…");
@@ -245,8 +250,25 @@ public final class ChatWindow {
             wm.addView(root, params);
             H = holder;
 
+            // ---------- fit the VISIBLE screen area (input bar never hides behind nav bar) ----------
+            final int[] baseHeight = new int[]{params.height};
+            root.post(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        Rect v = new Rect();
+                        root.getWindowVisibleDisplayFrame(v);
+                        if (v.bottom > dp(ctx, 200)) {
+                            params.height = v.bottom - topMargin - dp(ctx, 6);
+                            baseHeight[0] = params.height;
+                            wm.updateViewLayout(root, params);
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                }
+            });
+
             // ---------- keyboard follow ----------
-            final int baseHeight = params.height;
             root.getViewTreeObserver().addOnGlobalLayoutListener(
                     new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
                         private boolean kbOpen = false;
@@ -263,7 +285,7 @@ public final class ChatWindow {
                                 boolean open = kbHeight > screenH / 6;
                                 if (open && !kbOpen) {
                                     kbOpen = true;
-                                    params.height = Math.max(dp(ctx, 220),
+                                    params.height = Math.max(dp(ctx, 200),
                                             visible.bottom - topMargin - dp(ctx, 6));
                                     wm.updateViewLayout(root, params);
                                     scroll.post(new Runnable() {
@@ -277,7 +299,7 @@ public final class ChatWindow {
                                     });
                                 } else if (!open && kbOpen) {
                                     kbOpen = false;
-                                    params.height = baseHeight;
+                                    params.height = baseHeight[0];
                                     wm.updateViewLayout(root, params);
                                 }
                             } catch (Throwable ignored) {

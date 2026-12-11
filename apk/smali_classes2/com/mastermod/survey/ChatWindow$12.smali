@@ -3,7 +3,7 @@
 .source "ChatWindow.java"
 
 # interfaces
-.implements Lkotlin/jvm/functions/Function2;
+.implements Lkotlin/jvm/functions/Function1;
 
 
 # annotations
@@ -19,9 +19,8 @@
 .annotation system Ldalvik/annotation/Signature;
     value = {
         "Ljava/lang/Object;",
-        "Lkotlin/jvm/functions/Function2<",
+        "Lkotlin/jvm/functions/Function1<",
         "Ljava/lang/String;",
-        "Ljava/lang/Object;",
         "Lkotlin/Unit;",
         ">;"
     }
@@ -35,21 +34,17 @@
 
 .field final synthetic val$gen:I
 
-.field final synthetic val$newTurn:Z
-
 
 # direct methods
-.method constructor <init>(ILandroid/widget/TextView;Ljava/lang/StringBuilder;Z)V
-    .registers 5
+.method constructor <init>(ILjava/lang/StringBuilder;Landroid/widget/TextView;)V
+    .registers 4
 
-    .line 501
+    .line 498
     iput p1, p0, Lcom/mastermod/survey/ChatWindow$12;->val$gen:I
 
-    iput-object p2, p0, Lcom/mastermod/survey/ChatWindow$12;->val$bubble:Landroid/widget/TextView;
+    iput-object p2, p0, Lcom/mastermod/survey/ChatWindow$12;->val$answer:Ljava/lang/StringBuilder;
 
-    iput-object p3, p0, Lcom/mastermod/survey/ChatWindow$12;->val$answer:Ljava/lang/StringBuilder;
-
-    iput-boolean p4, p0, Lcom/mastermod/survey/ChatWindow$12;->val$newTurn:Z
+    iput-object p3, p0, Lcom/mastermod/survey/ChatWindow$12;->val$bubble:Landroid/widget/TextView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -58,30 +53,30 @@
 
 
 # virtual methods
-.method public bridge synthetic invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    .registers 3
+.method public bridge synthetic invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 2
 
-    .line 501
+    .line 498
     check-cast p1, Ljava/lang/String;
 
-    invoke-virtual {p0, p1, p2}, Lcom/mastermod/survey/ChatWindow$12;->invoke(Ljava/lang/String;Ljava/lang/Object;)Lkotlin/Unit;
+    invoke-virtual {p0, p1}, Lcom/mastermod/survey/ChatWindow$12;->invoke(Ljava/lang/String;)Lkotlin/Unit;
 
     move-result-object p1
 
     return-object p1
 .end method
 
-.method public invoke(Ljava/lang/String;Ljava/lang/Object;)Lkotlin/Unit;
-    .registers 4
+.method public invoke(Ljava/lang/String;)Lkotlin/Unit;
+    .registers 3
 
-    .line 504
+    .line 501
     new-instance v0, Lcom/mastermod/survey/ChatWindow$12$1;
 
-    invoke-direct {v0, p0, p2, p1}, Lcom/mastermod/survey/ChatWindow$12$1;-><init>(Lcom/mastermod/survey/ChatWindow$12;Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-direct {v0, p0, p1}, Lcom/mastermod/survey/ChatWindow$12$1;-><init>(Lcom/mastermod/survey/ChatWindow$12;Ljava/lang/String;)V
 
     invoke-static {v0}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$smpost(Ljava/lang/Runnable;)V
 
-    .line 533
+    .line 520
     sget-object p1, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
 
     return-object p1

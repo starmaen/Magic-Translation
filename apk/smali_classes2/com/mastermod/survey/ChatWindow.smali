@@ -161,13 +161,13 @@
 .method private static activeLabel(Landroid/content/Context;)Ljava/lang/String;
     .registers 4
 
-    .line 337
+    .line 359
     :try_start_0
     invoke-static {p0}, Lcom/mastermod/survey/ProviderStore;->getActive(Landroid/content/Context;)Lcom/mastermod/survey/ProviderStore$Provider;
 
     move-result-object p0
 
-    .line 338
+    .line 360
     iget-object v0, p0, Lcom/mastermod/survey/ProviderStore$Provider;->model:Ljava/lang/String;
     :try_end_6
     .catchall {:try_start_0 .. :try_end_6} :catchall_4a
@@ -189,7 +189,7 @@
 
     goto :goto_1d
 
-    .line 339
+    .line 361
     :cond_15
     iget-boolean v0, p0, Lcom/mastermod/survey/ProviderStore$Provider;->builtin:Z
 
@@ -202,7 +202,7 @@
     :cond_1c
     move-object v0, v1
 
-    .line 340
+    .line 362
     :goto_1d
     iget-object p0, p0, Lcom/mastermod/survey/ProviderStore$Provider;->name:Ljava/lang/String;
 
@@ -251,11 +251,11 @@
 
     return-object p0
 
-    .line 341
+    .line 363
     :catchall_4a
     move-exception p0
 
-    .line 342
+    .line 364
     const-string p0, "Gemini"
 
     return-object p0
@@ -264,33 +264,33 @@
 .method private static addBubble(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)V
     .registers 14
 
-    .line 349
+    .line 371
     sget-object v0, Lcom/mastermod/survey/ChatWindow;->H:Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
 
     if-nez v0, :cond_5
 
-    .line 350
+    .line 372
     return-void
 
-    .line 352
+    .line 374
     :cond_5
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 353
+    .line 375
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 354
+    .line 376
     const-string v2, "user"
 
     invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    .line 355
+    .line 377
     const v2, 0x800005
 
     const v3, 0x800003
@@ -307,7 +307,7 @@
     :goto_1f
     invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 356
+    .line 378
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v5, -0x1
@@ -316,7 +316,7 @@
 
     invoke-direct {v4, v5, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 358
+    .line 380
     const/high16 v5, 0x41200000    # 10.0f
 
     invoke-static {p0, v5}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
@@ -325,27 +325,27 @@
 
     iput v7, v4, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
-    .line 359
+    .line 381
     sget-object v7, Lcom/mastermod/survey/ChatWindow;->H:Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
 
     iget-object v7, v7, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;->messages:Landroid/widget/LinearLayout;
 
     invoke-virtual {v7, v0, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 361
+    .line 383
     new-instance v4, Landroid/widget/TextView;
 
     invoke-direct {v4, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 362
+    .line 384
     invoke-virtual {v4, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 363
+    .line 385
     const/high16 v7, 0x41700000    # 15.0f
 
     invoke-virtual {v4, v7}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 364
+    .line 386
     const/high16 v7, 0x41600000    # 14.0f
 
     invoke-static {p0, v7}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
@@ -366,17 +366,17 @@
 
     invoke-virtual {v4, v8, v9, v7, v5}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 365
+    .line 387
     const v5, -0x1d1710
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 366
+    .line 388
     const/high16 v5, 0x41800000    # 16.0f
 
     if-eqz p1, :cond_6f
 
-    .line 367
+    .line 389
     const v1, -0xe5dcce
 
     invoke-static {v1, v5, p0}, Lcom/mastermod/survey/ChatWindow;->bg(IFLandroid/content/Context;)Landroid/graphics/drawable/GradientDrawable;
@@ -387,7 +387,7 @@
 
     goto :goto_89
 
-    .line 369
+    .line 391
     :cond_6f
     const v7, -0xebe3d5    # -1.96872E38f
 
@@ -397,29 +397,29 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 370
+    .line 392
     invoke-virtual {v4, v1}, Landroid/widget/TextView;->setTextIsSelectable(Z)V
 
-    .line 371
+    .line 393
     invoke-virtual {v4, v1}, Landroid/widget/TextView;->setLinksClickable(Z)V
 
-    .line 372
+    .line 394
     invoke-static {}, Landroid/text/method/LinkMovementMethod;->getInstance()Landroid/text/method/MovementMethod;
 
     move-result-object v5
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setMovementMethod(Landroid/text/method/MovementMethod;)V
 
-    .line 373
+    .line 395
     invoke-static {v4, v1}, Landroid/text/util/Linkify;->addLinks(Landroid/widget/TextView;I)Z
 
-    .line 375
+    .line 397
     :goto_89
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v1, v6, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 377
+    .line 399
     if-eqz p1, :cond_92
 
     move v5, v2
@@ -432,7 +432,7 @@
     :goto_93
     iput v5, v1, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
 
-    .line 378
+    .line 400
     const/high16 v5, 0x40800000    # 4.0f
 
     invoke-static {p0, v5}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
@@ -441,20 +441,20 @@
 
     iput v5, v1, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
-    .line 379
+    .line 401
     invoke-virtual {v0, v4, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 382
+    .line 404
     new-instance v1, Landroid/widget/LinearLayout;
 
     invoke-direct {v1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 383
+    .line 405
     const/4 v4, 0x0
 
     invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 384
+    .line 406
     if-eqz p1, :cond_ad
 
     move v4, v2
@@ -467,13 +467,13 @@
     :goto_ae
     invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 386
+    .line 408
     nop
 
-    .line 387
-    new-instance v4, Lcom/mastermod/survey/ChatWindow$8;
+    .line 409
+    new-instance v4, Lcom/mastermod/survey/ChatWindow$9;
 
-    invoke-direct {v4, p0, p2}, Lcom/mastermod/survey/ChatWindow$8;-><init>(Landroid/content/Context;Ljava/lang/String;)V
+    invoke-direct {v4, p0, p2}, Lcom/mastermod/survey/ChatWindow$9;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
     const-string p2, "\ud83d\udccb \u0646\u0633\u062e"
 
@@ -483,15 +483,15 @@
 
     invoke-virtual {v1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 399
+    .line 421
     if-nez p1, :cond_dd
 
-    .line 400
+    .line 422
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p2, v6, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 402
+    .line 424
     const/high16 v4, 0x40a00000    # 5.0f
 
     invoke-static {p0, v4}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
@@ -500,10 +500,10 @@
 
     iput v4, p2, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 403
-    new-instance v4, Lcom/mastermod/survey/ChatWindow$9;
+    .line 425
+    new-instance v4, Lcom/mastermod/survey/ChatWindow$10;
 
-    invoke-direct {v4, p0}, Lcom/mastermod/survey/ChatWindow$9;-><init>(Landroid/content/Context;)V
+    invoke-direct {v4, p0}, Lcom/mastermod/survey/ChatWindow$10;-><init>(Landroid/content/Context;)V
 
     const-string v5, "\ud83d\udd04 \u0625\u0639\u0627\u062f\u0629"
 
@@ -513,13 +513,13 @@
 
     invoke-virtual {v1, p0, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 411
+    .line 433
     :cond_dd
     new-instance p0, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p0, v6, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 413
+    .line 435
     if-eqz p1, :cond_e5
 
     goto :goto_e6
@@ -530,28 +530,28 @@
     :goto_e6
     iput v2, p0, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
 
-    .line 414
+    .line 436
     invoke-virtual {v0, v1, p0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 416
+    .line 438
     if-eqz p3, :cond_fd
 
     sget-object p0, Lcom/mastermod/survey/ChatWindow;->H:Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
 
     if-eqz p0, :cond_fd
 
-    .line 417
+    .line 439
     sget-object p0, Lcom/mastermod/survey/ChatWindow;->H:Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
 
     iget-object p0, p0, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;->scroll:Landroid/widget/ScrollView;
 
-    new-instance p1, Lcom/mastermod/survey/ChatWindow$10;
+    new-instance p1, Lcom/mastermod/survey/ChatWindow$11;
 
-    invoke-direct {p1}, Lcom/mastermod/survey/ChatWindow$10;-><init>()V
+    invoke-direct {p1}, Lcom/mastermod/survey/ChatWindow$11;-><init>()V
 
     invoke-virtual {p0, p1}, Landroid/widget/ScrollView;->post(Ljava/lang/Runnable;)Z
 
-    .line 427
+    .line 449
     :cond_fd
     return-void
 .end method
@@ -559,12 +559,12 @@
 .method private static ask(Landroid/content/Context;Ljava/lang/String;)V
     .registers 6
 
-    .line 432
+    .line 454
     sget-boolean v0, Lcom/mastermod/survey/ChatWindow;->busy:Z
 
     if-eqz v0, :cond_f
 
-    .line 433
+    .line 455
     const-string p1, "\u23f3 \u0627\u0646\u062a\u0638\u0631 \u0627\u0646\u062a\u0647\u0627\u0621 \u0627\u0644\u0631\u062f \u0627\u0644\u062d\u0627\u0644\u064a"
 
     const/4 v0, 0x0
@@ -575,16 +575,16 @@
 
     invoke-virtual {p0}, Landroid/widget/Toast;->show()V
 
-    .line 434
+    .line 456
     return-void
 
-    .line 436
+    .line 458
     :cond_f
     const/4 v0, 0x1
 
     sput-boolean v0, Lcom/mastermod/survey/ChatWindow;->busy:Z
 
-    .line 437
+    .line 459
     sget-object v1, Lcom/mastermod/survey/ChatWindow;->HISTORY:Ljava/util/List;
 
     const-string v2, "user"
@@ -595,13 +595,13 @@
 
     invoke-interface {v1, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 438
+    .line 460
     invoke-static {p0, v2, p1, v0}, Lcom/mastermod/survey/ChatWindow;->addBubble(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    .line 439
+    .line 461
     invoke-static {p0, p1, v0}, Lcom/mastermod/survey/ChatWindow;->stream(Landroid/content/Context;Ljava/lang/String;Z)V
 
-    .line 440
+    .line 462
     return-void
 .end method
 
@@ -632,7 +632,7 @@
 .method private static copyConversation(Landroid/content/Context;)V
     .registers 7
 
-    .line 600
+    .line 622
     :try_start_0
     sget-object v0, Lcom/mastermod/survey/ChatWindow;->HISTORY:Ljava/util/List;
 
@@ -644,7 +644,7 @@
 
     if-eqz v0, :cond_13
 
-    .line 601
+    .line 623
     const-string v0, "\u0627\u0644\u0645\u062d\u0627\u062f\u062b\u0629 \u0641\u0627\u0631\u063a\u0629"
 
     invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
@@ -653,10 +653,10 @@
 
     invoke-virtual {p0}, Landroid/widget/Toast;->show()V
 
-    .line 602
+    .line 624
     return-void
 
-    .line 604
+    .line 626
     :cond_13
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -664,7 +664,7 @@
 
     invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    .line 605
+    .line 627
     sget-object v2, Lcom/mastermod/survey/ChatWindow;->HISTORY:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -684,7 +684,7 @@
 
     check-cast v3, [Ljava/lang/String;
 
-    .line 606
+    .line 628
     const-string v4, "user"
 
     aget-object v5, v3, v1
@@ -711,7 +711,7 @@
 
     aget-object v3, v3, v5
 
-    .line 607
+    .line 629
     invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v3
@@ -720,10 +720,10 @@
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 608
+    .line 630
     goto :goto_20
 
-    .line 609
+    .line 631
     :cond_4c
     const-string v2, "clipboard"
 
@@ -733,7 +733,7 @@
 
     check-cast v2, Landroid/content/ClipboardManager;
 
-    .line 610
+    .line 632
     const-string v3, "chat"
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
@@ -746,7 +746,7 @@
 
     invoke-virtual {v2, v0}, Landroid/content/ClipboardManager;->setPrimaryClip(Landroid/content/ClipData;)V
 
-    .line 611
+    .line 633
     const-string v0, "\u2705 \u062a\u0645 \u0646\u0633\u062e \u0627\u0644\u0645\u062d\u0627\u062f\u062b\u0629 \u0643\u0627\u0645\u0644\u0629"
 
     invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
@@ -757,14 +757,14 @@
     :try_end_6a
     .catchall {:try_start_0 .. :try_end_6a} :catchall_6b
 
-    .line 613
+    .line 635
     goto :goto_6c
 
-    .line 612
+    .line 634
     :catchall_6b
     move-exception p0
 
-    .line 614
+    .line 636
     :goto_6c
     return-void
 .end method
@@ -799,12 +799,12 @@
 .method private static errText(Ljava/lang/Object;)Ljava/lang/String;
     .registers 2
 
-    .line 579
+    .line 601
     invoke-static {p0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 580
+    .line 602
     const-string v0, "network"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -813,12 +813,12 @@
 
     if-eqz v0, :cond_f
 
-    .line 581
+    .line 603
     const-string p0, "\u062a\u0639\u0630\u0651\u0631 \u0627\u0644\u0627\u062a\u0635\u0627\u0644 \u0628\u0627\u0644\u0625\u0646\u062a\u0631\u0646\u062a"
 
     return-object p0
 
-    .line 583
+    .line 605
     :cond_f
     const-string v0, "auth"
 
@@ -828,12 +828,12 @@
 
     if-eqz v0, :cond_1a
 
-    .line 584
+    .line 606
     const-string p0, "\u0627\u0644\u0645\u0641\u062a\u0627\u062d \u063a\u064a\u0631 \u0635\u0627\u0644\u062d \u2014 \u062a\u062d\u0642\u0642 \u0645\u0646 \u0627\u0644\u0645\u0646\u0635\u0629 \u0641\u064a \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a"
 
     return-object p0
 
-    .line 586
+    .line 608
     :cond_1a
     const-string v0, "payment"
 
@@ -843,12 +843,12 @@
 
     if-eqz v0, :cond_25
 
-    .line 587
+    .line 609
     const-string p0, "\u0627\u0644\u0631\u0635\u064a\u062f \u063a\u064a\u0631 \u0643\u0627\u0641\u064d \u0641\u064a \u0627\u0644\u0645\u0646\u0635\u0629 \u0627\u0644\u062d\u0627\u0644\u064a\u0629"
 
     return-object p0
 
-    .line 589
+    .line 611
     :cond_25
     const-string v0, "limit"
 
@@ -858,12 +858,12 @@
 
     if-eqz v0, :cond_30
 
-    .line 590
+    .line 612
     const-string p0, "\u062a\u0645 \u062a\u062c\u0627\u0648\u0632 \u0627\u0644\u062d\u062f \u0627\u0644\u0645\u0633\u0645\u0648\u062d \u2014 \u0627\u0646\u062a\u0638\u0631 \u0642\u0644\u064a\u0644\u064b\u0627"
 
     return-object p0
 
-    .line 592
+    .line 614
     :cond_30
     const-string v0, "nokey"
 
@@ -873,12 +873,12 @@
 
     if-eqz p0, :cond_3b
 
-    .line 593
+    .line 615
     const-string p0, "\u0644\u0627 \u062a\u0648\u062c\u062f \u0645\u0646\u0635\u0629 \u0645\u0641\u0639\u0651\u0644\u0629 \u2014 \u0627\u062e\u062a\u0631 \u0645\u0646\u0635\u0629 \u0645\u0646 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a"
 
     return-object p0
 
-    .line 595
+    .line 617
     :cond_3b
     const-string p0, "\u062d\u062f\u062b \u062e\u0637\u0623 \u0623\u062b\u0646\u0627\u0621 \u0627\u0644\u0631\u062f"
 
@@ -888,7 +888,7 @@
 .method public static hide()V
     .registers 2
 
-    .line 327
+    .line 349
     :try_start_0
     sget-object v0, Lcom/mastermod/survey/ChatWindow;->H:Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
 
@@ -906,7 +906,7 @@
 
     if-eqz v0, :cond_1b
 
-    .line 328
+    .line 350
     sget-object v0, Lcom/mastermod/survey/ChatWindow;->H:Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
 
     iget-object v0, v0, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;->wm:Landroid/view/WindowManager;
@@ -919,21 +919,21 @@
     :try_end_1b
     .catchall {:try_start_0 .. :try_end_1b} :catchall_1c
 
-    .line 331
+    .line 353
     :cond_1b
     goto :goto_1d
 
-    .line 330
+    .line 352
     :catchall_1c
     move-exception v0
 
-    .line 332
+    .line 354
     :goto_1d
     const/4 v0, 0x0
 
     sput-object v0, Lcom/mastermod/survey/ChatWindow;->H:Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
 
-    .line 333
+    .line 355
     return-void
 .end method
 
@@ -1035,35 +1035,35 @@
 .method private static newStreamingBubble(Landroid/content/Context;)Landroid/widget/TextView;
     .registers 10
 
-    .line 543
+    .line 565
     sget-object v0, Lcom/mastermod/survey/ChatWindow;->H:Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
 
     if-nez v0, :cond_a
 
-    .line 544
+    .line 566
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     return-object v0
 
-    .line 546
+    .line 568
     :cond_a
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 547
+    .line 569
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 548
+    .line 570
     const v2, 0x800003
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 549
+    .line 571
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v4, -0x1
@@ -1072,7 +1072,7 @@
 
     invoke-direct {v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 551
+    .line 573
     const/high16 v4, 0x41200000    # 10.0f
 
     invoke-static {p0, v4}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
@@ -1081,34 +1081,34 @@
 
     iput v6, v3, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
-    .line 552
+    .line 574
     sget-object v6, Lcom/mastermod/survey/ChatWindow;->H:Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
 
     iget-object v6, v6, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;->messages:Landroid/widget/LinearLayout;
 
     invoke-virtual {v6, v0, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 554
+    .line 576
     new-instance v3, Landroid/widget/TextView;
 
     invoke-direct {v3, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 555
+    .line 577
     const-string v6, "\u2026"
 
     invoke-virtual {v3, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 556
+    .line 578
     const/high16 v6, 0x41700000    # 15.0f
 
     invoke-virtual {v3, v6}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 557
+    .line 579
     const v6, -0x1d1710
 
     invoke-virtual {v3, v6}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 558
+    .line 580
     const/high16 v6, 0x41600000    # 14.0f
 
     invoke-static {p0, v6}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
@@ -1129,7 +1129,7 @@
 
     invoke-virtual {v3, v7, v8, v6, v4}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 559
+    .line 581
     const v4, -0xebe3d5    # -1.96872E38f
 
     const/high16 v6, 0x41800000    # 16.0f
@@ -1140,39 +1140,39 @@
 
     invoke-virtual {v3, p0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 560
+    .line 582
     invoke-virtual {v3, v1}, Landroid/widget/TextView;->setTextIsSelectable(Z)V
 
-    .line 561
+    .line 583
     new-instance p0, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p0, v5, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 563
+    .line 585
     iput v2, p0, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
 
-    .line 564
+    .line 586
     invoke-virtual {v0, v3, p0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 566
+    .line 588
     sget-object p0, Lcom/mastermod/survey/ChatWindow;->H:Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
 
     iget-object p0, p0, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;->scroll:Landroid/widget/ScrollView;
 
-    new-instance v0, Lcom/mastermod/survey/ChatWindow$13;
+    new-instance v0, Lcom/mastermod/survey/ChatWindow$14;
 
-    invoke-direct {v0}, Lcom/mastermod/survey/ChatWindow$13;-><init>()V
+    invoke-direct {v0}, Lcom/mastermod/survey/ChatWindow$14;-><init>()V
 
     invoke-virtual {p0, v0}, Landroid/widget/ScrollView;->post(Ljava/lang/Runnable;)Z
 
-    .line 575
+    .line 597
     return-object v3
 .end method
 
 .method private static post(Ljava/lang/Runnable;)V
     .registers 3
 
-    .line 617
+    .line 639
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -1183,21 +1183,21 @@
 
     invoke-virtual {v0, p0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 618
+    .line 640
     return-void
 .end method
 
 .method private static regenerate(Landroid/content/Context;)V
     .registers 6
 
-    .line 443
+    .line 465
     sget-boolean v0, Lcom/mastermod/survey/ChatWindow;->busy:Z
 
     const/4 v1, 0x0
 
     if-eqz v0, :cond_f
 
-    .line 444
+    .line 466
     const-string v0, "\u23f3 \u0627\u0646\u062a\u0638\u0631 \u0627\u0646\u062a\u0647\u0627\u0621 \u0627\u0644\u0631\u062f \u0627\u0644\u062d\u0627\u0644\u064a"
 
     invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
@@ -1206,14 +1206,14 @@
 
     invoke-virtual {p0}, Landroid/widget/Toast;->show()V
 
-    .line 445
+    .line 467
     return-void
 
-    .line 447
+    .line 469
     :cond_f
     nop
 
-    .line 448
+    .line 470
     sget-object v0, Lcom/mastermod/survey/ChatWindow;->HISTORY:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -1227,7 +1227,7 @@
     :goto_18
     if-ltz v0, :cond_3a
 
-    .line 449
+    .line 471
     sget-object v3, Lcom/mastermod/survey/ChatWindow;->HISTORY:Ljava/util/List;
 
     invoke-interface {v3, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -1246,7 +1246,7 @@
 
     if-eqz v3, :cond_37
 
-    .line 450
+    .line 472
     sget-object v3, Lcom/mastermod/survey/ChatWindow;->HISTORY:Ljava/util/List;
 
     invoke-interface {v3, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -1257,10 +1257,10 @@
 
     aget-object v0, v0, v2
 
-    .line 451
+    .line 473
     goto :goto_3b
 
-    .line 448
+    .line 470
     :cond_37
     add-int/lit8 v0, v0, -0x1
 
@@ -1269,26 +1269,26 @@
     :cond_3a
     const/4 v0, 0x0
 
-    .line 454
+    .line 476
     :goto_3b
     if-nez v0, :cond_3e
 
-    .line 455
+    .line 477
     return-void
 
-    .line 457
+    .line 479
     :cond_3e
     sput-boolean v2, Lcom/mastermod/survey/ChatWindow;->busy:Z
 
-    .line 458
+    .line 480
     invoke-static {p0, v0, v1}, Lcom/mastermod/survey/ChatWindow;->stream(Landroid/content/Context;Ljava/lang/String;Z)V
 
-    .line 459
+    .line 481
     return-void
 .end method
 
 .method public static show(Landroid/content/Context;)V
-    .registers 18
+    .registers 19
 
     .line 105
     move-object/from16 v10, p0
@@ -1318,63 +1318,61 @@
 
     move-result-object v0
 
-    move-object v7, v0
-
-    check-cast v7, Landroid/view/WindowManager;
+    check-cast v0, Landroid/view/WindowManager;
 
     .line 110
-    if-nez v7, :cond_1c
+    if-nez v0, :cond_1b
 
     .line 111
     return-void
 
     .line 114
-    :cond_1c
+    :cond_1b
     invoke-virtual/range {p0 .. p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
-    move-result-object v0
+    move-result-object v1
 
-    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+    invoke-virtual {v1}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
 
-    move-result-object v0
+    move-result-object v1
 
-    iget v2, v0, Landroid/util/DisplayMetrics;->widthPixels:I
+    iget v3, v1, Landroid/util/DisplayMetrics;->widthPixels:I
 
     .line 115
     invoke-virtual/range {p0 .. p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
-    move-result-object v0
+    move-result-object v1
 
-    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+    invoke-virtual {v1}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
 
-    move-result-object v0
+    move-result-object v1
 
-    iget v0, v0, Landroid/util/DisplayMetrics;->heightPixels:I
+    iget v8, v1, Landroid/util/DisplayMetrics;->heightPixels:I
 
     .line 116
     const/high16 v1, 0x41600000    # 14.0f
 
     invoke-static {v10, v1}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
 
-    move-result v8
+    move-result v9
 
     .line 117
     invoke-static {v10, v1}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
 
-    move-result v3
+    move-result v2
 
     .line 119
-    new-instance v9, Landroid/widget/LinearLayout;
+    new-instance v12, Landroid/widget/LinearLayout;
 
-    invoke-direct {v9, v10}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+    invoke-direct {v12, v10}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     .line 120
-    invoke-virtual {v9, v11}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    invoke-virtual {v12, v11}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     .line 121
     const v4, -0xf0e8d6
 
-    invoke-virtual {v9, v4}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
+    invoke-virtual {v12, v4}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
     .line 122
     new-instance v5, Landroid/graphics/drawable/GradientDrawable;
@@ -1396,7 +1394,7 @@
     invoke-virtual {v5, v6}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
     .line 125
-    invoke-virtual {v9, v5}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+    invoke-virtual {v12, v5}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 126
     const/high16 v5, 0x41400000    # 12.0f
@@ -1405,9 +1403,9 @@
 
     move-result v6
 
-    const/high16 v12, 0x40c00000    # 6.0f
+    const/high16 v7, 0x40c00000    # 6.0f
 
-    invoke-static {v10, v12}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
+    invoke-static {v10, v7}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
 
     move-result v13
 
@@ -1421,7 +1419,7 @@
 
     move-result v4
 
-    invoke-virtual {v9, v6, v13, v14, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v12, v6, v13, v14, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 129
     new-instance v4, Landroid/widget/LinearLayout;
@@ -1453,11 +1451,11 @@
 
     move-result v6
 
-    invoke-static {v10, v12}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
+    invoke-static {v10, v7}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
 
-    move-result v14
+    move-result v7
 
-    invoke-virtual {v4, v1, v5, v6, v14}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v4, v1, v5, v6, v7}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 134
     new-instance v1, Landroid/widget/TextView;
@@ -1487,13 +1485,13 @@
 
     invoke-static {v10, v6}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
 
-    move-result v14
+    move-result v7
 
     invoke-static {v10, v6}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
 
-    move-result v12
+    move-result v14
 
-    invoke-direct {v5, v14, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v5, v7, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 140
     invoke-static {v10, v6}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
@@ -1533,11 +1531,11 @@
     .line 148
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v12, 0x3f800000    # 1.0f
+    const/high16 v7, 0x3f800000    # 1.0f
 
     const/4 v14, -0x2
 
-    invoke-direct {v6, v13, v14, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v6, v13, v14, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     .line 150
     invoke-virtual {v4, v1, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
@@ -1614,7 +1612,7 @@
 
     invoke-direct {v1, v5, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {v9, v4, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v12, v4, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 186
     new-instance v15, Landroid/widget/ScrollView;
@@ -1625,326 +1623,386 @@
     invoke-virtual {v15, v13}, Landroid/widget/ScrollView;->setVerticalScrollBarEnabled(Z)V
 
     .line 188
-    new-instance v6, Landroid/widget/LinearLayout;
-
-    invoke-direct {v6, v10}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
-
-    .line 189
-    invoke-virtual {v6, v11}, Landroid/widget/LinearLayout;->setOrientation(I)V
-
-    .line 190
-    new-instance v1, Landroid/view/ViewGroup$LayoutParams;
-
-    invoke-direct {v1, v5, v14}, Landroid/view/ViewGroup$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v15, v6, v1}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 192
-    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v1, v5, v13, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    .line 194
-    const/high16 v4, 0x40800000    # 4.0f
-
-    invoke-static {v10, v4}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
-
-    move-result v4
-
-    iput v4, v1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
-
-    .line 195
-    const/high16 v4, 0x41000000    # 8.0f
-
-    invoke-static {v10, v4}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
-
-    move-result v11
-
-    iput v11, v1, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
-
-    .line 196
-    invoke-virtual {v9, v15, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 199
     new-instance v1, Landroid/widget/LinearLayout;
 
     invoke-direct {v1, v10}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 200
-    invoke-virtual {v1, v13}, Landroid/widget/LinearLayout;->setOrientation(I)V
+    .line 189
+    invoke-virtual {v1, v11}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 201
-    const/16 v4, 0x10
+    .line 190
+    new-instance v4, Landroid/view/ViewGroup$LayoutParams;
 
-    invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-direct {v4, v5, v14}, Landroid/view/ViewGroup$LayoutParams;-><init>(II)V
 
-    .line 202
-    const v4, -0xe5dcce
+    invoke-virtual {v15, v1, v4}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    const/high16 v11, 0x41400000    # 12.0f
+    .line 192
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-static {v4, v11, v10}, Lcom/mastermod/survey/ChatWindow;->bg(IFLandroid/content/Context;)Landroid/graphics/drawable/GradientDrawable;
+    invoke-direct {v4, v5, v13, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    move-result-object v4
+    .line 194
+    const/high16 v6, 0x40800000    # 4.0f
 
-    invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 203
-    const/high16 v4, 0x40c00000    # 6.0f
-
-    invoke-static {v10, v4}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
+    invoke-static {v10, v6}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
 
     move-result v11
 
-    const/high16 v5, 0x40400000    # 3.0f
+    iput v11, v4, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    invoke-static {v10, v5}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
+    .line 195
+    const/high16 v11, 0x41000000    # 8.0f
 
-    move-result v12
+    invoke-static {v10, v11}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
 
-    invoke-static {v10, v4}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
+    move-result v5
 
-    move-result v4
+    iput v5, v4, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    .line 196
+    invoke-virtual {v12, v15, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 199
+    new-instance v4, Landroid/widget/LinearLayout;
+
+    invoke-direct {v4, v10}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 200
+    invoke-virtual {v4, v13}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 201
+    const/16 v5, 0x10
+
+    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 202
+    new-instance v5, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v5}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    .line 203
+    const v11, -0xe5dcce
+
+    invoke-virtual {v5, v11}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    .line 204
+    const/high16 v11, 0x41400000    # 12.0f
+
+    invoke-static {v10, v11}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
+
+    move-result v11
+
+    int-to-float v11, v11
+
+    invoke-virtual {v5, v11}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+
+    .line 205
+    invoke-static {v10, v7}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
+
+    move-result v11
+
+    const v7, 0x4494a3b8
+
+    invoke-virtual {v5, v11, v7}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
+
+    .line 206
+    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 207
+    const/high16 v5, 0x42400000    # 48.0f
 
     invoke-static {v10, v5}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
 
     move-result v5
 
-    invoke-virtual {v1, v11, v12, v4, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
 
-    .line 205
+    .line 208
+    const/high16 v5, 0x41000000    # 8.0f
+
+    invoke-static {v10, v5}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
+
+    move-result v7
+
+    invoke-static {v10, v6}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
+
+    move-result v11
+
+    invoke-static {v10, v5}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
+
+    move-result v13
+
+    invoke-static {v10, v6}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
+
+    move-result v5
+
+    invoke-virtual {v4, v7, v11, v13, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 210
     new-instance v11, Landroid/widget/EditText;
 
     invoke-direct {v11, v10}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
 
-    .line 206
-    const-string v4, "\u0627\u0633\u0623\u0644 \u0623\u064a \u0634\u064a\u0621\u2026"
-
-    invoke-virtual {v11, v4}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
-
-    .line 207
-    const v4, -0x9b8b75
-
-    invoke-virtual {v11, v4}, Landroid/widget/EditText;->setHintTextColor(I)V
-
-    .line 208
-    const v4, -0x1d1710
-
-    invoke-virtual {v11, v4}, Landroid/widget/EditText;->setTextColor(I)V
-
-    .line 209
-    const/high16 v4, 0x41600000    # 14.0f
-
-    invoke-virtual {v11, v4}, Landroid/widget/EditText;->setTextSize(F)V
-
-    .line 210
-    const/4 v12, 0x0
-
-    invoke-virtual {v11, v12}, Landroid/widget/EditText;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
     .line 211
-    const/4 v4, 0x4
+    const-string v5, "\u0627\u0633\u0623\u0644 \u0623\u064a \u0634\u064a\u0621\u2026"
 
-    invoke-virtual {v11, v4}, Landroid/widget/EditText;->setMaxLines(I)V
+    invoke-virtual {v11, v5}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
     .line 212
-    const/high16 v4, 0x41200000    # 10.0f
+    const v5, -0x9b8b75
 
-    invoke-static {v10, v4}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
+    invoke-virtual {v11, v5}, Landroid/widget/EditText;->setHintTextColor(I)V
 
-    move-result v5
+    .line 213
+    const v5, -0x1d1710
 
-    const/high16 v12, 0x41000000    # 8.0f
+    invoke-virtual {v11, v5}, Landroid/widget/EditText;->setTextColor(I)V
 
-    invoke-static {v10, v12}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
+    .line 214
+    const/high16 v5, 0x41600000    # 14.0f
+
+    invoke-virtual {v11, v5}, Landroid/widget/EditText;->setTextSize(F)V
+
+    .line 215
+    const/4 v13, 0x0
+
+    invoke-virtual {v11, v13}, Landroid/widget/EditText;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 216
+    const/4 v5, 0x4
+
+    invoke-virtual {v11, v5}, Landroid/widget/EditText;->setMaxLines(I)V
+
+    .line 217
+    const/high16 v5, 0x41200000    # 10.0f
+
+    invoke-static {v10, v5}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
+
+    move-result v6
+
+    const/high16 v7, 0x41000000    # 8.0f
+
+    invoke-static {v10, v7}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
 
     move-result v13
 
-    invoke-static {v10, v4}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
+    invoke-static {v10, v5}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
 
-    move-result v4
+    move-result v5
 
-    invoke-static {v10, v12}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
+    invoke-static {v10, v7}, Lcom/mastermod/survey/ChatWindow;->dp(Landroid/content/Context;F)I
 
-    move-result v12
+    move-result v7
 
-    invoke-virtual {v11, v5, v13, v4, v12}, Landroid/widget/EditText;->setPadding(IIII)V
-
-    .line 213
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/high16 v5, 0x3f800000    # 1.0f
-
-    const/4 v12, 0x0
-
-    invoke-direct {v4, v12, v14, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    invoke-virtual {v1, v11, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 216
-    const-string v4, "\u0625\u0631\u0633\u0627\u0644 \u27a4"
-
-    const/4 v5, 0x0
-
-    invoke-static {v10, v4, v5}, Lcom/mastermod/survey/ChatWindow;->iconChip(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
-
-    move-result-object v12
-
-    .line 217
-    const v4, -0x1d1710
-
-    invoke-virtual {v12, v4}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {v11, v6, v13, v5, v7}, Landroid/widget/EditText;->setPadding(IIII)V
 
     .line 218
-    const/high16 v4, 0x41480000    # 12.5f
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-virtual {v12, v4}, Landroid/widget/TextView;->setTextSize(F)V
+    const/high16 v6, 0x3f800000    # 1.0f
 
-    .line 219
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+    const/4 v7, 0x0
 
-    invoke-direct {v4, v14, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v5, v7, v14, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v4, v11, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 221
-    invoke-virtual {v1, v12, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    const-string v5, "\u0625\u0631\u0633\u0627\u0644 \u27a4"
+
+    const/4 v6, 0x0
+
+    invoke-static {v10, v5, v6}, Lcom/mastermod/survey/ChatWindow;->iconChip(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
+
+    move-result-object v13
+
+    .line 222
+    const v5, -0x1d1710
+
+    invoke-virtual {v13, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 223
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+    const/high16 v5, 0x41480000    # 12.5f
 
-    const/4 v5, -0x1
+    invoke-virtual {v13, v5}, Landroid/widget/TextView;->setTextSize(F)V
 
-    invoke-direct {v4, v5, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    .line 224
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-virtual {v9, v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-direct {v5, v14, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 227
-    new-instance v13, Landroid/view/WindowManager$LayoutParams;
+    .line 226
+    invoke-virtual {v4, v13, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    sub-int v1, v0, v8
+    .line 228
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
-    sub-int v3, v1, v3
+    const/4 v6, -0x1
 
-    const/16 v5, 0x20
+    invoke-direct {v5, v6, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    const/4 v14, -0x3
+    invoke-virtual {v12, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    const/16 v4, 0x7f6
+    .line 232
+    new-instance v14, Landroid/view/WindowManager$LayoutParams;
 
-    move-object v1, v13
+    sub-int v4, v8, v9
 
-    move-object/from16 v16, v12
+    sub-int/2addr v4, v2
 
-    move-object v12, v6
+    const/16 v6, 0x20
 
-    move v6, v14
+    const/4 v7, -0x3
 
-    invoke-direct/range {v1 .. v6}, Landroid/view/WindowManager$LayoutParams;-><init>(IIIII)V
+    const/16 v5, 0x7f6
 
-    .line 233
-    const v1, 0x800033
+    move-object v2, v14
 
-    iput v1, v13, Landroid/view/WindowManager$LayoutParams;->gravity:I
-
-    .line 234
-    const/4 v1, 0x0
-
-    iput v1, v13, Landroid/view/WindowManager$LayoutParams;->x:I
-
-    .line 235
-    iput v8, v13, Landroid/view/WindowManager$LayoutParams;->y:I
-
-    .line 236
-    const/16 v1, 0x10
-
-    iput v1, v13, Landroid/view/WindowManager$LayoutParams;->softInputMode:I
+    invoke-direct/range {v2 .. v7}, Landroid/view/WindowManager$LayoutParams;-><init>(IIIII)V
 
     .line 238
-    new-instance v1, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
+    const v2, 0x800033
+
+    iput v2, v14, Landroid/view/WindowManager$LayoutParams;->gravity:I
+
+    .line 239
+    const/4 v2, 0x0
+
+    iput v2, v14, Landroid/view/WindowManager$LayoutParams;->x:I
+
+    .line 240
+    iput v9, v14, Landroid/view/WindowManager$LayoutParams;->y:I
+
+    .line 241
+    const/16 v2, 0x10
+
+    iput v2, v14, Landroid/view/WindowManager$LayoutParams;->softInputMode:I
+
+    .line 243
+    new-instance v2, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
+
+    const/4 v3, 0x0
+
+    invoke-direct {v2, v3}, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;-><init>(Lcom/mastermod/survey/ChatWindow$WindowManagerHolder-IA;)V
+
+    .line 244
+    iput-object v0, v2, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;->wm:Landroid/view/WindowManager;
+
+    .line 245
+    iput-object v12, v2, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;->root:Landroid/widget/LinearLayout;
+
+    .line 246
+    iput-object v1, v2, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;->messages:Landroid/widget/LinearLayout;
+
+    .line 247
+    iput-object v15, v2, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;->scroll:Landroid/widget/ScrollView;
+
+    .line 248
+    iput-object v11, v2, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;->input:Landroid/widget/EditText;
+
+    .line 250
+    invoke-interface {v0, v12, v14}, Landroid/view/WindowManager;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 251
+    sput-object v2, Lcom/mastermod/survey/ChatWindow;->H:Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
+
+    .line 254
+    const/4 v1, 0x1
+
+    new-array v7, v1, [I
+
+    iget v1, v14, Landroid/view/WindowManager$LayoutParams;->height:I
 
     const/4 v2, 0x0
 
-    invoke-direct {v1, v2}, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;-><init>(Lcom/mastermod/survey/ChatWindow$WindowManagerHolder-IA;)V
+    aput v1, v7, v2
 
-    .line 239
-    iput-object v7, v1, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;->wm:Landroid/view/WindowManager;
-
-    .line 240
-    iput-object v9, v1, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;->root:Landroid/widget/LinearLayout;
-
-    .line 241
-    iput-object v12, v1, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;->messages:Landroid/widget/LinearLayout;
-
-    .line 242
-    iput-object v15, v1, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;->scroll:Landroid/widget/ScrollView;
-
-    .line 243
-    iput-object v11, v1, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;->input:Landroid/widget/EditText;
-
-    .line 245
-    invoke-interface {v7, v9, v13}, Landroid/view/WindowManager;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 246
-    sput-object v1, Lcom/mastermod/survey/ChatWindow;->H:Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
-
-    .line 249
-    iget v12, v13, Landroid/view/WindowManager$LayoutParams;->height:I
-
-    .line 250
-    invoke-virtual {v9}, Landroid/widget/LinearLayout;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
-
-    move-result-object v14
-
+    .line 255
     new-instance v6, Lcom/mastermod/survey/ChatWindow$5;
 
     move-object v1, v6
 
-    move-object v2, v9
+    move-object v2, v12
 
-    move v3, v0
+    move-object/from16 v3, p0
 
-    move-object v4, v13
+    move-object v4, v14
+
+    move v5, v9
+
+    move-object/from16 v16, v13
+
+    move-object v13, v6
+
+    move-object v6, v7
+
+    move-object/from16 v17, v7
+
+    move-object v7, v0
+
+    invoke-direct/range {v1 .. v7}, Lcom/mastermod/survey/ChatWindow$5;-><init>(Landroid/widget/LinearLayout;Landroid/content/Context;Landroid/view/WindowManager$LayoutParams;I[ILandroid/view/WindowManager;)V
+
+    invoke-virtual {v12, v13}, Landroid/widget/LinearLayout;->post(Ljava/lang/Runnable;)Z
+
+    .line 272
+    invoke-virtual {v12}, Landroid/widget/LinearLayout;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
+
+    move-result-object v13
+
+    new-instance v7, Lcom/mastermod/survey/ChatWindow$6;
+
+    move-object v1, v7
+
+    move-object v2, v12
+
+    move v3, v8
+
+    move-object v4, v14
 
     move-object/from16 v5, p0
 
-    move-object v0, v6
+    move v6, v9
 
-    move v6, v8
+    move-object v12, v7
+
+    move-object v7, v0
 
     move-object v8, v15
 
-    move v9, v12
+    move-object/from16 v9, v17
 
-    invoke-direct/range {v1 .. v9}, Lcom/mastermod/survey/ChatWindow$5;-><init>(Landroid/widget/LinearLayout;ILandroid/view/WindowManager$LayoutParams;Landroid/content/Context;ILandroid/view/WindowManager;Landroid/widget/ScrollView;I)V
+    invoke-direct/range {v1 .. v9}, Lcom/mastermod/survey/ChatWindow$6;-><init>(Landroid/widget/LinearLayout;ILandroid/view/WindowManager$LayoutParams;Landroid/content/Context;ILandroid/view/WindowManager;Landroid/widget/ScrollView;[I)V
 
-    invoke-virtual {v14, v0}, Landroid/view/ViewTreeObserver;->addOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
+    invoke-virtual {v13, v12}, Landroid/view/ViewTreeObserver;->addOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
 
-    .line 289
-    new-instance v0, Lcom/mastermod/survey/ChatWindow$6;
+    .line 311
+    new-instance v0, Lcom/mastermod/survey/ChatWindow$7;
 
-    invoke-direct {v0, v11, v10}, Lcom/mastermod/survey/ChatWindow$6;-><init>(Landroid/widget/EditText;Landroid/content/Context;)V
+    invoke-direct {v0, v11, v10}, Lcom/mastermod/survey/ChatWindow$7;-><init>(Landroid/widget/EditText;Landroid/content/Context;)V
 
-    .line 300
+    .line 322
     move-object/from16 v1, v16
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 301
-    new-instance v0, Lcom/mastermod/survey/ChatWindow$7;
+    .line 323
+    new-instance v0, Lcom/mastermod/survey/ChatWindow$8;
 
-    invoke-direct {v0, v1}, Lcom/mastermod/survey/ChatWindow$7;-><init>(Landroid/widget/TextView;)V
+    invoke-direct {v0, v1}, Lcom/mastermod/survey/ChatWindow$8;-><init>(Landroid/widget/TextView;)V
 
     invoke-virtual {v11, v0}, Landroid/widget/EditText;->setOnEditorActionListener(Landroid/widget/TextView$OnEditorActionListener;)V
 
-    .line 313
+    .line 335
     sget-object v0, Lcom/mastermod/survey/ChatWindow;->HISTORY:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
     move-result v0
 
-    if-eqz v0, :cond_270
+    if-eqz v0, :cond_2a4
 
-    .line 314
+    .line 336
     const-string v0, "ai"
 
     const-string v1, "\u0623\u0647\u0644\u0627\u064b \u0628\u0643! \ud83d\udc4b\n\u0627\u0633\u0623\u0644\u0646\u064a \u0623\u064a \u0634\u064a\u0621: \u062a\u0631\u062c\u0645\u0629 \u0645\u0633\u062a\u0642\u0644\u0629\u060c \u0633\u0624\u0627\u0644 \u0639\u0627\u0645\u060c \u0643\u062a\u0627\u0628\u0629\u2026"
@@ -1953,22 +2011,22 @@
 
     invoke-static {v10, v0, v1, v2}, Lcom/mastermod/survey/ChatWindow;->addBubble(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    goto :goto_28c
+    goto :goto_2c0
 
-    .line 316
-    :cond_270
+    .line 338
+    :cond_2a4
     sget-object v0, Lcom/mastermod/survey/ChatWindow;->HISTORY:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
 
-    :goto_276
+    :goto_2aa
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
-    if-eqz v1, :cond_28c
+    if-eqz v1, :cond_2c0
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1976,7 +2034,7 @@
 
     check-cast v1, [Ljava/lang/String;
 
-    .line 317
+    .line 339
     const/4 v2, 0x0
 
     aget-object v3, v1, v2
@@ -1986,22 +2044,22 @@
     aget-object v1, v1, v4
 
     invoke-static {v10, v3, v1, v2}, Lcom/mastermod/survey/ChatWindow;->addBubble(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)V
-    :try_end_28b
-    .catchall {:try_start_3 .. :try_end_28b} :catchall_28d
+    :try_end_2bf
+    .catchall {:try_start_3 .. :try_end_2bf} :catchall_2c1
 
-    .line 318
-    goto :goto_276
+    .line 340
+    goto :goto_2aa
 
-    .line 322
-    :cond_28c
-    :goto_28c
-    goto :goto_2a9
+    .line 344
+    :cond_2c0
+    :goto_2c0
+    goto :goto_2dd
 
-    .line 320
-    :catchall_28d
+    .line 342
+    :catchall_2c1
     move-exception v0
 
-    .line 321
+    .line 343
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2028,15 +2086,15 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 323
-    :goto_2a9
+    .line 345
+    :goto_2dd
     return-void
 .end method
 
 .method private static stream(Landroid/content/Context;Ljava/lang/String;Z)V
     .registers 14
 
-    .line 462
+    .line 484
     sget v0, Lcom/mastermod/survey/ChatWindow;->generation:I
 
     const/4 v1, 0x1
@@ -2045,22 +2103,22 @@
 
     sput v0, Lcom/mastermod/survey/ChatWindow;->generation:I
 
-    .line 463
+    .line 485
     invoke-static {p0}, Lcom/mastermod/survey/ChatWindow;->newStreamingBubble(Landroid/content/Context;)Landroid/widget/TextView;
 
     move-result-object p0
 
-    .line 464
+    .line 486
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 466
+    .line 488
     new-instance v4, Ljava/util/ArrayList;
 
     invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
 
-    .line 467
+    .line 489
     sget-object v3, Lcom/mastermod/survey/ChatWindow;->HISTORY:Ljava/util/List;
 
     invoke-interface {v3}, Ljava/util/List;->size()I
@@ -2069,7 +2127,7 @@
 
     sub-int/2addr v3, p2
 
-    .line 468
+    .line 490
     const/4 v10, 0x0
 
     move v5, v10
@@ -2077,7 +2135,7 @@
     :goto_1d
     if-ge v5, v3, :cond_41
 
-    .line 469
+    .line 491
     sget-object v6, Lcom/mastermod/survey/ChatWindow;->HISTORY:Ljava/util/List;
 
     invoke-interface {v6, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -2086,7 +2144,7 @@
 
     check-cast v6, [Ljava/lang/String;
 
-    .line 470
+    .line 492
     aget-object v7, v6, v10
 
     const-string v8, "user"
@@ -2102,7 +2160,7 @@
     :cond_32
     const-string v8, "model"
 
-    .line 471
+    .line 493
     :goto_34
     new-instance v7, Lkotlin/Pair;
 
@@ -2112,25 +2170,25 @@
 
     invoke-interface {v4, v7}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 468
+    .line 490
     add-int/lit8 v5, v5, 0x1
 
     goto :goto_1d
 
-    .line 475
+    .line 497
     :cond_41
     :try_start_41
     const-string v3, "fast"
 
     const-string v7, ""
 
-    new-instance v8, Lcom/mastermod/survey/ChatWindow$11;
+    new-instance v8, Lcom/mastermod/survey/ChatWindow$12;
 
-    invoke-direct {v8, v0, v2, p0}, Lcom/mastermod/survey/ChatWindow$11;-><init>(ILjava/lang/StringBuilder;Landroid/widget/TextView;)V
+    invoke-direct {v8, v0, v2, p0}, Lcom/mastermod/survey/ChatWindow$12;-><init>(ILjava/lang/StringBuilder;Landroid/widget/TextView;)V
 
-    new-instance v9, Lcom/mastermod/survey/ChatWindow$12;
+    new-instance v9, Lcom/mastermod/survey/ChatWindow$13;
 
-    invoke-direct {v9, v0, p0, v2, p2}, Lcom/mastermod/survey/ChatWindow$12;-><init>(ILandroid/widget/TextView;Ljava/lang/StringBuilder;Z)V
+    invoke-direct {v9, v0, p0, v2, p2}, Lcom/mastermod/survey/ChatWindow$13;-><init>(ILandroid/widget/TextView;Ljava/lang/StringBuilder;Z)V
 
     const/4 v6, 0x0
 
@@ -2140,17 +2198,17 @@
     :try_end_54
     .catchall {:try_start_41 .. :try_end_54} :catchall_55
 
-    .line 539
+    .line 561
     goto :goto_6e
 
-    .line 536
+    .line 558
     :catchall_55
     move-exception p1
 
-    .line 537
+    .line 559
     sput-boolean v10, Lcom/mastermod/survey/ChatWindow;->busy:Z
 
-    .line 538
+    .line 560
     new-instance p2, Ljava/lang/StringBuilder;
 
     invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
@@ -2171,7 +2229,7 @@
 
     invoke-virtual {p0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 540
+    .line 562
     :goto_6e
     return-void
 .end method
