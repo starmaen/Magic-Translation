@@ -25,7 +25,7 @@
 .method constructor <init>(Landroid/content/Context;)V
     .registers 2
 
-    .line 151
+    .line 152
     iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$2;->val$ctx:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,21 +38,21 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 154
+    .line 155
     invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetHISTORY()Ljava/util/List;
 
     move-result-object p1
 
     invoke-interface {p1}, Ljava/util/List;->clear()V
 
-    .line 155
+    .line 156
     invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetH()Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
 
     move-result-object p1
 
     if-eqz p1, :cond_16
 
-    .line 156
+    .line 157
     invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetH()Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
 
     move-result-object p1
@@ -61,7 +61,7 @@
 
     invoke-virtual {p1}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 158
+    .line 159
     :cond_16
     iget-object p1, p0, Lcom/mastermod/survey/ChatWindow$2;->val$ctx:Landroid/content/Context;
 
@@ -75,6 +75,6 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 159
+    .line 160
     return-void
 .end method

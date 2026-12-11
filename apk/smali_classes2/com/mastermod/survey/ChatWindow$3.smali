@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 173
+    .line 174
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,7 +32,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 176
+    .line 177
     invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetgeneration()I
 
     move-result p1
@@ -41,9 +41,9 @@
 
     invoke-static {p1}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfputgeneration(I)V
 
-    .line 177
+    .line 178
     invoke-static {}, Lcom/mastermod/survey/ChatWindow;->hide()V
 
-    .line 178
+    .line 179
     return-void
 .end method

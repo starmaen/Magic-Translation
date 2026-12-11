@@ -3,7 +3,7 @@
 .source "ChatWindow.java"
 
 # interfaces
-.implements Landroid/widget/TextView$OnEditorActionListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -18,15 +18,19 @@
 
 
 # instance fields
-.field final synthetic val$send:Landroid/widget/Button;
+.field final synthetic val$ctx:Landroid/content/Context;
+
+.field final synthetic val$input:Landroid/widget/EditText;
 
 
 # direct methods
-.method constructor <init>(Landroid/widget/Button;)V
-    .registers 2
+.method constructor <init>(Landroid/widget/EditText;Landroid/content/Context;)V
+    .registers 3
 
-    .line 290
-    iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$6;->val$send:Landroid/widget/Button;
+    .line 328
+    iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$6;->val$input:Landroid/widget/EditText;
+
+    iput-object p2, p0, Lcom/mastermod/survey/ChatWindow$6;->val$ctx:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -35,27 +39,47 @@
 
 
 # virtual methods
-.method public onEditorAction(Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z
+.method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 293
-    const/4 p1, 0x4
+    .line 331
+    iget-object p1, p0, Lcom/mastermod/survey/ChatWindow$6;->val$input:Landroid/widget/EditText;
 
-    if-ne p2, p1, :cond_a
+    invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
 
-    .line 294
-    iget-object p1, p0, Lcom/mastermod/survey/ChatWindow$6;->val$send:Landroid/widget/Button;
+    move-result-object p1
 
-    invoke-virtual {p1}, Landroid/widget/Button;->performClick()Z
+    invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
-    .line 295
-    const/4 p1, 0x1
+    move-result-object p1
 
-    return p1
+    invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
 
-    .line 297
-    :cond_a
-    const/4 p1, 0x0
+    move-result-object p1
 
-    return p1
+    .line 332
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    if-nez v0, :cond_15
+
+    .line 333
+    return-void
+
+    .line 335
+    :cond_15
+    iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$6;->val$input:Landroid/widget/EditText;
+
+    const-string v1, ""
+
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
+
+    .line 336
+    iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$6;->val$ctx:Landroid/content/Context;
+
+    invoke-static {v0, p1}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$smask(Landroid/content/Context;Ljava/lang/String;)V
+
+    .line 337
+    return-void
 .end method

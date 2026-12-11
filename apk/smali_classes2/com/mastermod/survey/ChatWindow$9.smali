@@ -3,7 +3,7 @@
 .source "ChatWindow.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -17,11 +17,17 @@
 .end annotation
 
 
-# direct methods
-.method constructor <init>()V
-    .registers 1
+# instance fields
+.field final synthetic val$ctx:Landroid/content/Context;
 
-    .line 424
+
+# direct methods
+.method constructor <init>(Landroid/content/Context;)V
+    .registers 2
+
+    .line 460
+    iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$9;->val$ctx:Landroid/content/Context;
+
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -29,31 +35,14 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 3
+.method public onClick(Landroid/view/View;)V
+    .registers 2
 
-    .line 428
-    :try_start_0
-    invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetH()Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
+    .line 463
+    iget-object p1, p0, Lcom/mastermod/survey/ChatWindow$9;->val$ctx:Landroid/content/Context;
 
-    move-result-object v0
+    invoke-static {p1}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$smregenerate(Landroid/content/Context;)V
 
-    iget-object v0, v0, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;->scroll:Landroid/widget/ScrollView;
-
-    const/16 v1, 0x82
-
-    invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->fullScroll(I)Z
-    :try_end_b
-    .catchall {:try_start_0 .. :try_end_b} :catchall_c
-
-    .line 430
-    goto :goto_d
-
-    .line 429
-    :catchall_c
-    move-exception v0
-
-    .line 431
-    :goto_d
+    .line 464
     return-void
 .end method

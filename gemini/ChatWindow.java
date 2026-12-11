@@ -4,6 +4,7 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
@@ -233,6 +234,7 @@ public final class ChatWindow {
                             android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
                             android.graphics.PixelFormat.TRANSLUCENT);
             params.gravity = Gravity.CENTER;
+            params.softInputMode = android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE;
 
             // drag by header
             header.setOnTouchListener(new View.OnTouchListener() {
@@ -273,6 +275,54 @@ public final class ChatWindow {
 
             wm.addView(root, params);
             H = holder;
+
+            // ---------- keyboard follow ----------
+            final int baseHeight = h;
+            root.getViewTreeObserver().addOnGlobalLayoutListener(
+                    new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
+                        private boolean kbOpen = false;
+
+                        @Override
+                        public void onGlobalLayout() {
+                            try {
+                                if (H == null || H.root != root) {
+                                    return;
+                                }
+                                Rect visible = new Rect();
+                                root.getWindowVisibleDisplayFrame(visible);
+                                int screenH = ctx.getResources().getDisplayMetrics().heightPixels;
+                                int screenW = ctx.getResources().getDisplayMetrics().widthPixels;
+                                int kbHeight = screenH - visible.bottom;
+                                boolean open = kbHeight > screenH / 6;
+                                if (open && !kbOpen) {
+                                    kbOpen = true;
+                                    params.gravity = Gravity.TOP | Gravity.START;
+                                    params.x = (screenW - params.width) / 2;
+                                    params.y = Math.max(dp(ctx, 16), visible.top + dp(ctx, 8));
+                                    params.height = Math.max(dp(ctx, 220),
+                                            visible.bottom - params.y - dp(ctx, 8));
+                                    wm.updateViewLayout(root, params);
+                                    H.scroll.post(new Runnable() {
+                                        @Override
+                                        public void run() {
+                                            try {
+                                                H.scroll.fullScroll(View.FOCUS_DOWN);
+                                            } catch (Throwable ignored) {
+                                            }
+                                        }
+                                    });
+                                } else if (!open && kbOpen) {
+                                    kbOpen = false;
+                                    params.gravity = Gravity.CENTER;
+                                    params.x = 0;
+                                    params.y = 0;
+                                    params.height = baseHeight;
+                                    wm.updateViewLayout(root, params);
+                                }
+                            } catch (Throwable ignored) {
+                            }
+                        }
+                    });
 
             // send handlers
             View.OnClickListener sendClick = new View.OnClickListener() {

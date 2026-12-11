@@ -37,7 +37,7 @@
 .method constructor <init>(Landroid/view/WindowManager$LayoutParams;Landroid/view/WindowManager;Landroid/widget/LinearLayout;)V
     .registers 4
 
-    .line 238
+    .line 240
     iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$4;->val$params:Landroid/view/WindowManager$LayoutParams;
 
     iput-object p2, p0, Lcom/mastermod/survey/ChatWindow$4;->val$wm:Landroid/view/WindowManager;
@@ -54,7 +54,7 @@
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .registers 7
 
-    .line 244
+    .line 246
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getAction()I
 
     move-result p1
@@ -63,13 +63,13 @@
 
     packed-switch p1, :pswitch_data_54
 
-    .line 261
+    .line 263
     :pswitch_8
     const/4 p1, 0x0
 
     return p1
 
-    .line 252
+    .line 254
     :pswitch_a
     iget-object p1, p0, Lcom/mastermod/survey/ChatWindow$4;->val$params:Landroid/view/WindowManager$LayoutParams;
 
@@ -89,7 +89,7 @@
 
     iput v1, p1, Landroid/view/WindowManager$LayoutParams;->x:I
 
-    .line 253
+    .line 255
     iget-object p1, p0, Lcom/mastermod/survey/ChatWindow$4;->val$params:Landroid/view/WindowManager$LayoutParams;
 
     iget v1, p0, Lcom/mastermod/survey/ChatWindow$4;->startY:I
@@ -108,14 +108,14 @@
 
     iput v1, p1, Landroid/view/WindowManager$LayoutParams;->y:I
 
-    .line 254
+    .line 256
     iget-object p1, p0, Lcom/mastermod/survey/ChatWindow$4;->val$params:Landroid/view/WindowManager$LayoutParams;
 
     const p2, 0x800033
 
     iput p2, p1, Landroid/view/WindowManager$LayoutParams;->gravity:I
 
-    .line 256
+    .line 258
     :try_start_2f
     iget-object p1, p0, Lcom/mastermod/survey/ChatWindow$4;->val$wm:Landroid/view/WindowManager;
 
@@ -127,18 +127,18 @@
     :try_end_38
     .catchall {:try_start_2f .. :try_end_38} :catchall_39
 
-    .line 258
+    .line 260
     goto :goto_3a
 
-    .line 257
+    .line 259
     :catchall_39
     move-exception p1
 
-    .line 259
+    .line 261
     :goto_3a
     return v0
 
-    .line 246
+    .line 248
     :pswitch_3b
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawX()F
 
@@ -146,28 +146,28 @@
 
     iput p1, p0, Lcom/mastermod/survey/ChatWindow$4;->downX:F
 
-    .line 247
+    .line 249
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawY()F
 
     move-result p1
 
     iput p1, p0, Lcom/mastermod/survey/ChatWindow$4;->downY:F
 
-    .line 248
+    .line 250
     iget-object p1, p0, Lcom/mastermod/survey/ChatWindow$4;->val$params:Landroid/view/WindowManager$LayoutParams;
 
     iget p1, p1, Landroid/view/WindowManager$LayoutParams;->x:I
 
     iput p1, p0, Lcom/mastermod/survey/ChatWindow$4;->startX:I
 
-    .line 249
+    .line 251
     iget-object p1, p0, Lcom/mastermod/survey/ChatWindow$4;->val$params:Landroid/view/WindowManager$LayoutParams;
 
     iget p1, p1, Landroid/view/WindowManager$LayoutParams;->y:I
 
     iput p1, p0, Lcom/mastermod/survey/ChatWindow$4;->startY:I
 
-    .line 250
+    .line 252
     return v0
 
     :pswitch_data_54
