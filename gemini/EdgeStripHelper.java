@@ -1,18 +1,21 @@
 package com.mastermod.survey;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.WindowManager;
 
 /**
  * Edge-hide behaviour for the floating ball:
  * drag the ball to a screen edge → it collapses into a slim green strip;
  * tap the strip → the ball reappears (inset from the edge) and can be moved anywhere.
+ *
+ * Hardened: never leaves orphan strips (cleanup on re-wrap, on re-snap, on destroy).
+ * Snapping only happens after a real drag (not a simple tap).
  */
 public final class EdgeStripHelper {
 
@@ -32,17 +35,35 @@ public final class EdgeStripHelper {
     /** Called from FloatingService smali right after the original touch listener is set. */
     public static void wrap(View ball, View.OnTouchListener original) {
         try {
+            cleanup(); // a new ball means any old strip must go
             ballView = ball;
-            ball.setOnTouchListener(new Listener(original));
+            ball.setOnTouchListener(new Listener(original, ball.getContext()));
         } catch (Throwable ignored) {
         }
     }
 
+    /** Remove any visible strip and forget stale views (service destroyed/restarted). */
+    public static void cleanup() {
+        try {
+            if (wm != null && strip != null) {
+                wm.removeView(strip);
+            }
+        } catch (Throwable ignored) {
+        }
+        strip = null;
+        stripEdge = -1;
+    }
+
     private static final class Listener implements View.OnTouchListener {
         private final View.OnTouchListener orig;
+        private final Context ctx;
+        private float downX;
+        private float downY;
+        private boolean moved;
 
-        Listener(View.OnTouchListener o) {
+        Listener(View.OnTouchListener o, Context c) {
             orig = o;
+            ctx = c;
         }
 
         @Override
@@ -54,13 +75,33 @@ public final class EdgeStripHelper {
                 }
             } catch (Throwable ignored) {
             }
-            if (e.getAction() == MotionEvent.ACTION_UP) {
-                v.post(new Runnable() {
-                    @Override
-                    public void run() {
-                        maybeSnap();
-                    }
-                });
+            try {
+                int slop = ViewConfiguration.get(ctx).getScaledTouchSlop();
+                switch (e.getAction()) {
+                    case MotionEvent.ACTION_DOWN:
+                        downX = e.getRawX();
+                        downY = e.getRawY();
+                        moved = false;
+                        break;
+                    case MotionEvent.ACTION_MOVE:
+                        if (Math.abs(e.getRawX() - downX) > slop
+                                || Math.abs(e.getRawY() - downY) > slop) {
+                            moved = true;
+                        }
+                        break;
+                    case MotionEvent.ACTION_UP:
+                        if (moved) {
+                            v.post(new Runnable() {
+                                @Override
+                                public void run() {
+                                    maybeSnap();
+                                }
+                            });
+                        }
+                        moved = false;
+                        break;
+                }
+            } catch (Throwable ignored) {
             }
             return r;
         }
@@ -101,10 +142,12 @@ public final class EdgeStripHelper {
 
     private static void snap(Context ctx, int edge, int[] loc, int w, int h, int sw, int sh) {
         try {
+            // NEVER leave an orphan strip behind
+            cleanup();
+
             ballView.setVisibility(View.INVISIBLE);
             stripEdge = edge;
 
-            final Context fctx = ctx;
             View bar = new View(ctx);
             GradientDrawable d = new GradientDrawable();
             d.setShape(GradientDrawable.RECTANGLE);
@@ -125,8 +168,7 @@ public final class EdgeStripHelper {
                 vx = Math.max(dp(ctx, 60), Math.min(loc[0], sw - longSide - dp(ctx, 60)));
             }
 
-            final int fx = vx;
-            final int fy = vy;
+            final Context fctx = ctx;
             bar.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -141,8 +183,8 @@ public final class EdgeStripHelper {
                     WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
                     android.graphics.PixelFormat.TRANSLUCENT);
             p.gravity = Gravity.TOP | Gravity.START;
-            p.x = fx;
-            p.y = fy;
+            p.x = vx;
+            p.y = vy;
 
             WindowManager manager = (WindowManager) ctx.getSystemService(Context.WINDOW_SERVICE);
             if (manager == null) {
@@ -156,16 +198,10 @@ public final class EdgeStripHelper {
     }
 
     private static void unSnap(Context ctx) {
-        try {
-            if (wm != null && strip != null) {
-                wm.removeView(strip);
-            }
-        } catch (Throwable ignored) {
-        }
-        strip = null;
+        cleanup();
         try {
             View ball = ballView;
-            if (ball != null) {
+            if (ball != null && ball.getWindowToken() != null) {
                 ball.setVisibility(View.VISIBLE);
                 int sw = ctx.getResources().getDisplayMetrics().widthPixels;
                 int sh = ctx.getResources().getDisplayMetrics().heightPixels;

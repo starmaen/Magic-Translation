@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/mastermod/survey/EdgeStripHelper$Listener;)V
     .registers 2
 
-    .line 58
+    .line 94
     iput-object p1, p0, Lcom/mastermod/survey/EdgeStripHelper$Listener$1;->this$0:Lcom/mastermod/survey/EdgeStripHelper$Listener;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,9 +38,9 @@
 .method public run()V
     .registers 1
 
-    .line 61
+    .line 97
     invoke-static {}, Lcom/mastermod/survey/EdgeStripHelper;->-$$Nest$smmaybeSnap()V
 
-    .line 62
+    .line 98
     return-void
 .end method

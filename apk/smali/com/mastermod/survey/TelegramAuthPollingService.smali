@@ -195,7 +195,7 @@
 
     check-cast p0, Landroid/content/Context;
 
-    const-class v1, Lcom/mastermod/survey/LoginActivity;
+    const-class v1, Lcom/mastermod/survey/LoginGateActivity;
 
     invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 

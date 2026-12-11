@@ -4572,6 +4572,8 @@
 
     sput-object v0, Lcom/mastermod/survey/FloatingService;->running:Lcom/mastermod/survey/FloatingService;
 
+    invoke-static {}, Lcom/mastermod/survey/EdgeStripHelper;->cleanup()V
+
     .line 862
     iget-object v0, p0, Lcom/mastermod/survey/FloatingService;->activeChatCall:Lokhttp3/Call;
 
