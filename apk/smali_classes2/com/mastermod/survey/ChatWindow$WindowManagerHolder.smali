@@ -23,10 +23,6 @@
 
 .field scroll:Landroid/widget/ScrollView;
 
-.field send:Landroid/widget/Button;
-
-.field subtitle:Landroid/widget/TextView;
-
 .field wm:Landroid/view/WindowManager;
 
 
@@ -34,7 +30,7 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 45
+    .line 50
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void

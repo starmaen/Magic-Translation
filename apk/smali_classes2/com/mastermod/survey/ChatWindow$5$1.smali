@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/mastermod/survey/ChatWindow$5;)V
     .registers 2
 
-    .line 305
+    .line 269
     iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$5$1;->this$0:Lcom/mastermod/survey/ChatWindow$5;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,28 +38,26 @@
 .method public run()V
     .registers 3
 
-    .line 309
+    .line 273
     :try_start_0
-    invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetH()Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
+    iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$5$1;->this$0:Lcom/mastermod/survey/ChatWindow$5;
 
-    move-result-object v0
-
-    iget-object v0, v0, Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;->scroll:Landroid/widget/ScrollView;
+    iget-object v0, v0, Lcom/mastermod/survey/ChatWindow$5;->val$scroll:Landroid/widget/ScrollView;
 
     const/16 v1, 0x82
 
     invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->fullScroll(I)Z
-    :try_end_b
-    .catchall {:try_start_0 .. :try_end_b} :catchall_c
+    :try_end_9
+    .catchall {:try_start_0 .. :try_end_9} :catchall_a
 
-    .line 311
-    goto :goto_d
+    .line 275
+    goto :goto_b
 
-    .line 310
-    :catchall_c
+    .line 274
+    :catchall_a
     move-exception v0
 
-    .line 312
-    :goto_d
+    .line 276
+    :goto_b
     return-void
 .end method

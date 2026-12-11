@@ -3,7 +3,7 @@
 .source "ChatWindow.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
@@ -25,7 +25,7 @@
 .method constructor <init>(Landroid/content/Context;)V
     .registers 2
 
-    .line 460
+    .line 403
     iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$9;->val$ctx:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,14 +35,14 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
+.method public run()V
     .registers 2
 
-    .line 463
-    iget-object p1, p0, Lcom/mastermod/survey/ChatWindow$9;->val$ctx:Landroid/content/Context;
+    .line 406
+    iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$9;->val$ctx:Landroid/content/Context;
 
-    invoke-static {p1}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$smregenerate(Landroid/content/Context;)V
+    invoke-static {v0}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$smregenerate(Landroid/content/Context;)V
 
-    .line 464
+    .line 407
     return-void
 .end method

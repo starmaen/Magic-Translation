@@ -29,7 +29,7 @@
 .method constructor <init>(Lcom/mastermod/survey/ChatWindow$12;Ljava/lang/Object;Ljava/lang/String;)V
     .registers 4
 
-    .line 562
+    .line 504
     iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$12$1;->this$0:Lcom/mastermod/survey/ChatWindow$12;
 
     iput-object p2, p0, Lcom/mastermod/survey/ChatWindow$12$1;->val$err:Ljava/lang/Object;
@@ -46,12 +46,12 @@
 .method public run()V
     .registers 6
 
-    .line 565
+    .line 507
     const/4 v0, 0x0
 
     invoke-static {v0}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfputbusy(Z)V
 
-    .line 566
+    .line 508
     iget-object v1, p0, Lcom/mastermod/survey/ChatWindow$12$1;->this$0:Lcom/mastermod/survey/ChatWindow$12;
 
     iget v1, v1, Lcom/mastermod/survey/ChatWindow$12;->val$gen:I
@@ -70,13 +70,13 @@
 
     goto/16 :goto_b3
 
-    .line 569
+    .line 511
     :cond_16
     iget-object v1, p0, Lcom/mastermod/survey/ChatWindow$12$1;->val$err:Ljava/lang/Object;
 
     if-eqz v1, :cond_45
 
-    .line 570
+    .line 512
     iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$12$1;->this$0:Lcom/mastermod/survey/ChatWindow$12;
 
     iget-object v0, v0, Lcom/mastermod/survey/ChatWindow$12;->val$bubble:Landroid/widget/TextView;
@@ -107,18 +107,18 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 571
+    .line 513
     iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$12$1;->this$0:Lcom/mastermod/survey/ChatWindow$12;
 
     iget-object v0, v0, Lcom/mastermod/survey/ChatWindow$12;->val$bubble:Landroid/widget/TextView;
 
-    const v1, -0x35a5b
+    const v1, -0x6b5c48
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
     goto :goto_b2
 
-    .line 573
+    .line 515
     :cond_45
     iget-object v1, p0, Lcom/mastermod/survey/ChatWindow$12$1;->val$text:Ljava/lang/String;
 
@@ -132,7 +132,7 @@
 
     if-lez v1, :cond_54
 
-    .line 574
+    .line 516
     iget-object v1, p0, Lcom/mastermod/survey/ChatWindow$12$1;->val$text:Ljava/lang/String;
 
     goto :goto_5c
@@ -146,7 +146,7 @@
 
     move-result-object v1
 
-    .line 575
+    .line 517
     :goto_5c
     iget-object v2, p0, Lcom/mastermod/survey/ChatWindow$12$1;->this$0:Lcom/mastermod/survey/ChatWindow$12;
 
@@ -154,7 +154,7 @@
 
     invoke-virtual {v2, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 576
+    .line 518
     iget-object v2, p0, Lcom/mastermod/survey/ChatWindow$12$1;->this$0:Lcom/mastermod/survey/ChatWindow$12;
 
     iget-object v2, v2, Lcom/mastermod/survey/ChatWindow$12;->val$bubble:Landroid/widget/TextView;
@@ -163,7 +163,7 @@
 
     invoke-static {v2, v3}, Landroid/text/util/Linkify;->addLinks(Landroid/widget/TextView;I)Z
 
-    .line 577
+    .line 519
     iget-object v2, p0, Lcom/mastermod/survey/ChatWindow$12$1;->this$0:Lcom/mastermod/survey/ChatWindow$12;
 
     iget-boolean v2, v2, Lcom/mastermod/survey/ChatWindow$12;->val$newTurn:Z
@@ -172,7 +172,7 @@
 
     if-eqz v2, :cond_7f
 
-    .line 578
+    .line 520
     invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetHISTORY()Ljava/util/List;
 
     move-result-object v0
@@ -185,7 +185,7 @@
 
     goto :goto_b2
 
-    .line 581
+    .line 522
     :cond_7f
     invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetHISTORY()Ljava/util/List;
 
@@ -200,7 +200,7 @@
     :goto_88
     if-ltz v2, :cond_a7
 
-    .line 582
+    .line 523
     invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetHISTORY()Ljava/util/List;
 
     move-result-object v3
@@ -219,23 +219,23 @@
 
     if-eqz v3, :cond_a4
 
-    .line 583
+    .line 524
     invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetHISTORY()Ljava/util/List;
 
     move-result-object v0
 
     invoke-interface {v0, v2}, Ljava/util/List;->remove(I)Ljava/lang/Object;
 
-    .line 584
+    .line 525
     goto :goto_a7
 
-    .line 581
+    .line 522
     :cond_a4
     add-int/lit8 v2, v2, -0x1
 
     goto :goto_88
 
-    .line 587
+    .line 528
     :cond_a7
     :goto_a7
     invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetHISTORY()Ljava/util/List;
@@ -248,11 +248,11 @@
 
     invoke-interface {v0, v1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 590
+    .line 531
     :goto_b2
     return-void
 
-    .line 567
+    .line 509
     :cond_b3
     :goto_b3
     return-void

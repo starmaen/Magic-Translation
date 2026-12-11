@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/mastermod/survey/ChatWindow$11$1;)V
     .registers 2
 
-    .line 545
+    .line 487
     iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$11$1$1;->this$1:Lcom/mastermod/survey/ChatWindow$11$1;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .registers 3
 
-    .line 549
+    .line 491
     :try_start_0
     invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetH()Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
 
@@ -52,14 +52,14 @@
     :try_end_b
     .catchall {:try_start_0 .. :try_end_b} :catchall_c
 
-    .line 551
+    .line 493
     goto :goto_d
 
-    .line 550
+    .line 492
     :catchall_c
     move-exception v0
 
-    .line 552
+    .line 494
     :goto_d
     return-void
 .end method

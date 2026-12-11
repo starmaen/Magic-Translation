@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 625
+    .line 566
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,7 +32,7 @@
 .method public run()V
     .registers 3
 
-    .line 629
+    .line 570
     :try_start_0
     invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetH()Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
 
@@ -46,14 +46,14 @@
     :try_end_b
     .catchall {:try_start_0 .. :try_end_b} :catchall_c
 
-    .line 631
+    .line 572
     goto :goto_d
 
-    .line 630
+    .line 571
     :catchall_c
     move-exception v0
 
-    .line 632
+    .line 573
     :goto_d
     return-void
 .end method

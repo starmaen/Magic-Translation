@@ -27,7 +27,7 @@
 .method constructor <init>(Landroid/widget/EditText;Landroid/content/Context;)V
     .registers 3
 
-    .line 328
+    .line 289
     iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$6;->val$input:Landroid/widget/EditText;
 
     iput-object p2, p0, Lcom/mastermod/survey/ChatWindow$6;->val$ctx:Landroid/content/Context;
@@ -42,7 +42,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 331
+    .line 292
     iget-object p1, p0, Lcom/mastermod/survey/ChatWindow$6;->val$input:Landroid/widget/EditText;
 
     invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
@@ -57,17 +57,17 @@
 
     move-result-object p1
 
-    .line 332
+    .line 293
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
     move-result v0
 
     if-nez v0, :cond_15
 
-    .line 333
+    .line 294
     return-void
 
-    .line 335
+    .line 296
     :cond_15
     iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$6;->val$input:Landroid/widget/EditText;
 
@@ -75,11 +75,11 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 336
+    .line 297
     iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$6;->val$ctx:Landroid/content/Context;
 
     invoke-static {v0, p1}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$smask(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 337
+    .line 298
     return-void
 .end method

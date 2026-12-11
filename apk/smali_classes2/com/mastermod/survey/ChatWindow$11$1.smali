@@ -27,7 +27,7 @@
 .method constructor <init>(Lcom/mastermod/survey/ChatWindow$11;Ljava/lang/String;)V
     .registers 3
 
-    .line 537
+    .line 479
     iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$11$1;->this$0:Lcom/mastermod/survey/ChatWindow$11;
 
     iput-object p2, p0, Lcom/mastermod/survey/ChatWindow$11$1;->val$piece:Ljava/lang/String;
@@ -42,7 +42,7 @@
 .method public run()V
     .registers 3
 
-    .line 540
+    .line 482
     iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$11$1;->this$0:Lcom/mastermod/survey/ChatWindow$11;
 
     iget v0, v0, Lcom/mastermod/survey/ChatWindow$11;->val$gen:I
@@ -61,7 +61,7 @@
 
     goto :goto_32
 
-    .line 543
+    .line 485
     :cond_11
     iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$11$1;->this$0:Lcom/mastermod/survey/ChatWindow$11;
 
@@ -71,7 +71,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 544
+    .line 486
     iget-object v0, p0, Lcom/mastermod/survey/ChatWindow$11$1;->this$0:Lcom/mastermod/survey/ChatWindow$11;
 
     iget-object v0, v0, Lcom/mastermod/survey/ChatWindow$11;->val$bubble:Landroid/widget/TextView;
@@ -80,7 +80,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->append(Ljava/lang/CharSequence;)V
 
-    .line 545
+    .line 487
     invoke-static {}, Lcom/mastermod/survey/ChatWindow;->-$$Nest$sfgetH()Lcom/mastermod/survey/ChatWindow$WindowManagerHolder;
 
     move-result-object v0
@@ -93,10 +93,10 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->post(Ljava/lang/Runnable;)Z
 
-    .line 554
+    .line 496
     return-void
 
-    .line 541
+    .line 483
     :cond_32
     :goto_32
     return-void
