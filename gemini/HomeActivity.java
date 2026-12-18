@@ -150,7 +150,35 @@ public final class HomeActivity extends Activity {
                     }
                 });
 
-        // ---- 5) floating ball (optional) ----
+        // ---- 5) AI chat (standalone screen) ----
+        addCard(root, "🤖  محادثة الذكاء الاصطناعي",
+                "شاشة دردشة مستقلة مع النموذج المفعّل — أسئلة عامة وترجمات",
+                0xFF3B82F6, new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        try {
+                            startActivity(new Intent(HomeActivity.this, ChatActivity.class));
+                        } catch (Throwable t) {
+                            Toast.makeText(HomeActivity.this, "تعذّر فتح المحادثة", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                });
+
+        // ---- 6) two-way voice translation ----
+        addCard(root, "🎙️  ترجمة صوتية بين طرفين",
+                "كل طرف يتحدث أو يكتب بلغته والآخر يقرأ ويسمع بلغته",
+                0xFFEC4899, new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        try {
+                            startActivity(new Intent(HomeActivity.this, VoiceActivity.class));
+                        } catch (Throwable t) {
+                            Toast.makeText(HomeActivity.this, "تعذّر فتح الترجمة الصوتية", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                });
+
+        // ---- 7) floating ball (optional) ----
         addCard(root, "💬  الكرة العائمة والمحادثة",
                 "تشغيل الكرة العائمة للدردشة وترجمة الشاشة الكاملة",
                 0xFF334155, new View.OnClickListener() {
@@ -169,7 +197,7 @@ public final class HomeActivity extends Activity {
         bsLp.bottomMargin = dp(14);
         root.addView(ballStatus, bsLp);
 
-        // ---- 6) settings ----
+        // ---- 8) settings ----
         addCard(root, "⚙️  الإعدادات والمزودون",
                 "المفتاح والنموذج والمنصات",
                 0xFF475569, new View.OnClickListener() {
@@ -182,7 +210,7 @@ public final class HomeActivity extends Activity {
                     }
                 });
 
-        // ---- 7) account ----
+        // ---- 9) account ----
         addCard(root, "👤  حسابي الشخصي",
                 "بيانات الحساب",
                 0xFF475569, new View.OnClickListener() {

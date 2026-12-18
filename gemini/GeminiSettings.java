@@ -284,15 +284,32 @@ public final class GeminiSettings extends Activity {
             @Override
             public void onClick(View v) {
                 try {
-                    ChatWindow.show(GeminiSettings.this);
+                    startActivity(new Intent(GeminiSettings.this, ChatActivity.class));
                 } catch (Throwable ignored) {
                 }
             }
         });
         LinearLayout.LayoutParams cbLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        cbLp.bottomMargin = dp(20);
+        cbLp.bottomMargin = dp(10);
         root.addView(chatBtn, cbLp);
+
+        Button voiceBtn = new Button(this);
+        voiceBtn.setText("🎙️  ترجمة صوتية بين طرفين");
+        styleButton(voiceBtn, 0xFFEC4899);
+        voiceBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                try {
+                    startActivity(new Intent(GeminiSettings.this, VoiceActivity.class));
+                } catch (Throwable ignored) {
+                }
+            }
+        });
+        LinearLayout.LayoutParams vbLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        vbLp.bottomMargin = dp(20);
+        root.addView(voiceBtn, vbLp);
 
         // ---- footer ----
         TextView foot = label("المفتاح والاختيار يُحفظان داخل الجهاز فقط.\n"

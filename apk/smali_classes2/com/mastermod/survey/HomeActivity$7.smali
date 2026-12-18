@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/mastermod/survey/HomeActivity;)V
     .registers 2
 
-    .line 188
+    .line 184
     iput-object p1, p0, Lcom/mastermod/survey/HomeActivity$7;->this$0:Lcom/mastermod/survey/HomeActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -36,32 +36,13 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 5
+    .registers 2
 
-    .line 192
-    :try_start_0
+    .line 187
     iget-object p1, p0, Lcom/mastermod/survey/HomeActivity$7;->this$0:Lcom/mastermod/survey/HomeActivity;
 
-    new-instance v0, Landroid/content/Intent;
+    invoke-static {p1}, Lcom/mastermod/survey/HomeActivity;->-$$Nest$mtoggleBall(Lcom/mastermod/survey/HomeActivity;)V
 
-    iget-object v1, p0, Lcom/mastermod/survey/HomeActivity$7;->this$0:Lcom/mastermod/survey/HomeActivity;
-
-    const-class v2, Lcom/mastermod/survey/ProfileActivity;
-
-    invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
-
-    invoke-virtual {p1, v0}, Lcom/mastermod/survey/HomeActivity;->startActivity(Landroid/content/Intent;)V
-    :try_end_e
-    .catchall {:try_start_0 .. :try_end_e} :catchall_f
-
-    .line 194
-    goto :goto_10
-
-    .line 193
-    :catchall_f
-    move-exception p1
-
-    .line 195
-    :goto_10
+    .line 188
     return-void
 .end method

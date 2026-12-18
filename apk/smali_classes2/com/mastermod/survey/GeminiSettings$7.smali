@@ -3,12 +3,12 @@
 .source "GeminiSettings.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/mastermod/survey/GeminiSettings;->setStatus(ILjava/lang/String;I)V
+    value = Lcom/mastermod/survey/GeminiSettings;->buildUi()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,30 +20,13 @@
 # instance fields
 .field final synthetic this$0:Lcom/mastermod/survey/GeminiSettings;
 
-.field final synthetic val$dotColor:I
-
-.field final synthetic val$msg:Ljava/lang/String;
-
-.field final synthetic val$textColor:I
-
 
 # direct methods
-.method constructor <init>(Lcom/mastermod/survey/GeminiSettings;ILjava/lang/String;I)V
-    .registers 5
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
+.method constructor <init>(Lcom/mastermod/survey/GeminiSettings;)V
+    .registers 2
 
-    .line 371
+    .line 300
     iput-object p1, p0, Lcom/mastermod/survey/GeminiSettings$7;->this$0:Lcom/mastermod/survey/GeminiSettings;
-
-    iput p2, p0, Lcom/mastermod/survey/GeminiSettings$7;->val$dotColor:I
-
-    iput-object p3, p0, Lcom/mastermod/survey/GeminiSettings$7;->val$msg:Ljava/lang/String;
-
-    iput p4, p0, Lcom/mastermod/survey/GeminiSettings$7;->val$textColor:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -52,38 +35,33 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 3
+.method public onClick(Landroid/view/View;)V
+    .registers 5
 
-    .line 374
-    iget-object v0, p0, Lcom/mastermod/survey/GeminiSettings$7;->this$0:Lcom/mastermod/survey/GeminiSettings;
+    .line 304
+    :try_start_0
+    iget-object p1, p0, Lcom/mastermod/survey/GeminiSettings$7;->this$0:Lcom/mastermod/survey/GeminiSettings;
 
-    iget v1, p0, Lcom/mastermod/survey/GeminiSettings$7;->val$dotColor:I
+    new-instance v0, Landroid/content/Intent;
 
-    invoke-static {v0, v1}, Lcom/mastermod/survey/GeminiSettings;->-$$Nest$msetDot(Lcom/mastermod/survey/GeminiSettings;I)V
+    iget-object v1, p0, Lcom/mastermod/survey/GeminiSettings$7;->this$0:Lcom/mastermod/survey/GeminiSettings;
 
-    .line 375
-    iget-object v0, p0, Lcom/mastermod/survey/GeminiSettings$7;->this$0:Lcom/mastermod/survey/GeminiSettings;
+    const-class v2, Lcom/mastermod/survey/VoiceActivity;
 
-    invoke-static {v0}, Lcom/mastermod/survey/GeminiSettings;->-$$Nest$fgetstatusText(Lcom/mastermod/survey/GeminiSettings;)Landroid/widget/TextView;
+    invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    move-result-object v0
+    invoke-virtual {p1, v0}, Lcom/mastermod/survey/GeminiSettings;->startActivity(Landroid/content/Intent;)V
+    :try_end_e
+    .catchall {:try_start_0 .. :try_end_e} :catchall_f
 
-    iget-object v1, p0, Lcom/mastermod/survey/GeminiSettings$7;->val$msg:Ljava/lang/String;
+    .line 306
+    goto :goto_10
 
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    .line 305
+    :catchall_f
+    move-exception p1
 
-    .line 376
-    iget-object v0, p0, Lcom/mastermod/survey/GeminiSettings$7;->this$0:Lcom/mastermod/survey/GeminiSettings;
-
-    invoke-static {v0}, Lcom/mastermod/survey/GeminiSettings;->-$$Nest$fgetstatusText(Lcom/mastermod/survey/GeminiSettings;)Landroid/widget/TextView;
-
-    move-result-object v0
-
-    iget v1, p0, Lcom/mastermod/survey/GeminiSettings$7;->val$textColor:I
-
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
-
-    .line 377
+    .line 307
+    :goto_10
     return-void
 .end method

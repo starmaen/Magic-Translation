@@ -36,24 +36,32 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 2
+    .registers 5
 
     .line 287
     :try_start_0
     iget-object p1, p0, Lcom/mastermod/survey/GeminiSettings$6;->this$0:Lcom/mastermod/survey/GeminiSettings;
 
-    invoke-static {p1}, Lcom/mastermod/survey/ChatWindow;->show(Landroid/content/Context;)V
-    :try_end_5
-    .catchall {:try_start_0 .. :try_end_5} :catchall_6
+    new-instance v0, Landroid/content/Intent;
+
+    iget-object v1, p0, Lcom/mastermod/survey/GeminiSettings$6;->this$0:Lcom/mastermod/survey/GeminiSettings;
+
+    const-class v2, Lcom/mastermod/survey/ChatActivity;
+
+    invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    invoke-virtual {p1, v0}, Lcom/mastermod/survey/GeminiSettings;->startActivity(Landroid/content/Intent;)V
+    :try_end_e
+    .catchall {:try_start_0 .. :try_end_e} :catchall_f
 
     .line 289
-    goto :goto_7
+    goto :goto_10
 
     .line 288
-    :catchall_6
+    :catchall_f
     move-exception p1
 
     .line 290
-    :goto_7
+    :goto_10
     return-void
 .end method

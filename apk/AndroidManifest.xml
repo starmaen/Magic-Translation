@@ -4,6 +4,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
     <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <permission android:name="com.mastermod.survey.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
     <uses-permission android:name="com.mastermod.survey.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
@@ -17,6 +18,8 @@
         <activity android:exported="false" android:name="com.mastermod.survey.MainActivity"/>
         <activity android:exported="false" android:label="Magic Translation" android:name="com.mastermod.survey.HomeActivity" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
         <activity android:exported="false" android:label="الترجمة" android:name="com.mastermod.survey.TranslateActivity" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
+        <activity android:exported="false" android:label="المحادثة" android:name="com.mastermod.survey.ChatActivity" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" android:windowSoftInputMode="adjustResize"/>
+        <activity android:exported="false" android:label="ترجمة صوتية" android:name="com.mastermod.survey.VoiceActivity" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" android:windowSoftInputMode="adjustResize"/>
         <activity android:exported="false" android:label="الإعدادات" android:name="com.mastermod.survey.GeminiSettings" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
         <activity android:exported="false" android:label="الدخول" android:name="com.mastermod.survey.LoginGateActivity" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
         <activity android:exported="false" android:label="حسابي الشخصي" android:name="com.mastermod.survey.ProfileActivity" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
