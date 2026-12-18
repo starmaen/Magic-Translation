@@ -174,7 +174,7 @@ public final class LensOverlay {
             ztv.setTextColor(0xFFE2E8F0);
             ztv.setTextSize(15f);
             ztv.setGravity(Gravity.START);
-            ztv.setTextDirection(View.TEXT_DIRECTION_ANYRTL);
+            ztv.setTextDirection(View.TEXT_DIRECTION_ANY_RTL);
             ztv.setPadding(dp(ctx, 8), dp(ctx, 6), dp(ctx, 8), dp(ctx, 6));
             zone.addView(ztv, new FrameLayout.LayoutParams(
                     FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT));
@@ -347,11 +347,10 @@ public final class LensOverlay {
             if (sw <= 0 || sh <= 0 || w <= 0 || h <= hh) {
                 return;
             }
-            // crop = the capture zone only (below the header), measured BEFORE any text grows it
-            int zoneH = zoneLp != null ? Math.min(zoneLp.height, baseZoneH > 0 ? zoneLp.height : h) : h - hh;
-            int top = loc[1] + hh + dp(ctx, 6);
-            int cropH = Math.min(h - hh - dp(ctx, 12), zoneH);
-            GeminiChat.cropRect = new float[]{loc[0] / sw, top / sh, w / sw, cropH / sh};
+            // crop = content zone only (below the header)
+            GeminiChat.cropRect = new float[]{
+                    loc[0] / sw, (loc[1] + hh + dp(ctx, 6)) / sh,
+                    w / sw, (h - hh - dp(ctx, 12)) / sh};
             GeminiChat.overridePrompt = null;
             pendingLens = true;
             Toast.makeText(ctx, "✂️ جارٍ التقاط الجزء وترجمته…", Toast.LENGTH_SHORT).show();
