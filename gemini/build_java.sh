@@ -2,7 +2,7 @@
 # =============================================================
 #  Rebuild the Gemini/settings/login/lens classes from Java,
 #  then copy the generated smali into apk/smali_classes2/.
-#  NOTE: compiles against a modern android-all jar (API 33) so that
+#  NOTE: compiles against a modern android-all jar so that
 #  MediaProjection / ImageReader / PdfRenderer / SpeechRecognizer APIs are visible.
 # =============================================================
 set -e
@@ -11,7 +11,21 @@ mkdir -p tools classes dex_out smali_out
 rm -rf classes/* dex_out/* smali_out/*
 M=https://repo1.maven.org/maven2
 get() { [ -f "tools/$2" ] || { echo "  تحميل $2..."; curl -fsSL -o "tools/$2" "$1"; }; }
-get $M/org/robolectric/android-all/13-robolectric-9030017/android-all-13-robolectric-9030017.jar android-all.jar
+
+# android-all: try several known versions until one downloads
+if [ ! -s tools/android-all.jar ]; then
+  for V in 13-robolectric-9030017 14-robolectric-10818077-i7 14-robolectric-10818077-i4 \
+           12.1.0-robolectric-8229987 12-robolectric-7732740 11-robolectric-6757853; do
+    echo "  محاولة android-all $V ..."
+    if curl -fsSL -o tools/android-all.jar "$M/org/robolectric/android-all/$V/android-all-$V.jar" \
+       && [ -s tools/android-all.jar ]; then
+      echo "  ✔ android-all $V"; break
+    fi
+    rm -f tools/android-all.jar
+  done
+fi
+[ -s tools/android-all.jar ] || { echo "❌ تعذّر تنزيل android-all"; exit 1; }
+
 get $M/com/squareup/okhttp3/okhttp/4.12.0/okhttp-4.12.0.jar okhttp.jar
 get $M/com/squareup/okio/okio-jvm/3.6.0/okio-jvm-3.6.0.jar okio.jar
 get $M/org/jetbrains/kotlin/kotlin-stdlib/1.9.22/kotlin-stdlib-1.9.22.jar kotlin-stdlib.jar
