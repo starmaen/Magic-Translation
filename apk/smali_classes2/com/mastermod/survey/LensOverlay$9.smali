@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/mastermod/survey/LensOverlay;->beforeCapture()V
+    value = Lcom/mastermod/survey/LensOverlay;->restoreVisible()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 466
+    .line 458
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,7 +32,7 @@
 .method public run()V
     .registers 3
 
-    .line 470
+    .line 462
     :try_start_0
     invoke-static {}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$sfgetlensView()Landroid/widget/LinearLayout;
 
@@ -40,26 +40,26 @@
 
     if-eqz v0, :cond_e
 
-    .line 471
+    .line 463
     invoke-static {}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$sfgetlensView()Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    const/4 v1, 0x4
+    const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
     :try_end_e
     .catchall {:try_start_0 .. :try_end_e} :catchall_f
 
-    .line 474
+    .line 466
     :cond_e
     goto :goto_10
 
-    .line 473
+    .line 465
     :catchall_f
     move-exception v0
 
-    .line 475
+    .line 467
     :goto_10
     return-void
 .end method

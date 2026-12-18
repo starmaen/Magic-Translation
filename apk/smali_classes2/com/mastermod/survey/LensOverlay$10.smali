@@ -3,12 +3,12 @@
 .source "LensOverlay.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Lkotlin/jvm/functions/Function1;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/mastermod/survey/LensOverlay;->restoreVisible()V
+    value = Lcom/mastermod/survey/LensOverlay;->onCaptured([B)Z
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -16,12 +16,33 @@
     name = null
 .end annotation
 
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Lkotlin/jvm/functions/Function1<",
+        "Ljava/lang/String;",
+        "Lkotlin/Unit;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field final synthetic val$first:[Z
+
 
 # direct methods
-.method constructor <init>()V
-    .registers 1
+.method constructor <init>([Z)V
+    .registers 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 480
+    .line 536
+    iput-object p1, p0, Lcom/mastermod/survey/LensOverlay$10;->val$first:[Z
+
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -29,37 +50,53 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 3
+.method public bridge synthetic invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 2
 
-    .line 484
-    :try_start_0
-    invoke-static {}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$sfgetlensView()Landroid/widget/LinearLayout;
+    .line 536
+    check-cast p1, Ljava/lang/String;
 
-    move-result-object v0
+    invoke-virtual {p0, p1}, Lcom/mastermod/survey/LensOverlay$10;->invoke(Ljava/lang/String;)Lkotlin/Unit;
 
-    if-eqz v0, :cond_e
+    move-result-object p1
 
-    .line 485
-    invoke-static {}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$sfgetlensView()Landroid/widget/LinearLayout;
+    return-object p1
+.end method
 
-    move-result-object v0
+.method public invoke(Ljava/lang/String;)Lkotlin/Unit;
+    .registers 4
+
+    .line 539
+    iget-object v0, p0, Lcom/mastermod/survey/LensOverlay$10;->val$first:[Z
 
     const/4 v1, 0x0
 
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
-    :try_end_e
-    .catchall {:try_start_0 .. :try_end_e} :catchall_f
+    aget-boolean v0, v0, v1
 
-    .line 488
-    :cond_e
-    goto :goto_10
+    if-eqz v0, :cond_13
 
-    .line 487
-    :catchall_f
-    move-exception v0
+    .line 540
+    iget-object v0, p0, Lcom/mastermod/survey/LensOverlay$10;->val$first:[Z
 
-    .line 489
-    :goto_10
-    return-void
+    aput-boolean v1, v0, v1
+
+    .line 541
+    if-nez p1, :cond_f
+
+    const-string p1, ""
+
+    :cond_f
+    invoke-static {p1}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$smsetZone(Ljava/lang/String;)V
+
+    goto :goto_16
+
+    .line 543
+    :cond_13
+    invoke-static {p1}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$smappendZone(Ljava/lang/String;)V
+
+    .line 545
+    :goto_16
+    sget-object p1, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object p1
 .end method

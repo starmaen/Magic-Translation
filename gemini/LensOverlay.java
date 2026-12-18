@@ -200,96 +200,74 @@ public final class LensOverlay {
             ztv.setPadding(dp(ctx, 8), dp(ctx, 6), dp(ctx, 8), dp(ctx, 6));
             zone.addView(ztv, new FrameLayout.LayoutParams(
                     FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT));
+            // middle row: zone + right resize edge (width)
+            LinearLayout mid = new LinearLayout(ctx);
+            mid.setOrientation(LinearLayout.HORIZONTAL);
             final LinearLayout.LayoutParams zlp = new LinearLayout.LayoutParams(
-                    WindowManager.LayoutParams.MATCH_PARENT, dp(ctx, 110));
+                    0, dp(ctx, 110), 1f);
             zlp.topMargin = dp(ctx, 5);
-            box.addView(zone, zlp);
+            mid.addView(zone, zlp);
+
+            TextView rightHandle = new TextView(ctx);
+            rightHandle.setText("⋮");
+            rightHandle.setTextColor(0xFF86EFAC);
+            rightHandle.setTextSize(16f);
+            rightHandle.setTypeface(Typeface.DEFAULT_BOLD);
+            rightHandle.setGravity(Gravity.CENTER);
+            rightHandle.setBackground(bg(0xE616A34A, 10, ctx));
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
+                    dp(ctx, 18), LinearLayout.LayoutParams.MATCH_PARENT);
+            rlp.topMargin = dp(ctx, 5);
+            rlp.leftMargin = dp(ctx, 4);
+            mid.addView(rightHandle, rlp);
+
+            box.addView(mid, new LinearLayout.LayoutParams(
+                    WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT));
             zoneLp = zlp;
             zoneScroll = zone;
             zoneText = ztv;
             baseZoneH = zlp.height;
 
-            // resize handle (bottom-right)
-            TextView handle = new TextView(ctx);
-            handle.setText("⤡");
-            handle.setTextColor(0xFF86EFAC);
-            handle.setTextSize(16f);
-            handle.setGravity(Gravity.CENTER);
-            handle.setBackground(bg(0xE616A34A, 10, ctx));
-            LinearLayout.LayoutParams hLp = new LinearLayout.LayoutParams(dp(ctx, 34), dp(ctx, 30));
-            hLp.gravity = Gravity.END;
-            hLp.topMargin = dp(ctx, -32);
-            box.addView(handle, hLp);
+            // bottom resize edge (height)
+            TextView bottomHandle = new TextView(ctx);
+            bottomHandle.setText("↕");
+            bottomHandle.setTextColor(0xFF86EFAC);
+            bottomHandle.setTextSize(13f);
+            bottomHandle.setTypeface(Typeface.DEFAULT_BOLD);
+            bottomHandle.setGravity(Gravity.CENTER);
+            bottomHandle.setBackground(bg(0x8816A34A, 8, ctx));
+            LinearLayout.LayoutParams bLp = new LinearLayout.LayoutParams(
+                    WindowManager.LayoutParams.MATCH_PARENT, dp(ctx, 20));
+            bLp.topMargin = dp(ctx, 3);
+            box.addView(bottomHandle, bLp);
 
             final WindowManager.LayoutParams params = new WindowManager.LayoutParams(
                     dp(ctx, 320), WindowManager.LayoutParams.WRAP_CONTENT,
                     2038 /* TYPE_APPLICATION_OVERLAY */,
-                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                            | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
                     android.graphics.PixelFormat.TRANSLUCENT);
             params.gravity = Gravity.TOP | Gravity.START;
             params.x = 50;
             params.y = 240;
 
-            // move by header
-            header.setOnTouchListener(new View.OnTouchListener() {
-                float downX, downY;
-                int startX, startY;
-
+            // ---- fast drag: any empty spot on the box, header, or empty zone ----
+            final DragMove move = new DragMove(ctx, box, manager, params);
+            box.setOnTouchListener(move);
+            header.setOnTouchListener(move);
+            hint.setOnTouchListener(move);
+            zone.setOnTouchListener(new View.OnTouchListener() {
                 @Override
                 public boolean onTouch(View v, MotionEvent e) {
-                    switch (e.getAction()) {
-                        case MotionEvent.ACTION_DOWN:
-                            downX = e.getRawX();
-                            downY = e.getRawY();
-                            startX = params.x;
-                            startY = params.y;
-                            return true;
-                        case MotionEvent.ACTION_MOVE:
-                            params.x = startX + (int) (e.getRawX() - downX);
-                            params.y = startY + (int) (e.getRawY() - downY);
-                            try {
-                                manager.updateViewLayout(box, params);
-                            } catch (Throwable ignored) {
-                            }
-                            return true;
-                    }
-                    return false;
+                    boolean free = ztv.getText().length() == 0
+                            || v.getHeight() >= ztv.getHeight();
+                    return free && move.onTouch(v, e);
                 }
             });
 
-            // resize by handle
-            handle.setOnTouchListener(new View.OnTouchListener() {
-                float downX, downY;
-                int startW, startH;
-
-                @Override
-                public boolean onTouch(View v, MotionEvent e) {
-                    switch (e.getAction()) {
-                        case MotionEvent.ACTION_DOWN:
-                            downX = e.getRawX();
-                            downY = e.getRawY();
-                            startW = params.width;
-                            startH = zlp.height;
-                            return true;
-                        case MotionEvent.ACTION_MOVE:
-                            int nw = startW + (int) (e.getRawX() - downX);
-                            int nh = startH + (int) (e.getRawY() - downY);
-                            int minW = dp(ctx, 180);
-                            int maxW = ctx.getResources().getDisplayMetrics().widthPixels - dp(ctx, 20);
-                            int minH = dp(ctx, 60);
-                            int maxH = ctx.getResources().getDisplayMetrics().heightPixels - dp(ctx, 160);
-                            params.width = Math.max(minW, Math.min(maxW, nw));
-                            zlp.height = Math.max(minH, Math.min(maxH, nh));
-                            baseZoneH = zlp.height;
-                            try {
-                                manager.updateViewLayout(box, params);
-                            } catch (Throwable ignored) {
-                            }
-                            return true;
-                    }
-                    return false;
-                }
-            });
+            // ---- edge resize ----
+            rightHandle.setOnTouchListener(new ResizeDrag(ctx, box, manager, params, zlp, 1));
+            bottomHandle.setOnTouchListener(new ResizeDrag(ctx, box, manager, params, zlp, 2));
 
             manager.addView(box, params);
             wm = manager;
@@ -650,6 +628,153 @@ public final class LensOverlay {
                 }
             }
         });
+    }
+
+    // ---------------------------------------------------------------- touch helpers
+
+    /** Fast incremental drag of the whole overlay window. */
+    private static final class DragMove implements View.OnTouchListener {
+        private final Context ctx;
+        private final LinearLayout box;
+        private final WindowManager manager;
+        private final WindowManager.LayoutParams params;
+        private int lastRawX, lastRawY;
+        private boolean dragging;
+
+        DragMove(Context ctx, LinearLayout box, WindowManager manager,
+                 WindowManager.LayoutParams params) {
+            this.ctx = ctx;
+            this.box = box;
+            this.manager = manager;
+            this.params = params;
+        }
+
+        @Override
+        public boolean onTouch(View v, MotionEvent e) {
+            switch (e.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    lastRawX = (int) e.getRawX();
+                    lastRawY = (int) e.getRawY();
+                    dragging = true;
+                    box.setAlpha(0.92f);
+                    return true;
+                case MotionEvent.ACTION_MOVE: {
+                    if (!dragging) {
+                        return true;
+                    }
+                    int rx = (int) e.getRawX();
+                    int ry = (int) e.getRawY();
+                    int dx = rx - lastRawX;
+                    int dy = ry - lastRawY;
+                    if (dx == 0 && dy == 0) {
+                        return true;
+                    }
+                    lastRawX = rx;
+                    lastRawY = ry;
+                    int sw = ctx.getResources().getDisplayMetrics().widthPixels;
+                    int sh = ctx.getResources().getDisplayMetrics().heightPixels;
+                    int w = params.width > 0 ? params.width : ctx.getResources()
+                            .getDisplayMetrics().widthPixels;
+                    int minX = -w / 3;
+                    int maxX = sw - w / 3;
+                    int minY = 0;
+                    int maxY = sh - dpStatic(ctx, 60);
+                    params.x = Math.max(minX, Math.min(maxX, params.x + dx));
+                    params.y = Math.max(minY, Math.min(maxY, params.y + dy));
+                    try {
+                        manager.updateViewLayout(box, params);
+                    } catch (Throwable ignored) {
+                    }
+                    return true;
+                }
+                case MotionEvent.ACTION_UP:
+                case MotionEvent.ACTION_CANCEL:
+                    dragging = false;
+                    box.setAlpha(1f);
+                    return true;
+            }
+            return false;
+        }
+    }
+
+    /** Resize the box from an edge: mode 1 = width, mode 2 = height. */
+    private static final class ResizeDrag implements View.OnTouchListener {
+        private final Context ctx;
+        private final LinearLayout box;
+        private final WindowManager manager;
+        private final WindowManager.LayoutParams params;
+        private final LinearLayout.LayoutParams zlp;
+        private final int mode;
+        private int downX, downY, startW, startH;
+
+        ResizeDrag(Context ctx, LinearLayout box, WindowManager manager,
+                   WindowManager.LayoutParams params, LinearLayout.LayoutParams zlp, int mode) {
+            this.ctx = ctx;
+            this.box = box;
+            this.manager = manager;
+            this.params = params;
+            this.zlp = zlp;
+            this.mode = mode;
+        }
+
+        @Override
+        public boolean onTouch(View v, MotionEvent e) {
+            switch (e.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    downX = (int) e.getRawX();
+                    downY = (int) e.getRawY();
+                    startW = params.width;
+                    startH = zlp.height;
+                    v.setAlpha(0.6f);
+                    return true;
+                case MotionEvent.ACTION_MOVE: {
+                    int sw = ctx.getResources().getDisplayMetrics().widthPixels;
+                    int sh = ctx.getResources().getDisplayMetrics().heightPixels;
+                    boolean changed = false;
+                    if (mode == 1 || mode == 3) {
+                        int nw = startW + ((int) e.getRawX() - downX);
+                        int minW = dpStatic(ctx, 180);
+                        int maxW = Math.min(sw - dpStatic(ctx, 8), sw - params.x);
+                        if (maxW < minW) {
+                            maxW = minW;
+                        }
+                        nw = Math.max(minW, Math.min(maxW, nw));
+                        if (nw != params.width) {
+                            params.width = nw;
+                            changed = true;
+                        }
+                    }
+                    if (mode == 2 || mode == 3) {
+                        int nh = startH + ((int) e.getRawY() - downY);
+                        int minH = dpStatic(ctx, 60);
+                        int maxH = sh - dpStatic(ctx, 160);
+                        nh = Math.max(minH, Math.min(maxH, nh));
+                        if (nh != zlp.height) {
+                            zlp.height = nh;
+                            baseZoneH = nh;
+                            changed = true;
+                        }
+                    }
+                    if (changed) {
+                        try {
+                            manager.updateViewLayout(box, params);
+                        } catch (Throwable ignored) {
+                        }
+                    }
+                    return true;
+                }
+                case MotionEvent.ACTION_UP:
+                case MotionEvent.ACTION_CANCEL:
+                    v.setAlpha(1f);
+                    return true;
+            }
+            return false;
+        }
+    }
+
+    private static int dpStatic(Context c, float d) {
+        return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, d,
+                c.getResources().getDisplayMetrics());
     }
 
     /** Grow the zone to fit the text (never smaller than the area the user chose). */
