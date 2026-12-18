@@ -21,6 +21,11 @@ public final class Svc {
         }
     }
 
+    /** true when the floating ball service is alive (the lens then reuses its capture). */
+    public static boolean ballRunning() {
+        return running() != null;
+    }
+
     public static boolean triggerCapture() {
         try {
             Object s = running();

@@ -6,6 +6,8 @@ import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.MotionEvent;
@@ -24,23 +26,30 @@ import kotlin.jvm.functions.Function2;
 
 /**
  * Magic Translation — independent partial-translation lens.
- * A resizable window you place over ANY text (WhatsApp, games, browser...) and tap translate:
- * it captures only that region and shows the translation in its own readable,
- * selectable, copyable result window. Fully separate from full-page translation and chat.
+ * A resizable frame you place over ANY text and tap translate: only that region is captured
+ * and the translation appears INSIDE the same frame (it grows to fit the text).
+ * Works with or without the floating ball (falls back to {@link CaptureService}).
  */
 public final class LensOverlay {
+
+    private static final String PROMPT =
+            "هذه صورة لجزء من شاشة. ترجم النص الظاهر فيها إلى العربية فقط، "
+                    + "واكتب الترجمة فقط دون مقدمات أو شرح. إذا لم يكن هناك نص فاكتب: لا يوجد نص.";
+
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     private static volatile WindowManager wm;
     private static volatile LinearLayout lensView;
     private static volatile WindowManager.LayoutParams lensParams;
+    private static volatile LinearLayout.LayoutParams zoneLp;
+    private static volatile ScrollView zoneScroll;
+    private static volatile TextView zoneText;
+    private static volatile TextView hintView;
     private static volatile int headerH;
+    private static volatile int baseZoneH;
 
     private static volatile boolean pendingLens;
     private static volatile String lastTranslation = "";
-
-    // result window
-    private static volatile LinearLayout resultView;
-    private static volatile TextView resultText;
     private static volatile Context lastCtx;
 
     private LensOverlay() {
@@ -63,7 +72,6 @@ public final class LensOverlay {
     public static void show(final Context ctx) {
         try {
             hide();
-            hideResult();
             lastCtx = ctx;
             final WindowManager manager = (WindowManager) ctx.getSystemService(Context.WINDOW_SERVICE);
             if (manager == null) {
@@ -80,20 +88,22 @@ public final class LensOverlay {
             box.setPadding(dp(ctx, 6), dp(ctx, 6), dp(ctx, 6), dp(ctx, 6));
 
             // ---- header (drag to move) ----
-            LinearLayout header = new LinearLayout(ctx);
+            final LinearLayout header = new LinearLayout(ctx);
             header.setOrientation(LinearLayout.HORIZONTAL);
             header.setGravity(Gravity.CENTER_VERTICAL);
             header.setBackground(bg(0xE60F172A, 12, ctx));
             header.setPadding(dp(ctx, 10), dp(ctx, 4), dp(ctx, 6), dp(ctx, 4));
 
-            TextView hint = new TextView(ctx);
+            final TextView hint = new TextView(ctx);
             hint.setText("✂️ حرّك ووسّع الإطار فوق النص");
             hint.setTextColor(0xFF86EFAC);
             hint.setTextSize(11.5f);
             hint.setTypeface(Typeface.DEFAULT_BOLD);
+            hint.setSingleLine(true);
             LinearLayout.LayoutParams hintLp = new LinearLayout.LayoutParams(
                     0, WindowManager.LayoutParams.WRAP_CONTENT, 1f);
             header.addView(hint, hintLp);
+            hintView = hint;
 
             Button go = new Button(ctx);
             go.setText("📷 ترجمة");
@@ -105,10 +115,34 @@ public final class LensOverlay {
             go.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    translate(ctx, box, header);
+                    translate(ctx, box);
                 }
             });
             header.addView(go);
+
+            Button copy = new Button(ctx);
+            copy.setText("📋");
+            copy.setTextSize(11.5f);
+            copy.setAllCaps(false);
+            copy.setTextColor(Color.WHITE);
+            copy.setBackground(bg(0x3322C55E, 11, ctx));
+            copy.setPadding(dp(ctx, 8), dp(ctx, 6), dp(ctx, 8), dp(ctx, 6));
+            copy.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    try {
+                        ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
+                        cm.setPrimaryClip(ClipData.newPlainText("translation", lastTranslation));
+                        Toast.makeText(ctx, "✅ تم نسخ الترجمة", Toast.LENGTH_SHORT).show();
+                    } catch (Throwable ignored) {
+                    }
+                }
+            });
+            LinearLayout.LayoutParams copyLp = new LinearLayout.LayoutParams(
+                    WindowManager.LayoutParams.WRAP_CONTENT,
+                    WindowManager.LayoutParams.WRAP_CONTENT);
+            copyLp.leftMargin = dp(ctx, 5);
+            header.addView(copy, copyLp);
 
             Button close = new Button(ctx);
             close.setText("✕");
@@ -133,13 +167,25 @@ public final class LensOverlay {
                     WindowManager.LayoutParams.MATCH_PARENT,
                     WindowManager.LayoutParams.WRAP_CONTENT));
 
-            // ---- capture zone (resizable) ----
-            final View zone = new View(ctx);
+            // ---- zone: empty capture area now, translation text later (same box) ----
+            final ScrollView zone = new ScrollView(ctx);
             zone.setBackground(bg(0x2222C55E, 10, ctx));
-            LinearLayout.LayoutParams zoneLp = new LinearLayout.LayoutParams(
+            final TextView ztv = new TextView(ctx);
+            ztv.setTextColor(0xFFE2E8F0);
+            ztv.setTextSize(15f);
+            ztv.setGravity(Gravity.START);
+            ztv.setTextDirection(View.TEXT_DIRECTION_ANY_RTL);
+            ztv.setPadding(dp(ctx, 8), dp(ctx, 6), dp(ctx, 8), dp(ctx, 6));
+            zone.addView(ztv, new FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT));
+            final LinearLayout.LayoutParams zlp = new LinearLayout.LayoutParams(
                     WindowManager.LayoutParams.MATCH_PARENT, dp(ctx, 110));
-            zoneLp.topMargin = dp(ctx, 5);
-            box.addView(zone, zoneLp);
+            zlp.topMargin = dp(ctx, 5);
+            box.addView(zone, zlp);
+            zoneLp = zlp;
+            zoneScroll = zone;
+            zoneText = ztv;
+            baseZoneH = zlp.height;
 
             // resize handle (bottom-right)
             TextView handle = new TextView(ctx);
@@ -201,7 +247,7 @@ public final class LensOverlay {
                             downX = e.getRawX();
                             downY = e.getRawY();
                             startW = params.width;
-                            startH = zoneLp.height;
+                            startH = zlp.height;
                             return true;
                         case MotionEvent.ACTION_MOVE:
                             int nw = startW + (int) (e.getRawX() - downX);
@@ -211,7 +257,8 @@ public final class LensOverlay {
                             int minH = dp(ctx, 60);
                             int maxH = ctx.getResources().getDisplayMetrics().heightPixels - dp(ctx, 160);
                             params.width = Math.max(minW, Math.min(maxW, nw));
-                            zoneLp.height = Math.max(minH, Math.min(maxH, nh));
+                            zlp.height = Math.max(minH, Math.min(maxH, nh));
+                            baseZoneH = zlp.height;
                             try {
                                 manager.updateViewLayout(box, params);
                             } catch (Throwable ignored) {
@@ -226,7 +273,6 @@ public final class LensOverlay {
             wm = manager;
             lensView = box;
             lensParams = params;
-            // header height measured after layout — approximate now, re-read at translate()
             headerH = dp(ctx, 44);
             header.post(new Runnable() {
                 @Override
@@ -247,11 +293,49 @@ public final class LensOverlay {
         } catch (Throwable ignored) {
         }
         lensView = null;
+        lensParams = null;
+        zoneLp = null;
+        zoneScroll = null;
+        zoneText = null;
+        hintView = null;
+    }
+
+    /** Kept for API compatibility: the result now lives inside the lens box. */
+    public static void hideResult() {
     }
 
     // ---------------------------------------------------------------- capture
 
-    private static void translate(Context ctx, LinearLayout box, View header) {
+    /** Called by CaptureService right before it grabs a frame: make the frame invisible. */
+    public static void beforeCapture() {
+        MAIN.post(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    if (lensView != null) {
+                        lensView.setVisibility(View.INVISIBLE);
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+        });
+    }
+
+    private static void restoreVisible() {
+        MAIN.post(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    if (lensView != null) {
+                        lensView.setVisibility(View.VISIBLE);
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+        });
+    }
+
+    private static void translate(Context ctx, LinearLayout box) {
         try {
             int[] loc = new int[2];
             box.getLocationOnScreen(loc);
@@ -269,23 +353,32 @@ public final class LensOverlay {
                     w / sw, (h - hh - dp(ctx, 12)) / sh};
             GeminiChat.overridePrompt = null;
             pendingLens = true;
-            hide();
-            if (Svc.triggerCapture()) {
-                Toast.makeText(ctx, "✂️ جارٍ التقاط الجزء وترجمته…", Toast.LENGTH_SHORT).show();
-            } else {
+            Toast.makeText(ctx, "✂️ جارٍ التقاط الجزء وترجمته…", Toast.LENGTH_SHORT).show();
+
+            boolean viaBall = false;
+            if (Svc.ballRunning()) {
+                box.setVisibility(View.INVISIBLE);
+                viaBall = Svc.triggerCapture();
+                if (!viaBall) {
+                    box.setVisibility(View.VISIBLE);
+                }
+            }
+            if (!viaBall && !CaptureService.request(ctx)) {
                 pendingLens = false;
-                Toast.makeText(ctx,
-                        "⚠️ شغّل الكرة العائمة أولًا (وليس في وضع الإخفاء)",
-                        Toast.LENGTH_LONG).show();
+                GeminiChat.cropRect = null;
+                Toast.makeText(ctx, "⚠️ تعذّر بدء الالتقاط", Toast.LENGTH_LONG).show();
             }
         } catch (Throwable t) {
             pendingLens = false;
+            GeminiChat.cropRect = null;
+            restoreVisible();
             Toast.makeText(ctx, "خطأ: " + t, Toast.LENGTH_SHORT).show();
         }
     }
 
     /**
-     * Called from FloatingService.sendToServer (smali hook) with the captured screenshot.
+     * Called with the captured screenshot (from CaptureService, or from the FloatingService
+     * smali hook when the ball is running).
      * Returns true = this was a lens request and has been handled here (skip chat pipeline).
      */
     public static boolean onCaptured(byte[] screenshot) {
@@ -294,23 +387,28 @@ public final class LensOverlay {
         }
         pendingLens = false;
         final Context ctx = lastCtx;
-        if (ctx == null) {
+        restoreVisible();
+        if (ctx == null || lensView == null) {
             return true;
         }
         if (screenshot == null || screenshot.length == 0) {
-            showResult(ctx, "تعذّر التقاط الشاشة — حاول مرة أخرى.", false);
+            GeminiChat.cropRect = null;
+            setZone("تعذّر التقاط الشاشة — حاول مرة أخرى.");
             return true;
         }
-        showResult(ctx, "⏳ جارٍ الترجمة…", true);
+        setZone("⏳ جارٍ الترجمة…");
+        final boolean[] first = {true};
         try {
-            GeminiChat.start("fast", null,
-                    "هذه صورة لجزء من شاشة. ترجم النص الظاهر فيها إلى العربية فقط، "
-                            + "واكتب الترجمة فقط دون مقدمات أو شرح. إذا لم يكن هناك نص فاكتب: لا يوجد نص.",
-                    screenshot, "",
+            GeminiChat.start("fast", null, PROMPT, screenshot, "",
                     new Function1<String, Unit>() {
                         @Override
                         public Unit invoke(String s) {
-                            appendResult(ctx, s);
+                            if (first[0]) {
+                                first[0] = false;
+                                setZone(s == null ? "" : s);
+                            } else {
+                                appendZone(s);
+                            }
                             return Unit.INSTANCE;
                         }
                     },
@@ -318,18 +416,17 @@ public final class LensOverlay {
                         @Override
                         public Unit invoke(String text, Object err) {
                             if (err != null) {
-                                showResult(ctx, "❌ " + errMessage(err), false);
+                                setZone("❌ " + errMessage(err));
                             } else if (text != null && text.length() > 0) {
                                 lastTranslation = text.trim();
-                                showResult(ctx, lastTranslation, false);
-                            } else {
-                                appendResult(ctx, "");
+                                setZone(lastTranslation);
+                                setHint("✂️ عبر " + GeminiChat.lastProviderName);
                             }
                             return Unit.INSTANCE;
                         }
                     });
         } catch (Throwable t) {
-            showResult(ctx, "❌ خطأ: " + t, false);
+            setZone("❌ خطأ: " + t);
         }
         return true;
     }
@@ -354,184 +451,75 @@ public final class LensOverlay {
         return "حدث خطأ أثناء الترجمة";
     }
 
-    // ---------------------------------------------------------------- result window
+    // ---------------------------------------------------------------- text inside the box
 
-    private static void showResult(final Context ctx, final String text, boolean streaming) {
-        try {
-            final WindowManager manager = (WindowManager) ctx.getSystemService(Context.WINDOW_SERVICE);
-            if (manager == null) {
-                return;
+    private static void setHint(final String t) {
+        MAIN.post(new Runnable() {
+            @Override
+            public void run() {
+                if (hintView != null) {
+                    hintView.setText(t);
+                }
             }
-            if (resultView != null) {
-                if (resultText != null) {
-                    resultText.setText(text);
-                }
-                return;
-            }
-            LinearLayout box = new LinearLayout(ctx);
-            box.setOrientation(LinearLayout.VERTICAL);
-            GradientDrawable frame = new GradientDrawable();
-            frame.setColor(0xF20B1220);
-            frame.setCornerRadius(dp(ctx, 16));
-            frame.setStroke(dp(ctx, 2), 0xFF22C55E);
-            box.setBackground(frame);
-            box.setPadding(dp(ctx, 14), dp(ctx, 10), dp(ctx, 14), dp(ctx, 10));
-
-            TextView title = new TextView(ctx);
-            title.setText("✂️  الترجمة الجزئية");
-            title.setTextColor(0xFF22C55E);
-            title.setTextSize(13f);
-            title.setTypeface(Typeface.DEFAULT_BOLD);
-            box.addView(title);
-
-            ScrollView scroll = new ScrollView(ctx);
-            LinearLayout.LayoutParams sLp = new LinearLayout.LayoutParams(
-                    WindowManager.LayoutParams.MATCH_PARENT, dp(ctx, 180));
-            sLp.topMargin = dp(ctx, 8);
-            sLp.bottomMargin = dp(ctx, 8);
-            scroll.addView(resultText = new TextView(ctx));
-            resultText.setTextColor(0xFFE2E8F0);
-            resultText.setTextSize(15f);
-            resultText.setTextIsSelectable(true);   // readable + copyable
-            resultText.setText(text);
-            resultText.setPadding(dp(ctx, 4), dp(ctx, 4), dp(ctx, 4), dp(ctx, 4));
-            box.addView(scroll, sLp);
-
-            LinearLayout row = new LinearLayout(ctx);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-
-            Button copy = new Button(ctx);
-            copy.setText("📋 نسخ الترجمة");
-            copy.setTextSize(11.5f);
-            copy.setAllCaps(false);
-            copy.setTextColor(Color.WHITE);
-            copy.setBackground(bg(0xFF16A34A, 11, ctx));
-            copy.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    try {
-                        ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
-                        cm.setPrimaryClip(ClipData.newPlainText("translation", lastTranslation));
-                        Toast.makeText(ctx, "✅ تم نسخ الترجمة", Toast.LENGTH_SHORT).show();
-                    } catch (Throwable ignored) {
-                    }
-                }
-            });
-            LinearLayout.LayoutParams cLp = new LinearLayout.LayoutParams(0,
-                    WindowManager.LayoutParams.WRAP_CONTENT, 1f);
-            cLp.rightMargin = dp(ctx, 5);
-            row.addView(copy, cLp);
-
-            Button again = new Button(ctx);
-            again.setText("✂️ منطقة أخرى");
-            again.setTextSize(11.5f);
-            again.setAllCaps(false);
-            again.setTextColor(0xFF86EFAC);
-            again.setBackground(bg(0x3322C55E, 11, ctx));
-            again.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    hideResult();
-                    show(ctx);
-                }
-            });
-            LinearLayout.LayoutParams aLp = new LinearLayout.LayoutParams(0,
-                    WindowManager.LayoutParams.WRAP_CONTENT, 1f);
-            aLp.rightMargin = dp(ctx, 5);
-            row.addView(again, aLp);
-
-            Button close = new Button(ctx);
-            close.setText("✕");
-            close.setTextSize(11.5f);
-            close.setAllCaps(false);
-            close.setTextColor(0xFFF87171);
-            close.setBackground(bg(0x33F87171, 11, ctx));
-            close.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    hideResult();
-                }
-            });
-            row.addView(close, new LinearLayout.LayoutParams(0,
-                    WindowManager.LayoutParams.WRAP_CONTENT, 1f));
-
-            box.addView(row);
-
-            WindowManager.LayoutParams params = new WindowManager.LayoutParams(
-                    dp(ctx, 320), WindowManager.LayoutParams.WRAP_CONTENT,
-                    2038, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
-                    android.graphics.PixelFormat.TRANSLUCENT);
-            params.gravity = Gravity.TOP | Gravity.START;
-            params.x = 50;
-            params.y = 260;
-
-            // drag by title
-            title.setOnTouchListener(new View.OnTouchListener() {
-                float downX, downY;
-                int startX, startY;
-
-                @Override
-                public boolean onTouch(View v, MotionEvent e) {
-                    WindowManager.LayoutParams p = (WindowManager.LayoutParams) box.getLayoutParams();
-                    switch (e.getAction()) {
-                        case MotionEvent.ACTION_DOWN:
-                            downX = e.getRawX();
-                            downY = e.getRawY();
-                            startX = p.x;
-                            startY = p.y;
-                            return true;
-                        case MotionEvent.ACTION_MOVE:
-                            p.x = startX + (int) (e.getRawX() - downX);
-                            p.y = startY + (int) (e.getRawY() - downY);
-                            try {
-                                manager.updateViewLayout(box, p);
-                            } catch (Throwable ignored) {
-                            }
-                            return true;
-                    }
-                    return false;
-                }
-            });
-
-            manager.addView(box, params);
-            resultView = box;
-            // NOTE: window is FLAG_NOT_FOCUSABLE for dragging; text selection needs focus:
-            // re-add with focusable flag for selection/copy
-            try {
-                params.flags = WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL;
-                manager.updateViewLayout(box, params);
-            } catch (Throwable ignored) {
-            }
-        } catch (Throwable t) {
-            Toast.makeText(ctx, "❌ " + text, Toast.LENGTH_LONG).show();
-        }
+        });
     }
 
-    private static void appendResult(final Context ctx, final String piece) {
-        try {
-            final TextView tv = resultText;
-            if (tv == null) {
-                showResult(ctx, piece, true);
-                return;
-            }
-            new android.os.Handler(android.os.Looper.getMainLooper()).post(new Runnable() {
-                @Override
-                public void run() {
-                    tv.append(piece);
+    private static void setZone(final String text) {
+        MAIN.post(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    if (zoneText == null || zoneScroll == null || lastCtx == null) {
+                        return;
+                    }
+                    zoneText.setText(text);
+                    zoneScroll.setBackground(bg(0xF20B1220, 10, lastCtx));
+                    zoneScroll.scrollTo(0, 0);
+                    fit();
+                } catch (Throwable ignored) {
                 }
-            });
-        } catch (Throwable ignored) {
-        }
+            }
+        });
     }
 
-    public static void hideResult() {
+    private static void appendZone(final String piece) {
+        MAIN.post(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    if (zoneText != null && piece != null) {
+                        zoneText.append(piece);
+                        fit();
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+        });
+    }
+
+    /** Grow the zone to fit the text (never smaller than the area the user chose). */
+    private static void fit() {
         try {
-            if (wm != null && resultView != null) {
-                wm.removeView(resultView);
+            Context c = lastCtx;
+            if (c == null || zoneText == null || zoneScroll == null || zoneLp == null
+                    || lensView == null || lensParams == null || wm == null) {
+                return;
+            }
+            int width = zoneScroll.getWidth();
+            if (width <= 0) {
+                width = lensParams.width - dp(c, 24);
+            }
+            zoneText.measure(
+                    View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+            int need = zoneText.getMeasuredHeight() + dp(c, 4);
+            int maxH = c.getResources().getDisplayMetrics().heightPixels - dp(c, 160);
+            int target = Math.max(baseZoneH, Math.min(maxH, need));
+            if (target != zoneLp.height) {
+                zoneLp.height = target;
+                wm.updateViewLayout(lensView, lensParams);
             }
         } catch (Throwable ignored) {
         }
-        resultView = null;
-        resultText = null;
     }
 }

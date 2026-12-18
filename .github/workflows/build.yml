@@ -2,8 +2,12 @@ name: Build APK
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, 'feature/**' ]
+  pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -16,12 +20,41 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Compile Java layer to smali
+        shell: bash
+        run: |
+          chmod +x gemini/build_java.sh
+          ./gemini/build_java.sh 2>&1 | tee -a /tmp/build.log
+
       - name: Build & sign APK
+        shell: bash
         run: |
           chmod +x build.sh
-          ./build.sh "${{ secrets.GEMINI_KEY }}"
+          ./build.sh "${{ secrets.GEMINI_KEY }}" 2>&1 | tee -a /tmp/build.log
 
       - uses: actions/upload-artifact@v4
         with:
           name: MagicTranslation-apk
           path: MagicTranslation-v4.apk
+
+      # Always publish the log to the 'build-logs' branch so it can be read without opening Actions
+      - name: Publish build log
+        if: always()
+        shell: bash
+        run: |
+          touch /tmp/build.log
+          {
+            echo "branch: ${GITHUB_REF_NAME}"
+            echo "commit: ${GITHUB_SHA}"
+            echo "job-status: ${{ job.status }}"
+            echo "------ last 150 lines ------"
+            tail -n 150 /tmp/build.log
+          } > /tmp/latest-build.log
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git checkout --orphan build-logs
+          git rm -rf . > /dev/null 2>&1 || true
+          cp /tmp/latest-build.log ./latest-build.log
+          git add latest-build.log
+          git commit -m "build log ${GITHUB_SHA}"
+          git push -f origin build-logs
