@@ -2,7 +2,8 @@ name: Build APK
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, 'feature/**' ]
+  pull_request:
   workflow_dispatch:
 
 jobs:
@@ -15,6 +16,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+
+      - name: Compile Java layer to smali
+        run: |
+          chmod +x gemini/build_java.sh
+          ./gemini/build_java.sh
 
       - name: Build & sign APK
         run: |
