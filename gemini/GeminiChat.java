@@ -1,5 +1,6 @@
 package com.mastermod.survey;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import android.content.Context;
@@ -18,7 +19,9 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
- * Direct Google Gemini client — multi-model + auto-fallback + settings-driven key/model.
+ * AI client — Google Gemini + any custom provider (OpenAI- or Gemini-compatible)
+ * with AUTOMATIC FAILOVER: if the active provider fails (network / quota / key / outage),
+ * the next configured provider is tried transparently. Toggle: prefs "failover_on" (default on).
  * Settings screen: GeminiSettings (key change + live verification + manual/auto model).
  * Chat commands: /نماذج  /موديل N  /تلقائي
  */
@@ -55,6 +58,8 @@ public final class GeminiChat {
     public static volatile float[] cropRect;
     /** Partial-translation lens: prompt override for the next request. */
     public static volatile String overridePrompt;
+    /** Name of the provider that answered the last successful request. */
+    public static volatile String lastProviderName = "";
 
     private static volatile Context appCtx;
     private static volatile String keyCache = null;
@@ -133,6 +138,22 @@ public final class GeminiChat {
             }
         }
         return -1;
+    }
+
+    /** Cross-provider failover switch (default ON). */
+    public static boolean isFailoverOn() {
+        try {
+            return prefs().getBoolean("failover_on", true);
+        } catch (Throwable t) {
+            return true;
+        }
+    }
+
+    public static void setFailover(boolean on) {
+        try {
+            prefs().edit().putBoolean("failover_on", on).apply();
+        } catch (Throwable ignored) {
+        }
     }
 
     // ---------------- partial-translation crop ----------------
@@ -260,17 +281,22 @@ public final class GeminiChat {
 
     // ---------------- custom provider commands ----------------
 
+    private static List<String> modelsOf(ProviderStore.Provider prov) {
+        List<String> models = new ArrayList<String>();
+        try {
+            JSONArray arr = new JSONArray(prov.modelsJson == null ? "[]" : prov.modelsJson);
+            for (int i = 0; i < arr.length(); i++) {
+                models.add(arr.getString(i));
+            }
+        } catch (Throwable ignored) {
+        }
+        return models;
+    }
+
     private static String customCommand(ProviderStore.Provider prov, String cmd) {
         String c = cmd.trim();
         if (isListCmd(c)) {
-            List<String> models = new java.util.ArrayList<String>();
-            try {
-                JSONArray arr = new JSONArray(prov.modelsJson == null ? "[]" : prov.modelsJson);
-                for (int i = 0; i < arr.length(); i++) {
-                    models.add(arr.getString(i));
-                }
-            } catch (Throwable ignored) {
-            }
+            List<String> models = modelsOf(prov);
             StringBuilder sb = new StringBuilder("نماذج المزود «" + prov.name + "» — اكتب /موديل رقم:\n");
             if (models.isEmpty()) {
                 sb.append("(لم تُجلب النماذج بعد — عدّل المزود من الإعدادات لجلبها)\n");
@@ -290,14 +316,7 @@ public final class GeminiChat {
             String arg = c;
             int sp = arg.indexOf(' ');
             arg = sp >= 0 ? arg.substring(sp + 1).trim() : "";
-            List<String> models = new java.util.ArrayList<String>();
-            try {
-                JSONArray arr = new JSONArray(prov.modelsJson == null ? "[]" : prov.modelsJson);
-                for (int i = 0; i < arr.length(); i++) {
-                    models.add(arr.getString(i));
-                }
-            } catch (Throwable ignored) {
-            }
+            List<String> models = modelsOf(prov);
             int idx = -1;
             try {
                 int n = Integer.parseInt(arg);
@@ -327,7 +346,7 @@ public final class GeminiChat {
                 + "\n(للتغيير إلى Google Gemini أو مزود آخر: الإعدادات ← المزودون)";
     }
 
-    // ---------------- request dispatch with fallback ----------------
+    // ---------------- Gemini request dispatch (model fallback inside GeminiCb) ----------------
 
     static Call dispatch(final JSONObject body, final int modelIdx,
                          final Function1<String, Unit> onChunk,
@@ -348,7 +367,45 @@ public final class GeminiChat {
         }
     }
 
-    // ---------------- main entry (called from ServerClient.chat smali) ----------------
+    // ---------------- history helpers ----------------
+
+    private static JSONArray geminiHistory(List<?> history) throws Exception {
+        JSONArray contents = new JSONArray();
+        if (history == null) {
+            return contents;
+        }
+        int n = history.size();
+        for (int i = Math.max(0, n - 24); i < n; i++) {
+            Object item = history.get(i);
+            if (!(item instanceof kotlin.Pair)) {
+                continue;
+            }
+            kotlin.Pair<?, ?> pair = (kotlin.Pair<?, ?>) item;
+            String role = String.valueOf(pair.getFirst());
+            JSONArray parts = new JSONArray();
+            parts.put(new JSONObject().put("text", String.valueOf(pair.getSecond())));
+            contents.put(new JSONObject()
+                    .put("role", ("model".equals(role) || "assistant".equals(role)) ? "model" : "user")
+                    .put("parts", parts));
+        }
+        return contents;
+    }
+
+    private static JSONArray geminiUserTurn(JSONArray contents, String prompt, byte[] image)
+            throws Exception {
+        JSONArray userParts = new JSONArray();
+        userParts.put(new JSONObject().put("text", prompt == null ? "" : prompt));
+        if (image != null && image.length > 0) {
+            JSONObject inline = new JSONObject();
+            inline.put("mime_type", "image/jpeg");
+            inline.put("data", okio.ByteString.of(image).base64());
+            userParts.put(new JSONObject().put("inline_data", inline));
+        }
+        contents.put(new JSONObject().put("role", "user").put("parts", userParts));
+        return contents;
+    }
+
+    // ---------------- main entry (called from ServerClient.chat smali, LensOverlay, ...) ----------------
 
     public static Call start(String mode, List<?> history, String prompt, byte[] image,
                              String system, Function1<String, Unit> onChunk,
@@ -360,52 +417,12 @@ public final class GeminiChat {
                 return null;
             }
 
-            // ---- multi-provider routing: custom provider active? ----
-            try {
-                if (appCtx != null) {
-                    ProviderStore.Provider prov = ProviderStore.getActive(appCtx);
-                    if (prov != null && !prov.builtin) {
-                        return startCustom(prov, history, prompt, image, system, onChunk, onDone);
-                    }
-                }
-            } catch (Throwable ignored) {
-            }
-
-            JSONArray contents = new JSONArray();
-
-            // ---- history (last 24 turns) ----
-            if (history != null) {
-                int n = history.size();
-                int from = Math.max(0, n - 24);
-                for (int i = from; i < n; i++) {
-                    Object item = history.get(i);
-                    if (!(item instanceof kotlin.Pair)) {
-                        continue;
-                    }
-                    kotlin.Pair<?, ?> pair = (kotlin.Pair<?, ?>) item;
-                    String role = String.valueOf(pair.getFirst());
-                    String text = String.valueOf(pair.getSecond());
-                    String gemRole = ("model".equals(role) || "assistant".equals(role))
-                            ? "model" : "user";
-
-                    JSONObject part = new JSONObject();
-                    part.put("text", text);
-                    JSONArray parts = new JSONArray();
-                    parts.put(part);
-
-                    JSONObject msg = new JSONObject();
-                    msg.put("role", gemRole);
-                    msg.put("parts", parts);
-                    contents.put(msg);
-                }
-            }
-
-            // ---- partial-translation lens support ----
+            // ---- consume lens crop / prompt override ONCE (shared by every provider attempt) ----
             byte[] effImage = image;
             if (cropRect != null && image != null && image.length > 0) {
                 effImage = cropJpeg(image, cropRect);
-                cropRect = null;
             }
+            cropRect = null;
             String effPrompt = prompt;
             if (overridePrompt != null) {
                 effPrompt = overridePrompt;
@@ -415,42 +432,139 @@ public final class GeminiChat {
                 effPrompt = "اقرأ الشاشة وأجب.";
             }
 
-            // ---- current turn (text + screenshot) ----
-            JSONArray userParts = new JSONArray();
-            JSONObject textPart = new JSONObject();
-            textPart.put("text", effPrompt);
-            userParts.put(textPart);
-
-            if (effImage != null && effImage.length > 0) {
-                JSONObject inline = new JSONObject();
-                inline.put("mime_type", "image/jpeg");
-                inline.put("data", okio.ByteString.of(effImage).base64());
-                JSONObject imgPart = new JSONObject();
-                imgPart.put("inline_data", inline);
-                userParts.put(imgPart);
+            if (appCtx == null) {
+                return startGemini(history, effPrompt, effImage, system, onChunk, onDone);
             }
+            List<ProviderStore.Provider> chain = buildChain(appCtx);
+            if (chain.isEmpty()) {
+                fail(onDone, "nokey");
+                return null;
+            }
+            return runChain(new Chain(chain, history, effPrompt, effImage, system, onChunk, onDone));
+        } catch (Throwable t) {
+            fail(onDone, "network");
+            return null;
+        }
+    }
 
-            JSONObject userMsg = new JSONObject();
-            userMsg.put("role", "user");
-            userMsg.put("parts", userParts);
-            contents.put(userMsg);
+    // ---------------- provider chain (failover) ----------------
 
-            // ---- system instruction ----
-            JSONObject sysPart = new JSONObject();
-            sysPart.put("text", system == null ? "" : system);
-            JSONArray sysParts = new JSONArray();
-            sysParts.put(sysPart);
-            JSONObject sysInstr = new JSONObject();
-            sysInstr.put("parts", sysParts);
+    private static boolean usable(ProviderStore.Provider p) {
+        if (p == null) {
+            return false;
+        }
+        if (p.builtin) {
+            String k = currentKey();
+            return k != null && k.length() > 0 && !k.startsWith("__PUT");
+        }
+        return p.apiKey != null && p.apiKey.length() > 0
+                && p.model != null && p.model.trim().length() > 0
+                && p.baseUrl != null && p.baseUrl.trim().length() > 0;
+    }
 
-            // ---- body ----
+    /** Active provider first, then every other usable provider (if failover is on). */
+    static List<ProviderStore.Provider> buildChain(Context c) {
+        List<ProviderStore.Provider> out = new ArrayList<ProviderStore.Provider>();
+        ProviderStore.Provider active = ProviderStore.getActive(c);
+        if (usable(active)) {
+            out.add(active);
+        }
+        if (isFailoverOn()) {
+            for (ProviderStore.Provider p : ProviderStore.list(c)) {
+                if (active != null && p.id.equals(active.id)) {
+                    continue;
+                }
+                if (usable(p)) {
+                    out.add(p);
+                }
+            }
+        }
+        return out;
+    }
+
+    private static final class Chain {
+        final List<ProviderStore.Provider> list;
+        final List<?> history;
+        final String prompt;
+        final byte[] image;
+        final String system;
+        final Function1<String, Unit> onChunk;
+        final Function2<String, Object, Unit> onDone;
+        volatile int idx = 0;
+        volatile boolean got = false;
+        volatile Call cur;
+
+        Chain(List<ProviderStore.Provider> list, List<?> history, String prompt, byte[] image,
+              String system, Function1<String, Unit> onChunk,
+              Function2<String, Object, Unit> onDone) {
+            this.list = list;
+            this.history = history;
+            this.prompt = prompt;
+            this.image = image;
+            this.system = system;
+            this.onChunk = onChunk;
+            this.onDone = onDone;
+        }
+    }
+
+    private static Call runChain(final Chain ch) {
+        final int myIdx = ch.idx;
+        final ProviderStore.Provider p = ch.list.get(myIdx);
+        ch.got = false;
+        ch.cur = null;
+
+        Function1<String, Unit> oc = new Function1<String, Unit>() {
+            @Override
+            public Unit invoke(String s) {
+                ch.got = true;
+                return ch.onChunk.invoke(s);
+            }
+        };
+        Function2<String, Object, Unit> od = new Function2<String, Object, Unit>() {
+            @Override
+            public Unit invoke(String text, Object err) {
+                boolean canceled = false;
+                try {
+                    canceled = ch.cur != null && ch.cur.isCanceled();
+                } catch (Throwable ignored) {
+                }
+                if (err != null && !ch.got && !canceled && myIdx + 1 < ch.list.size()
+                        && ch.idx == myIdx) {
+                    ch.idx = myIdx + 1;
+                    runChain(ch);
+                    return Unit.INSTANCE;
+                }
+                if (err == null) {
+                    lastProviderName = p.name;
+                }
+                return ch.onDone.invoke(text, err);
+            }
+        };
+
+        Call c = p.builtin
+                ? startGemini(ch.history, ch.prompt, ch.image, ch.system, oc, od)
+                : startCustom(p, ch.history, ch.prompt, ch.image, ch.system, oc, od);
+        if (ch.idx == myIdx) {
+            ch.cur = c;
+        }
+        return c != null ? c : ch.cur;
+    }
+
+    // ---------------- built-in Gemini path ----------------
+
+    private static Call startGemini(List<?> history, String prompt, byte[] image, String system,
+                                    Function1<String, Unit> onChunk,
+                                    Function2<String, Object, Unit> onDone) {
+        try {
+            JSONArray contents = geminiUserTurn(geminiHistory(history), prompt, image);
+
+            JSONObject sysInstr = new JSONObject().put("parts", new JSONArray()
+                    .put(new JSONObject().put("text", system == null ? "" : system)));
+
             JSONObject body = new JSONObject();
             body.put("systemInstruction", sysInstr);
             body.put("contents", contents);
-            JSONObject genCfg = new JSONObject();
-            genCfg.put("maxOutputTokens", 4096);
-            body.put("generationConfig", genCfg);
-
+            body.put("generationConfig", new JSONObject().put("maxOutputTokens", 4096));
             return dispatch(body, activeModel, onChunk, onDone);
         } catch (Throwable t) {
             fail(onDone, "network");
@@ -465,20 +579,6 @@ public final class GeminiChat {
                                     Function1<String, Unit> onChunk,
                                     Function2<String, Object, Unit> onDone) {
         try {
-            byte[] effImage = image;
-            if (cropRect != null && image != null && image.length > 0) {
-                effImage = cropJpeg(image, cropRect);
-                cropRect = null;
-            }
-            String effPrompt = prompt;
-            if (overridePrompt != null) {
-                effPrompt = overridePrompt;
-                overridePrompt = null;
-            }
-            if (effPrompt == null || (effPrompt.length() == 0 && effImage != null)) {
-                effPrompt = "اقرأ الشاشة وأجب.";
-            }
-
             String base = ProviderStore.normalizeBase(prov.baseUrl);
             String model = prov.model == null ? "" : prov.model.trim();
             if (model.length() == 0 || prov.apiKey == null || prov.apiKey.length() == 0) {
@@ -487,65 +587,18 @@ public final class GeminiChat {
             }
 
             boolean geminiFmt = "gemini".equals(prov.format);
-            JSONObject body;
+            JSONObject body = new JSONObject();
             String url;
             String auth = null;
 
             if (geminiFmt) {
-                JSONArray contents = new JSONArray();
-                if (history != null) {
-                    int n = history.size();
-                    int from = Math.max(0, n - 24);
-                    for (int i = from; i < n; i++) {
-                        Object item = history.get(i);
-                        if (!(item instanceof kotlin.Pair)) {
-                            continue;
-                        }
-                        kotlin.Pair<?, ?> pair = (kotlin.Pair<?, ?>) item;
-                        String role = String.valueOf(pair.getFirst());
-                        String text = String.valueOf(pair.getSecond());
-                        JSONObject part = new JSONObject();
-                        part.put("text", text);
-                        JSONArray parts = new JSONArray();
-                        parts.put(part);
-                        JSONObject msg = new JSONObject();
-                        msg.put("role", ("model".equals(role) || "assistant".equals(role))
-                                ? "model" : "user");
-                        msg.put("parts", parts);
-                        contents.put(msg);
-                    }
-                }
-                JSONArray userParts = new JSONArray();
-                JSONObject textPart = new JSONObject();
-                textPart.put("text", effPrompt == null ? "" : effPrompt);
-                userParts.put(textPart);
-                if (effImage != null && effImage.length > 0) {
-                    JSONObject inline = new JSONObject();
-                    inline.put("mime_type", "image/jpeg");
-                    inline.put("data", okio.ByteString.of(effImage).base64());
-                    JSONObject imgPart = new JSONObject();
-                    imgPart.put("inline_data", inline);
-                    userParts.put(imgPart);
-                }
-                JSONObject userMsg = new JSONObject();
-                userMsg.put("role", "user");
-                userMsg.put("parts", userParts);
-                contents.put(userMsg);
-
-                body = new JSONObject();
+                JSONArray contents = geminiUserTurn(geminiHistory(history), prompt, image);
                 if (system != null && system.length() > 0) {
-                    JSONObject sysPart = new JSONObject();
-                    sysPart.put("text", system);
-                    JSONArray sysParts = new JSONArray();
-                    sysParts.put(sysPart);
-                    JSONObject sysInstr = new JSONObject();
-                    sysInstr.put("parts", sysParts);
-                    body.put("systemInstruction", sysInstr);
+                    body.put("systemInstruction", new JSONObject().put("parts", new JSONArray()
+                            .put(new JSONObject().put("text", system))));
                 }
                 body.put("contents", contents);
-                JSONObject genCfg = new JSONObject();
-                genCfg.put("maxOutputTokens", 4096);
-                body.put("generationConfig", genCfg);
+                body.put("generationConfig", new JSONObject().put("maxOutputTokens", 4096));
                 url = base + "/v1beta/models/" + model
                         + ":streamGenerateContent?alt=sse&key=" + prov.apiKey;
             } else {
@@ -556,37 +609,34 @@ public final class GeminiChat {
                 }
                 if (history != null) {
                     int n = history.size();
-                    int from = Math.max(0, n - 24);
-                    for (int i = from; i < n; i++) {
+                    for (int i = Math.max(0, n - 24); i < n; i++) {
                         Object item = history.get(i);
                         if (!(item instanceof kotlin.Pair)) {
                             continue;
                         }
                         kotlin.Pair<?, ?> pair = (kotlin.Pair<?, ?>) item;
                         String role = String.valueOf(pair.getFirst());
-                        String text = String.valueOf(pair.getSecond());
-                        String oaiRole = ("model".equals(role) || "assistant".equals(role))
-                                ? "assistant" : "user";
-                        messages.put(new JSONObject().put("role", oaiRole).put("content", text));
+                        messages.put(new JSONObject()
+                                .put("role", ("model".equals(role) || "assistant".equals(role))
+                                        ? "assistant" : "user")
+                                .put("content", String.valueOf(pair.getSecond())));
                     }
                 }
                 JSONObject userMsg = new JSONObject();
                 userMsg.put("role", "user");
-                if (effImage != null && effImage.length > 0) {
+                if (image != null && image.length > 0) {
                     JSONArray content = new JSONArray();
                     content.put(new JSONObject().put("type", "text")
-                            .put("text", effPrompt == null ? "" : effPrompt));
+                            .put("text", prompt == null ? "" : prompt));
                     JSONObject img = new JSONObject();
-                    img.put("url", "data:image/jpeg;base64,"
-                            + okio.ByteString.of(effImage).base64());
+                    img.put("url", "data:image/jpeg;base64," + okio.ByteString.of(image).base64());
                     content.put(new JSONObject().put("type", "image_url").put("image_url", img));
                     userMsg.put("content", content);
                 } else {
-                    userMsg.put("content", effPrompt == null ? "" : effPrompt);
+                    userMsg.put("content", prompt == null ? "" : prompt);
                 }
                 messages.put(userMsg);
 
-                body = new JSONObject();
                 body.put("model", model);
                 body.put("stream", true);
                 body.put("max_tokens", 4096);
@@ -602,8 +652,7 @@ public final class GeminiChat {
                 rb = rb.addHeader("Authorization", auth);
             }
             Call call = CLIENT.newCall(rb.build());
-            call.enqueue(new CustomCb(onChunk, onDone, !geminiFmt,
-                    model + " • " + prov.name));
+            call.enqueue(new CustomCb(onChunk, onDone, !geminiFmt, model + " • " + prov.name));
             return call;
         } catch (Throwable t) {
             fail(onDone, "network");
