@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/mastermod/survey/TranslateActivity;)V
     .registers 2
 
-    .line 260
+    .line 278
     iput-object p1, p0, Lcom/mastermod/survey/TranslateActivity$7;->this$0:Lcom/mastermod/survey/TranslateActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,19 +38,19 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 263
+    .line 281
     new-instance p1, Landroid/content/Intent;
 
     const-string v0, "android.intent.action.SEND"
 
     invoke-direct {p1, v0}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 264
+    .line 282
     const-string v0, "text/plain"
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 265
+    .line 283
     iget-object v0, p0, Lcom/mastermod/survey/TranslateActivity$7;->this$0:Lcom/mastermod/survey/TranslateActivity;
 
     invoke-static {v0}, Lcom/mastermod/survey/TranslateActivity;->-$$Nest$fgetout(Lcom/mastermod/survey/TranslateActivity;)Ljava/lang/StringBuilder;
@@ -65,7 +65,7 @@
 
     invoke-virtual {p1, v1, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 266
+    .line 284
     iget-object v0, p0, Lcom/mastermod/survey/TranslateActivity$7;->this$0:Lcom/mastermod/survey/TranslateActivity;
 
     const-string v1, "\u0645\u0634\u0627\u0631\u0643\u0629 \u0627\u0644\u062a\u0631\u062c\u0645\u0629"
@@ -76,6 +76,6 @@
 
     invoke-virtual {v0, p1}, Lcom/mastermod/survey/TranslateActivity;->startActivity(Landroid/content/Intent;)V
 
-    .line 267
+    .line 285
     return-void
 .end method

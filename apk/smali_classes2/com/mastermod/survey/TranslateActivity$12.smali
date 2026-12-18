@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 369
+    .line 391
     iput-object p1, p0, Lcom/mastermod/survey/TranslateActivity$12;->this$0:Lcom/mastermod/survey/TranslateActivity;
 
     iput-object p2, p0, Lcom/mastermod/survey/TranslateActivity$12;->val$done:Lcom/mastermod/survey/TranslateActivity$Done;
@@ -58,7 +58,7 @@
 .method public bridge synthetic invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
     .registers 3
 
-    .line 369
+    .line 391
     check-cast p1, Ljava/lang/String;
 
     invoke-virtual {p0, p1, p2}, Lcom/mastermod/survey/TranslateActivity$12;->invoke(Ljava/lang/String;Ljava/lang/Object;)Lkotlin/Unit;
@@ -71,12 +71,12 @@
 .method public invoke(Ljava/lang/String;Ljava/lang/Object;)Lkotlin/Unit;
     .registers 4
 
-    .line 372
+    .line 394
     iget-object v0, p0, Lcom/mastermod/survey/TranslateActivity$12;->val$done:Lcom/mastermod/survey/TranslateActivity$Done;
 
     invoke-interface {v0, p1, p2}, Lcom/mastermod/survey/TranslateActivity$Done;->run(Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 373
+    .line 395
     sget-object p1, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
 
     return-object p1

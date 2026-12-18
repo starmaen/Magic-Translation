@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/mastermod/survey/TranslateActivity;)V
     .registers 2
 
-    .line 241
+    .line 259
     iput-object p1, p0, Lcom/mastermod/survey/TranslateActivity$5;->this$0:Lcom/mastermod/survey/TranslateActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 245
+    .line 263
     :try_start_0
     iget-object p1, p0, Lcom/mastermod/survey/TranslateActivity$5;->this$0:Lcom/mastermod/survey/TranslateActivity;
 
@@ -50,7 +50,7 @@
 
     check-cast p1, Landroid/content/ClipboardManager;
 
-    .line 246
+    .line 264
     const-string v0, "translation"
 
     iget-object v1, p0, Lcom/mastermod/survey/TranslateActivity$5;->this$0:Lcom/mastermod/survey/TranslateActivity;
@@ -69,7 +69,7 @@
 
     invoke-virtual {p1, v0}, Landroid/content/ClipboardManager;->setPrimaryClip(Landroid/content/ClipData;)V
 
-    .line 247
+    .line 265
     iget-object p1, p0, Lcom/mastermod/survey/TranslateActivity$5;->this$0:Lcom/mastermod/survey/TranslateActivity;
 
     const-string v0, "\u2705 \u062a\u0645 \u0627\u0644\u0646\u0633\u062e"
@@ -84,14 +84,14 @@
     :try_end_29
     .catchall {:try_start_0 .. :try_end_29} :catchall_2a
 
-    .line 249
+    .line 267
     goto :goto_2b
 
-    .line 248
+    .line 266
     :catchall_2a
     move-exception p1
 
-    .line 250
+    .line 268
     :goto_2b
     return-void
 .end method

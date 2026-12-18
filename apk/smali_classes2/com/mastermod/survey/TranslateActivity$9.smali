@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/mastermod/survey/TranslateActivity;)V
     .registers 2
 
-    .line 322
+    .line 344
     iput-object p1, p0, Lcom/mastermod/survey/TranslateActivity$9;->this$0:Lcom/mastermod/survey/TranslateActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .registers 3
 
-    .line 325
+    .line 347
     iget-object v0, p0, Lcom/mastermod/survey/TranslateActivity$9;->this$0:Lcom/mastermod/survey/TranslateActivity;
 
     invoke-static {v0}, Lcom/mastermod/survey/TranslateActivity;->-$$Nest$fgetresult(Lcom/mastermod/survey/TranslateActivity;)Landroid/widget/TextView;
@@ -57,6 +57,6 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 326
+    .line 348
     return-void
 .end method

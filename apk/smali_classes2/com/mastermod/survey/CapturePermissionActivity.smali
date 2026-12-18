@@ -20,7 +20,7 @@
 
 # virtual methods
 .method protected onActivityResult(IILandroid/content/Intent;)V
-    .registers 6
+    .registers 8
 
     .line 33
     invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onActivityResult(IILandroid/content/Intent;)V
@@ -30,64 +30,78 @@
 
     const/4 v1, 0x0
 
-    if-ne p1, v0, :cond_2c
+    const/4 v2, 0x0
+
+    if-ne p1, v0, :cond_33
 
     const/4 p1, -0x1
 
-    if-ne p2, p1, :cond_2c
+    if-ne p2, p1, :cond_33
 
-    if-eqz p3, :cond_2c
+    if-eqz p3, :cond_33
 
     .line 36
-    :try_start_d
-    new-instance p1, Landroid/content/Intent;
+    :try_start_e
+    new-instance v0, Landroid/content/Intent;
 
-    const-class v0, Lcom/mastermod/survey/CaptureService;
+    const-class v3, Lcom/mastermod/survey/CaptureService;
 
-    invoke-direct {p1, p0, v0}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+    invoke-direct {v0, p0, v3}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
     .line 37
-    const-string v0, "com.mastermod.survey.CAPTURE_START"
+    const-string v3, "com.mastermod.survey.CAPTURE_START"
 
-    invoke-virtual {p1, v0}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
+    invoke-virtual {v0, v3}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
     .line 38
-    const-string v0, "code"
+    const-string v3, "code"
 
-    invoke-virtual {p1, v0, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
+    invoke-virtual {v0, v3, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
     .line 39
     const-string p2, "data"
 
-    invoke-virtual {p1, p2, p3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;
+    invoke-virtual {v0, p2, p3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;
 
     .line 40
-    invoke-virtual {p0, p1}, Lcom/mastermod/survey/CapturePermissionActivity;->startForegroundService(Landroid/content/Intent;)Landroid/content/ComponentName;
-    :try_end_26
-    .catchall {:try_start_d .. :try_end_26} :catchall_27
-
-    goto :goto_2b
+    invoke-virtual {p0, v0}, Lcom/mastermod/survey/CapturePermissionActivity;->startForegroundService(Landroid/content/Intent;)Landroid/content/ComponentName;
 
     .line 41
-    :catchall_27
-    move-exception p1
+    invoke-virtual {p0, p1, p3}, Lcom/mastermod/survey/CapturePermissionActivity;->setResult(ILandroid/content/Intent;)V
+    :try_end_2a
+    .catchall {:try_start_e .. :try_end_2a} :catchall_2b
+
+    goto :goto_32
 
     .line 42
-    invoke-static {v1}, Lcom/mastermod/survey/LensOverlay;->onCaptured([B)Z
+    :catchall_2b
+    move-exception p1
 
     .line 43
-    :goto_2b
-    goto :goto_2f
+    invoke-static {v2}, Lcom/mastermod/survey/LensOverlay;->onCaptured([B)Z
+
+    .line 44
+    invoke-virtual {p0, v1}, Lcom/mastermod/survey/CapturePermissionActivity;->setResult(I)V
 
     .line 45
-    :cond_2c
-    invoke-static {v1}, Lcom/mastermod/survey/LensOverlay;->onCaptured([B)Z
+    :goto_32
+    goto :goto_3c
 
     .line 47
-    :goto_2f
-    invoke-virtual {p0}, Lcom/mastermod/survey/CapturePermissionActivity;->finish()V
+    :cond_33
+    invoke-static {}, Lcom/mastermod/survey/CaptureService;->cancelPending()V
 
     .line 48
+    invoke-static {v2}, Lcom/mastermod/survey/LensOverlay;->onCaptured([B)Z
+
+    .line 49
+    invoke-virtual {p0, v1}, Lcom/mastermod/survey/CapturePermissionActivity;->setResult(I)V
+
+    .line 51
+    :goto_3c
+    invoke-virtual {p0}, Lcom/mastermod/survey/CapturePermissionActivity;->finish()V
+
+    .line 52
     return-void
 .end method
 

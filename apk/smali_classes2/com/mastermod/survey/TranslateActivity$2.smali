@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/mastermod/survey/TranslateActivity;)V
     .registers 2
 
-    .line 171
+    .line 187
     iput-object p1, p0, Lcom/mastermod/survey/TranslateActivity$2;->this$0:Lcom/mastermod/survey/TranslateActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 175
+    .line 191
     :try_start_0
     iget-object p1, p0, Lcom/mastermod/survey/TranslateActivity$2;->this$0:Lcom/mastermod/survey/TranslateActivity;
 
@@ -50,12 +50,12 @@
 
     check-cast p1, Landroid/content/ClipboardManager;
 
-    .line 176
+    .line 192
     invoke-virtual {p1}, Landroid/content/ClipboardManager;->getPrimaryClip()Landroid/content/ClipData;
 
     move-result-object p1
 
-    .line 177
+    .line 193
     if-eqz p1, :cond_2e
 
     invoke-virtual {p1}, Landroid/content/ClipData;->getItemCount()I
@@ -64,7 +64,7 @@
 
     if-lez v0, :cond_2e
 
-    .line 178
+    .line 194
     iget-object v0, p0, Lcom/mastermod/survey/TranslateActivity$2;->this$0:Lcom/mastermod/survey/TranslateActivity;
 
     invoke-static {v0}, Lcom/mastermod/survey/TranslateActivity;->-$$Nest$fgetinput(Lcom/mastermod/survey/TranslateActivity;)Landroid/widget/EditText;
@@ -91,15 +91,15 @@
     :try_end_2e
     .catchall {:try_start_0 .. :try_end_2e} :catchall_2f
 
-    .line 181
+    .line 197
     :cond_2e
     goto :goto_30
 
-    .line 180
+    .line 196
     :catchall_2f
     move-exception p1
 
-    .line 182
+    .line 198
     :goto_30
     return-void
 .end method

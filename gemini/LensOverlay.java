@@ -47,6 +47,9 @@ public final class LensOverlay {
     private static volatile TextView hintView;
     private static volatile int headerH;
     private static volatile int baseZoneH;
+    private static volatile View tabView;
+    private static volatile WindowManager.LayoutParams tabParams;
+    private static volatile boolean collapsed;
 
     private static volatile boolean pendingLens;
     private static volatile String lastTranslation = "";
@@ -143,6 +146,25 @@ public final class LensOverlay {
                     WindowManager.LayoutParams.WRAP_CONTENT);
             copyLp.leftMargin = dp(ctx, 5);
             header.addView(copy, copyLp);
+
+            Button min = new Button(ctx);
+            min.setText("—");
+            min.setTextSize(11.5f);
+            min.setAllCaps(false);
+            min.setTextColor(0xFFE2E8F0);
+            min.setBackground(bg(0x33FFFFFF, 11, ctx));
+            min.setPadding(dp(ctx, 10), dp(ctx, 6), dp(ctx, 10), dp(ctx, 6));
+            min.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    collapse();
+                }
+            });
+            LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT);
+            mlp.leftMargin = dp(ctx, 5);
+            header.addView(min, mlp);
 
             Button close = new Button(ctx);
             close.setText("✕");
@@ -273,6 +295,9 @@ public final class LensOverlay {
             wm = manager;
             lensView = box;
             lensParams = params;
+            tabView = null;
+            tabParams = null;
+            collapsed = false;
             headerH = dp(ctx, 44);
             header.post(new Runnable() {
                 @Override
@@ -292,12 +317,142 @@ public final class LensOverlay {
             }
         } catch (Throwable ignored) {
         }
+        try {
+            if (wm != null && tabView != null) {
+                wm.removeView(tabView);
+            }
+        } catch (Throwable ignored) {
+        }
         lensView = null;
         lensParams = null;
+        tabView = null;
+        tabParams = null;
+        collapsed = false;
         zoneLp = null;
         zoneScroll = null;
         zoneText = null;
         hintView = null;
+    }
+
+    // ---------------------------------------------------------------- side strip (like the ball)
+
+    /** Hide the lens box and keep a small green strip at the screen edge. */
+    private static void collapse() {
+        try {
+            final Context c = lastCtx;
+            if (c == null || wm == null || lensView == null) {
+                return;
+            }
+            try {
+                wm.removeView(lensView);
+            } catch (Throwable ignored) {
+            }
+            if (tabView == null) {
+                tabView = buildTab(c);
+            }
+            if (tabParams == null) {
+                WindowManager.LayoutParams tp = new WindowManager.LayoutParams(
+                        dp(c, 26), dp(c, 88),
+                        2038 /* TYPE_APPLICATION_OVERLAY */,
+                        WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
+                        android.graphics.PixelFormat.TRANSLUCENT);
+                tp.gravity = Gravity.TOP | Gravity.RIGHT;
+                tp.x = 0;
+                tp.y = Math.max(dp(c, 80),
+                        c.getResources().getDisplayMetrics().heightPixels / 3);
+                tabParams = tp;
+            }
+            try {
+                wm.addView(tabView, tabParams);
+            } catch (Throwable ignored) {
+            }
+            collapsed = true;
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** Remove the green strip and show the lens box again. */
+    private static void expand() {
+        try {
+            if (wm == null || lensView == null || lensParams == null) {
+                return;
+            }
+            if (tabView != null) {
+                try {
+                    wm.removeView(tabView);
+                } catch (Throwable ignored) {
+                }
+            }
+            try {
+                lensView.setVisibility(View.VISIBLE);
+                wm.addView(lensView, lensParams);
+            } catch (Throwable ignored) {
+            }
+            collapsed = false;
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static View buildTab(final Context ctx) {
+        final TextView tab = new TextView(ctx);
+        tab.setText("◀");
+        tab.setTextColor(Color.WHITE);
+        tab.setTextSize(13f);
+        tab.setTypeface(Typeface.DEFAULT_BOLD);
+        tab.setGravity(Gravity.CENTER);
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(0xFF16A34A);
+        float r = dp(ctx, 14);
+        g.setCornerRadii(new float[]{r, r, 0, 0, 0, 0, r, r});
+        tab.setBackground(g);
+        tab.setElevation(dp(ctx, 4));
+        final int tabH = dp(ctx, 88);
+        tab.setOnTouchListener(new View.OnTouchListener() {
+            float downX, downY;
+            int startY;
+            boolean moved;
+
+            @Override
+            public boolean onTouch(View v, MotionEvent e) {
+                WindowManager.LayoutParams p = tabParams;
+                if (p == null) {
+                    return false;
+                }
+                switch (e.getAction()) {
+                    case MotionEvent.ACTION_DOWN:
+                        downX = e.getRawX();
+                        downY = e.getRawY();
+                        startY = p.y;
+                        moved = false;
+                        return true;
+                    case MotionEvent.ACTION_MOVE:
+                        if (Math.abs(e.getRawY() - downY) > dp(ctx, 6)
+                                || Math.abs(e.getRawX() - downX) > dp(ctx, 6)) {
+                            moved = true;
+                        }
+                        if (moved) {
+                            int maxY = ctx.getResources().getDisplayMetrics().heightPixels
+                                    - tabH - dp(ctx, 20);
+                            p.y = Math.max(dp(ctx, 20),
+                                    Math.min(maxY, startY + (int) (e.getRawY() - downY)));
+                            try {
+                                if (wm != null && tabView != null) {
+                                    wm.updateViewLayout(tabView, p);
+                                }
+                            } catch (Throwable ignored) {
+                            }
+                        }
+                        return true;
+                    case MotionEvent.ACTION_UP:
+                        if (!moved) {
+                            expand();
+                        }
+                        return true;
+                }
+                return false;
+            }
+        });
+        return tab;
     }
 
     /** Kept for API compatibility: the result now lives inside the lens box. */

@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 115
+    .line 118
     iput-object p1, p0, Lcom/mastermod/survey/LensOverlay$1;->val$ctx:Landroid/content/Context;
 
     iput-object p2, p0, Lcom/mastermod/survey/LensOverlay$1;->val$box:Landroid/widget/LinearLayout;
@@ -47,13 +47,13 @@
 .method public onClick(Landroid/view/View;)V
     .registers 3
 
-    .line 118
+    .line 121
     iget-object p1, p0, Lcom/mastermod/survey/LensOverlay$1;->val$ctx:Landroid/content/Context;
 
     iget-object v0, p0, Lcom/mastermod/survey/LensOverlay$1;->val$box:Landroid/widget/LinearLayout;
 
     invoke-static {p1, v0}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$smtranslate(Landroid/content/Context;Landroid/widget/LinearLayout;)V
 
-    .line 119
+    .line 122
     return-void
 .end method

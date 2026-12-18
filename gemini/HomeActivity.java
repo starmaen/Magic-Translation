@@ -28,6 +28,7 @@ import android.widget.Toast;
 public final class HomeActivity extends Activity {
 
     private static final int REQ_OVERLAY = 8801;
+    private static final int REQ_CAPTURE = 7713;
     private static final String PENDING = "pending_action";
     private static final String ACTION_LENS = "lens";
     private static final String ACTION_BALL = "ball";
@@ -279,6 +280,20 @@ public final class HomeActivity extends Activity {
             requestOverlay();
             return;
         }
+        if (Svc.ballRunning() || CaptureService.isActive()) {
+            openLens();
+            return;
+        }
+        // Ask for screen-capture permission once BEFORE leaving the app, so the lens
+        // can capture later without any dialog and without the floating ball.
+        try {
+            startActivityForResult(new Intent(this, CapturePermissionActivity.class), REQ_CAPTURE);
+        } catch (Throwable t) {
+            Toast.makeText(this, "تعذّر طلب إذن التقاط الشاشة", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void openLens() {
         try {
             LensOverlay.show(this);
             moveTaskToBack(true);
@@ -330,6 +345,15 @@ public final class HomeActivity extends Activity {
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
+        if (req == REQ_CAPTURE) {
+            if (res == RESULT_OK) {
+                openLens();
+            } else {
+                Toast.makeText(this, "يلزم السماح بالتقاط الشاشة للترجمة الجزئية",
+                        Toast.LENGTH_LONG).show();
+            }
+            return;
+        }
         if (req != REQ_OVERLAY) {
             return;
         }

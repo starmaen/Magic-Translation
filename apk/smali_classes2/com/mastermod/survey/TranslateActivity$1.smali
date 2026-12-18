@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/mastermod/survey/TranslateActivity;)V
     .registers 2
 
-    .line 112
+    .line 119
     iput-object p1, p0, Lcom/mastermod/survey/TranslateActivity$1;->this$0:Lcom/mastermod/survey/TranslateActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onInit(I)V
     .registers 3
 
-    .line 115
+    .line 122
     iget-object v0, p0, Lcom/mastermod/survey/TranslateActivity$1;->this$0:Lcom/mastermod/survey/TranslateActivity;
 
     if-nez p1, :cond_6
@@ -53,6 +53,6 @@
     :goto_7
     invoke-static {v0, p1}, Lcom/mastermod/survey/TranslateActivity;->-$$Nest$fputttsReady(Lcom/mastermod/survey/TranslateActivity;Z)V
 
-    .line 116
+    .line 123
     return-void
 .end method

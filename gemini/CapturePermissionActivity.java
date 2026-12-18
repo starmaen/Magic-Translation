@@ -38,11 +38,15 @@ public final class CapturePermissionActivity extends Activity {
                 i.putExtra("code", resultCode);
                 i.putExtra("data", data);
                 startForegroundService(i);
+                setResult(RESULT_OK, data);
             } catch (Throwable t) {
                 LensOverlay.onCaptured(null);
+                setResult(RESULT_CANCELED);
             }
         } else {
+            CaptureService.cancelPending();
             LensOverlay.onCaptured(null);
+            setResult(RESULT_CANCELED);
         }
         finish();
     }

@@ -20,6 +20,7 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -94,8 +95,14 @@ public final class TranslateActivity extends Activity {
         b.setText(t);
         b.setAllCaps(false);
         b.setTextColor(Color.WHITE);
-        b.setTextSize(13f);
+        b.setTextSize(12.5f);
         b.setBackground(bg(color, 12));
+        b.setPadding(dp(6), dp(7), dp(6), dp(7));
+        b.setMinHeight(0);
+        b.setMinimumHeight(0);
+        b.setMinWidth(0);
+        b.setMinimumWidth(0);
+        b.setIncludeFontPadding(false);
         return b;
     }
 
@@ -116,17 +123,23 @@ public final class TranslateActivity extends Activity {
             }
         });
 
+        try {
+            getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+        } catch (Throwable ignored) {
+        }
+
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(0xFF0B1220);
-        root.setPadding(dp(16), dp(20), dp(16), dp(16));
+        root.setPadding(dp(12), dp(14), dp(12), dp(10));
         root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        root.setFitsSystemWindows(true);
 
         TextView title = new TextView(this);
         title.setText("image".equals(mode) ? "🖼️ ترجمة صورة"
                 : "doc".equals(mode) ? "📄 ترجمة وثيقة" : "✍️ الترجمة النصية");
         title.setTextColor(0xFF22C55E);
-        title.setTextSize(20f);
+        title.setTextSize(18f);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         root.addView(title);
 
@@ -136,6 +149,7 @@ public final class TranslateActivity extends Activity {
         TextView lbl = new TextView(this);
         lbl.setText("الترجمة إلى:  ");
         lbl.setTextColor(0xFFE2E8F0);
+        lbl.setTextSize(12.5f);
         row.addView(lbl);
         lang = new Spinner(this);
         String[] names = new String[LANGS.length];
@@ -148,7 +162,7 @@ public final class TranslateActivity extends Activity {
         row.addView(lang);
         LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        rowLp.topMargin = dp(10);
+        rowLp.topMargin = dp(6);
         root.addView(row, rowLp);
 
         if ("text".equals(mode)) {
@@ -156,13 +170,15 @@ public final class TranslateActivity extends Activity {
             input.setHint("اكتب أو الصق النص هنا…");
             input.setHintTextColor(0xFF64748B);
             input.setTextColor(0xFFE2E8F0);
-            input.setMinLines(5);
+            input.setTextSize(14f);
+            input.setMinLines(2);
+            input.setMaxLines(4);
             input.setGravity(Gravity.TOP | Gravity.START);
             input.setBackground(bg(0xFF111A2E, 12));
-            input.setPadding(dp(12), dp(10), dp(12), dp(10));
+            input.setPadding(dp(10), dp(8), dp(10), dp(8));
             LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            ilp.topMargin = dp(10);
+            ilp.topMargin = dp(8);
             root.addView(input, ilp);
 
             LinearLayout r2 = new LinearLayout(this);
@@ -195,7 +211,7 @@ public final class TranslateActivity extends Activity {
             r2.addView(go, glp);
             LinearLayout.LayoutParams r2lp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            r2lp.topMargin = dp(8);
+            r2lp.topMargin = dp(6);
             root.addView(r2, r2lp);
         } else {
             Button pick = btn("image".equals(mode) ? "📂 اختيار صورة" : "📂 اختيار وثيقة (PDF / DOCX / TXT)",
@@ -208,31 +224,33 @@ public final class TranslateActivity extends Activity {
             });
             LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            plp.topMargin = dp(10);
+            plp.topMargin = dp(8);
             root.addView(pick, plp);
         }
 
         status = new TextView(this);
         status.setTextColor(0xFF86EFAC);
-        status.setTextSize(12f);
+        status.setTextSize(11.5f);
+        status.setMaxLines(2);
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        slp.topMargin = dp(8);
+        slp.topMargin = dp(6);
         root.addView(status, slp);
 
         ScrollView sv = new ScrollView(this);
         sv.setBackground(bg(0xFF111A2E, 12));
         result = new TextView(this);
         result.setTextColor(0xFFE2E8F0);
-        result.setTextSize(15f);
+        result.setTextSize(14.5f);
         result.setTextIsSelectable(true);
         result.setTextDirection(View.TEXT_DIRECTION_ANY_RTL);
         result.setGravity(Gravity.START);
-        result.setPadding(dp(12), dp(10), dp(12), dp(10));
+        result.setPadding(dp(10), dp(8), dp(10), dp(8));
         sv.addView(result);
         LinearLayout.LayoutParams svlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
         svlp.topMargin = dp(6);
+        svlp.bottomMargin = dp(6);
         root.addView(sv, svlp);
 
         LinearLayout bar = new LinearLayout(this);
@@ -266,12 +284,16 @@ public final class TranslateActivity extends Activity {
                 startActivity(Intent.createChooser(i, "مشاركة الترجمة"));
             }
         });
-        bar.addView(copy, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        bar.addView(speak, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        LinearLayout.LayoutParams c1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        c1.rightMargin = dp(3);
+        bar.addView(copy, c1);
+        LinearLayout.LayoutParams c2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        c2.rightMargin = dp(3);
+        bar.addView(speak, c2);
         bar.addView(share, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        blp.topMargin = dp(8);
+        blp.topMargin = dp(4);
         root.addView(bar, blp);
 
         setContentView(root);

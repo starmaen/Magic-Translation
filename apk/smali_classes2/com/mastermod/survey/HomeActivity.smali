@@ -10,6 +10,8 @@
 
 .field private static final PENDING:Ljava/lang/String; = "pending_action"
 
+.field private static final REQ_CAPTURE:I = 0x1e21
+
 .field private static final REQ_OVERLAY:I = 0x2261
 
 
@@ -56,17 +58,17 @@
 .method private addCard(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)V
     .registers 14
 
-    .line 213
+    .line 214
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 214
+    .line 215
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 215
+    .line 216
     const/high16 v2, 0x41800000    # 16.0f
 
     invoke-direct {p0, v2}, Lcom/mastermod/survey/HomeActivity;->dp(F)I
@@ -89,17 +91,17 @@
 
     invoke-virtual {v0, v3, v5, v6, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 216
+    .line 217
     new-instance v3, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v3}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 217
+    .line 218
     const v4, -0xeee3d2
 
     invoke-virtual {v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 218
+    .line 219
     invoke-direct {p0, v2}, Lcom/mastermod/survey/HomeActivity;->dp(F)I
 
     move-result v2
@@ -108,7 +110,7 @@
 
     invoke-virtual {v3, v2}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 219
+    .line 220
     const/high16 v2, 0x3f800000    # 1.0f
 
     invoke-direct {p0, v2}, Lcom/mastermod/survey/HomeActivity;->dp(F)I
@@ -119,24 +121,24 @@
 
     invoke-virtual {v3, v4, v5}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 220
+    .line 221
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 221
+    .line 222
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
-    .line 222
+    .line 223
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setFocusable(Z)V
 
-    .line 223
+    .line 224
     invoke-virtual {v0, p5}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 225
+    .line 226
     new-instance p5, Landroid/view/View;
 
     invoke-direct {p5, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 226
+    .line 227
     const/high16 v3, 0x40400000    # 3.0f
 
     invoke-direct {p0, p4, v3}, Lcom/mastermod/survey/HomeActivity;->bg(IF)Landroid/graphics/drawable/GradientDrawable;
@@ -145,7 +147,7 @@
 
     invoke-virtual {p5, p4}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 227
+    .line 228
     new-instance p4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v4, 0x40800000    # 4.0f
@@ -162,7 +164,7 @@
 
     invoke-direct {p4, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 228
+    .line 229
     const/high16 v4, 0x41400000    # 12.0f
 
     invoke-direct {p0, v4}, Lcom/mastermod/survey/HomeActivity;->dp(F)I
@@ -171,78 +173,78 @@
 
     iput v5, p4, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
-    .line 229
+    .line 230
     const/16 v5, 0x10
 
     iput v5, p4, Landroid/widget/LinearLayout$LayoutParams;->gravity:I
 
-    .line 231
+    .line 232
     new-instance v6, Landroid/widget/LinearLayout;
 
     invoke-direct {v6, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 232
+    .line 233
     const/4 v7, 0x0
 
     invoke-virtual {v6, v7}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 233
+    .line 234
     invoke-virtual {v6, v5}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 234
+    .line 235
     invoke-virtual {v6, p5, p4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 236
+    .line 237
     new-instance p4, Landroid/widget/LinearLayout;
 
     invoke-direct {p4, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 237
+    .line 238
     invoke-virtual {p4, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 238
+    .line 239
     new-instance p5, Landroid/widget/TextView;
 
     invoke-direct {p5, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 239
+    .line 240
     invoke-virtual {p5, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 240
+    .line 241
     const p2, -0x1d1710
 
     invoke-virtual {p5, p2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 241
+    .line 242
     const/high16 p2, 0x41780000    # 15.5f
 
     invoke-virtual {p5, p2}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 242
+    .line 243
     sget-object p2, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     invoke-virtual {p5, p2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 243
+    .line 244
     invoke-virtual {p4, p5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 244
+    .line 245
     new-instance p2, Landroid/widget/TextView;
 
     invoke-direct {p2, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 245
+    .line 246
     invoke-virtual {p2, p3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 246
+    .line 247
     const p3, -0x6b5c48
 
     invoke-virtual {p2, p3}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 247
+    .line 248
     invoke-virtual {p2, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 248
+    .line 249
     new-instance p3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 p5, -0x1
@@ -251,36 +253,36 @@
 
     invoke-direct {p3, p5, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 250
+    .line 251
     invoke-direct {p0, v3}, Lcom/mastermod/survey/HomeActivity;->dp(F)I
 
     move-result v3
 
     iput v3, p3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 251
+    .line 252
     invoke-virtual {p4, p2, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 252
+    .line 253
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p2, v7, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     invoke-virtual {v6, p4, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 255
+    .line 256
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p2, p5, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v0, v6, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 258
+    .line 259
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p2, p5, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 260
+    .line 261
     const/high16 p3, 0x41200000    # 10.0f
 
     invoke-direct {p0, p3}, Lcom/mastermod/survey/HomeActivity;->dp(F)I
@@ -289,25 +291,25 @@
 
     iput p3, p2, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
-    .line 261
+    .line 262
     invoke-virtual {p1, v0, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 262
+    .line 263
     return-void
 .end method
 
 .method private bg(IF)Landroid/graphics/drawable/GradientDrawable;
     .registers 4
 
-    .line 44
+    .line 45
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 45
+    .line 46
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 46
+    .line 47
     invoke-direct {p0, p2}, Lcom/mastermod/survey/HomeActivity;->dp(F)I
 
     move-result p1
@@ -316,29 +318,29 @@
 
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 47
+    .line 48
     return-object v0
 .end method
 
 .method private buildUi()V
     .registers 12
 
-    .line 82
+    .line 83
     new-instance v6, Landroid/widget/LinearLayout;
 
     invoke-direct {v6, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 83
+    .line 84
     const/4 v0, 0x1
 
     invoke-virtual {v6, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 84
+    .line 85
     const v1, -0xf4ede0
 
     invoke-virtual {v6, v1}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
-    .line 85
+    .line 86
     const/high16 v1, 0x41900000    # 18.0f
 
     invoke-direct {p0, v1}, Lcom/mastermod/survey/HomeActivity;->dp(F)I
@@ -361,18 +363,18 @@
 
     invoke-virtual {v6, v2, v3, v4, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 86
+    .line 87
     invoke-virtual {v6, v0}, Landroid/widget/LinearLayout;->setLayoutDirection(I)V
 
-    .line 88
+    .line 89
     new-instance v7, Landroid/widget/ScrollView;
 
     invoke-direct {v7, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
-    .line 89
+    .line 90
     invoke-virtual {v7, v0}, Landroid/widget/ScrollView;->setFillViewport(Z)V
 
-    .line 90
+    .line 91
     new-instance v0, Landroid/view/ViewGroup$LayoutParams;
 
     const/4 v8, -0x1
@@ -383,68 +385,68 @@
 
     invoke-virtual {v7, v6, v0}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 93
+    .line 94
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 94
+    .line 95
     const-string v2, "\ud83c\udf0d  Magic Translation"
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 95
+    .line 96
     const v2, -0xdd2c12
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 96
+    .line 97
     const/high16 v2, 0x41b00000    # 22.0f
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 97
+    .line 98
     sget-object v2, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 98
+    .line 99
     const/16 v10, 0x11
 
     invoke-virtual {v0, v10}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 99
+    .line 100
     invoke-virtual {v6, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 101
+    .line 102
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 102
+    .line 103
     const-string v2, "\u0627\u062e\u062a\u0631 \u0623\u062f\u0627\u0629 \u0627\u0644\u062a\u0631\u062c\u0645\u0629 \u2014 \u0643\u0644 \u0623\u062f\u0627\u0629 \u062a\u0639\u0645\u0644 \u0648\u062d\u062f\u0647\u0627"
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 103
+    .line 104
     const v2, -0x6b5c48
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 104
+    .line 105
     const/high16 v2, 0x41500000    # 13.0f
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 105
+    .line 106
     invoke-virtual {v0, v10}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 106
+    .line 107
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v2, v8, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 108
+    .line 109
     const/high16 v3, 0x40800000    # 4.0f
 
     invoke-direct {p0, v3}, Lcom/mastermod/survey/HomeActivity;->dp(F)I
@@ -453,17 +455,17 @@
 
     iput v3, v2, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 109
+    .line 110
     invoke-direct {p0, v1}, Lcom/mastermod/survey/HomeActivity;->dp(F)I
 
     move-result v1
 
     iput v1, v2, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
-    .line 110
+    .line 111
     invoke-virtual {v6, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 113
+    .line 114
     new-instance v5, Lcom/mastermod/survey/HomeActivity$1;
 
     invoke-direct {v5, p0}, Lcom/mastermod/survey/HomeActivity$1;-><init>(Lcom/mastermod/survey/HomeActivity;)V
@@ -480,7 +482,7 @@
 
     invoke-direct/range {v0 .. v5}, Lcom/mastermod/survey/HomeActivity;->addCard(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)V
 
-    .line 123
+    .line 124
     new-instance v5, Lcom/mastermod/survey/HomeActivity$2;
 
     invoke-direct {v5, p0}, Lcom/mastermod/survey/HomeActivity$2;-><init>(Lcom/mastermod/survey/HomeActivity;)V
@@ -493,7 +495,7 @@
 
     invoke-direct/range {v0 .. v5}, Lcom/mastermod/survey/HomeActivity;->addCard(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)V
 
-    .line 133
+    .line 134
     new-instance v5, Lcom/mastermod/survey/HomeActivity$3;
 
     invoke-direct {v5, p0}, Lcom/mastermod/survey/HomeActivity$3;-><init>(Lcom/mastermod/survey/HomeActivity;)V
@@ -506,7 +508,7 @@
 
     invoke-direct/range {v0 .. v5}, Lcom/mastermod/survey/HomeActivity;->addCard(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)V
 
-    .line 143
+    .line 144
     new-instance v5, Lcom/mastermod/survey/HomeActivity$4;
 
     invoke-direct {v5, p0}, Lcom/mastermod/survey/HomeActivity$4;-><init>(Lcom/mastermod/survey/HomeActivity;)V
@@ -519,7 +521,7 @@
 
     invoke-direct/range {v0 .. v5}, Lcom/mastermod/survey/HomeActivity;->addCard(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)V
 
-    .line 153
+    .line 154
     new-instance v5, Lcom/mastermod/survey/HomeActivity$5;
 
     invoke-direct {v5, p0}, Lcom/mastermod/survey/HomeActivity$5;-><init>(Lcom/mastermod/survey/HomeActivity;)V
@@ -532,33 +534,33 @@
 
     invoke-direct/range {v0 .. v5}, Lcom/mastermod/survey/HomeActivity;->addCard(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)V
 
-    .line 162
+    .line 163
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     iput-object v0, p0, Lcom/mastermod/survey/HomeActivity;->ballStatus:Landroid/widget/TextView;
 
-    .line 163
+    .line 164
     iget-object v0, p0, Lcom/mastermod/survey/HomeActivity;->ballStatus:Landroid/widget/TextView;
 
     const v1, -0x791054
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 164
+    .line 165
     iget-object v0, p0, Lcom/mastermod/survey/HomeActivity;->ballStatus:Landroid/widget/TextView;
 
     const/high16 v1, 0x41400000    # 12.0f
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 165
+    .line 166
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v0, v8, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 167
+    .line 168
     const/high16 v1, 0x40c00000    # 6.0f
 
     invoke-direct {p0, v1}, Lcom/mastermod/survey/HomeActivity;->dp(F)I
@@ -567,7 +569,7 @@
 
     iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 168
+    .line 169
     const/high16 v1, 0x41600000    # 14.0f
 
     invoke-direct {p0, v1}, Lcom/mastermod/survey/HomeActivity;->dp(F)I
@@ -576,12 +578,12 @@
 
     iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
-    .line 169
+    .line 170
     iget-object v1, p0, Lcom/mastermod/survey/HomeActivity;->ballStatus:Landroid/widget/TextView;
 
     invoke-virtual {v6, v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 172
+    .line 173
     new-instance v5, Lcom/mastermod/survey/HomeActivity$6;
 
     invoke-direct {v5, p0}, Lcom/mastermod/survey/HomeActivity$6;-><init>(Lcom/mastermod/survey/HomeActivity;)V
@@ -598,7 +600,7 @@
 
     invoke-direct/range {v0 .. v5}, Lcom/mastermod/survey/HomeActivity;->addCard(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)V
 
-    .line 185
+    .line 186
     new-instance v5, Lcom/mastermod/survey/HomeActivity$7;
 
     invoke-direct {v5, p0}, Lcom/mastermod/survey/HomeActivity$7;-><init>(Lcom/mastermod/survey/HomeActivity;)V
@@ -609,35 +611,35 @@
 
     invoke-direct/range {v0 .. v5}, Lcom/mastermod/survey/HomeActivity;->addCard(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;ILandroid/view/View$OnClickListener;)V
 
-    .line 197
+    .line 198
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 198
+    .line 199
     const-string v1, "Magic Translation"
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 199
+    .line 200
     const v1, -0xb8aa97
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 200
+    .line 201
     const/high16 v1, 0x41300000    # 11.0f
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 201
+    .line 202
     invoke-virtual {v0, v10}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 202
+    .line 203
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v1, v8, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 204
+    .line 205
     const/high16 v2, 0x41800000    # 16.0f
 
     invoke-direct {p0, v2}, Lcom/mastermod/survey/HomeActivity;->dp(F)I
@@ -646,26 +648,26 @@
 
     iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 205
+    .line 206
     invoke-virtual {v6, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 207
+    .line 208
     invoke-virtual {p0, v7}, Lcom/mastermod/survey/HomeActivity;->setContentView(Landroid/view/View;)V
 
-    .line 208
+    .line 209
     invoke-direct {p0}, Lcom/mastermod/survey/HomeActivity;->updateBallStatus()V
 
-    .line 209
+    .line 210
     return-void
 .end method
 
 .method private dp(F)I
     .registers 4
 
-    .line 39
+    .line 40
     nop
 
-    .line 40
+    .line 41
     invoke-virtual {p0}, Lcom/mastermod/survey/HomeActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -674,7 +676,7 @@
 
     move-result-object v0
 
-    .line 39
+    .line 40
     const/4 v1, 0x1
 
     invoke-static {v1, p1, v0}, Landroid/util/TypedValue;->applyDimension(IFLandroid/util/DisplayMetrics;)F
@@ -686,221 +688,28 @@
     return p1
 .end method
 
-.method private openTranslate(Ljava/lang/String;)V
-    .registers 4
-
-    .line 268
-    :try_start_0
-    new-instance v0, Landroid/content/Intent;
-
-    const-class v1, Lcom/mastermod/survey/TranslateActivity;
-
-    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
-
-    .line 269
-    const-string v1, "mode"
-
-    invoke-virtual {v0, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    .line 270
-    invoke-virtual {p0, v0}, Lcom/mastermod/survey/HomeActivity;->startActivity(Landroid/content/Intent;)V
-    :try_end_f
-    .catchall {:try_start_0 .. :try_end_f} :catchall_10
-
-    .line 273
-    goto :goto_1b
-
-    .line 271
-    :catchall_10
-    move-exception p1
-
-    .line 272
-    const-string p1, "\u062a\u0639\u0630\u0651\u0631 \u0641\u062a\u062d \u0623\u062f\u0627\u0629 \u0627\u0644\u062a\u0631\u062c\u0645\u0629"
-
-    const/4 v0, 0x0
-
-    invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
-
-    .line 274
-    :goto_1b
-    return-void
-.end method
-
-.method private requestOverlay()V
-    .registers 6
-
-    .line 320
-    :try_start_0
-    new-instance v0, Landroid/content/Intent;
-
-    const-string v1, "android.settings.action.MANAGE_OVERLAY_PERMISSION"
-
-    .line 321
-    invoke-virtual {p0}, Lcom/mastermod/survey/HomeActivity;->getPackageName()Ljava/lang/String;
-
-    move-result-object v2
-
-    new-instance v3, Ljava/lang/StringBuilder;
-
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v4, "package:"
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-static {v2}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
-
-    move-result-object v2
-
-    invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
-
-    .line 322
-    const/16 v1, 0x2261
-
-    invoke-virtual {p0, v0, v1}, Lcom/mastermod/survey/HomeActivity;->startActivityForResult(Landroid/content/Intent;I)V
-    :try_end_27
-    .catchall {:try_start_0 .. :try_end_27} :catchall_28
-
-    .line 327
-    goto :goto_36
-
-    .line 323
-    :catchall_28
-    move-exception v0
-
-    .line 324
-    const/4 v0, 0x0
-
-    iput-object v0, p0, Lcom/mastermod/survey/HomeActivity;->pendingAction:Ljava/lang/String;
-
-    .line 325
-    const-string v0, "\u0627\u0641\u062a\u062d \u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0648\u0641\u0639\u0651\u0644 \u00ab\u0627\u0644\u0638\u0647\u0648\u0631 \u0641\u0648\u0642 \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u0627\u062a\u00bb"
-
-    const/4 v1, 0x1
-
-    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object v0
-
-    .line 326
-    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
-
-    .line 328
-    :goto_36
-    return-void
-.end method
-
-.method private startBall()V
-    .registers 3
-
-    .line 310
-    :try_start_0
-    new-instance v0, Landroid/content/Intent;
-
-    const-string v1, "com.mastermod.survey.FloatingService"
-
-    invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
-
-    move-result-object v1
-
-    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
-
-    invoke-virtual {p0, v0}, Lcom/mastermod/survey/HomeActivity;->startForegroundService(Landroid/content/Intent;)Landroid/content/ComponentName;
-
-    .line 311
-    const-string v0, "\u062a\u0645 \u062a\u0634\u063a\u064a\u0644 \u0627\u0644\u0643\u0631\u0629 \u0627\u0644\u0639\u0627\u0626\u0645\u0629"
-
-    const/4 v1, 0x0
-
-    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
-    :try_end_18
-    .catchall {:try_start_0 .. :try_end_18} :catchall_19
-
-    .line 314
-    goto :goto_24
-
-    .line 312
-    :catchall_19
-    move-exception v0
-
-    .line 313
-    const-string v0, "\u062a\u0639\u0630\u0651\u0631 \u062a\u0634\u063a\u064a\u0644 \u0627\u0644\u0643\u0631\u0629 \u0627\u0644\u0639\u0627\u0626\u0645\u0629"
-
-    const/4 v1, 0x1
-
-    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
-
-    .line 315
-    :goto_24
-    invoke-direct {p0}, Lcom/mastermod/survey/HomeActivity;->updateBallStatus()V
-
-    .line 316
-    return-void
-.end method
-
-.method private startLens()V
+.method private openLens()V
     .registers 5
 
-    .line 277
-    invoke-static {p0}, Landroid/provider/Settings;->canDrawOverlays(Landroid/content/Context;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_e
-
-    .line 278
-    const-string v0, "lens"
-
-    iput-object v0, p0, Lcom/mastermod/survey/HomeActivity;->pendingAction:Ljava/lang/String;
-
-    .line 279
-    invoke-direct {p0}, Lcom/mastermod/survey/HomeActivity;->requestOverlay()V
-
-    .line 280
-    return-void
-
-    .line 283
-    :cond_e
+    .line 298
     const/4 v0, 0x1
 
-    :try_start_f
+    :try_start_1
     invoke-static {p0}, Lcom/mastermod/survey/LensOverlay;->show(Landroid/content/Context;)V
 
-    .line 284
+    .line 299
     invoke-virtual {p0, v0}, Lcom/mastermod/survey/HomeActivity;->moveTaskToBack(Z)Z
-    :try_end_15
-    .catchall {:try_start_f .. :try_end_15} :catchall_16
+    :try_end_7
+    .catchall {:try_start_1 .. :try_end_7} :catchall_8
 
-    .line 287
-    goto :goto_35
+    .line 302
+    goto :goto_27
 
-    .line 285
-    :catchall_16
+    .line 300
+    :catchall_8
     move-exception v1
 
-    .line 286
+    .line 301
     invoke-static {v1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v1
@@ -929,22 +738,279 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 288
-    :goto_35
+    .line 303
+    :goto_27
+    return-void
+.end method
+
+.method private openTranslate(Ljava/lang/String;)V
+    .registers 4
+
+    .line 269
+    :try_start_0
+    new-instance v0, Landroid/content/Intent;
+
+    const-class v1, Lcom/mastermod/survey/TranslateActivity;
+
+    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    .line 270
+    const-string v1, "mode"
+
+    invoke-virtual {v0, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+
+    .line 271
+    invoke-virtual {p0, v0}, Lcom/mastermod/survey/HomeActivity;->startActivity(Landroid/content/Intent;)V
+    :try_end_f
+    .catchall {:try_start_0 .. :try_end_f} :catchall_10
+
+    .line 274
+    goto :goto_1b
+
+    .line 272
+    :catchall_10
+    move-exception p1
+
+    .line 273
+    const-string p1, "\u062a\u0639\u0630\u0651\u0631 \u0641\u062a\u062d \u0623\u062f\u0627\u0629 \u0627\u0644\u062a\u0631\u062c\u0645\u0629"
+
+    const/4 v0, 0x0
+
+    invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
+
+    .line 275
+    :goto_1b
+    return-void
+.end method
+
+.method private requestOverlay()V
+    .registers 6
+
+    .line 335
+    :try_start_0
+    new-instance v0, Landroid/content/Intent;
+
+    const-string v1, "android.settings.action.MANAGE_OVERLAY_PERMISSION"
+
+    .line 336
+    invoke-virtual {p0}, Lcom/mastermod/survey/HomeActivity;->getPackageName()Ljava/lang/String;
+
+    move-result-object v2
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "package:"
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v2}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+
+    move-result-object v2
+
+    invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
+
+    .line 337
+    const/16 v1, 0x2261
+
+    invoke-virtual {p0, v0, v1}, Lcom/mastermod/survey/HomeActivity;->startActivityForResult(Landroid/content/Intent;I)V
+    :try_end_27
+    .catchall {:try_start_0 .. :try_end_27} :catchall_28
+
+    .line 342
+    goto :goto_36
+
+    .line 338
+    :catchall_28
+    move-exception v0
+
+    .line 339
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lcom/mastermod/survey/HomeActivity;->pendingAction:Ljava/lang/String;
+
+    .line 340
+    const-string v0, "\u0627\u0641\u062a\u062d \u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0648\u0641\u0639\u0651\u0644 \u00ab\u0627\u0644\u0638\u0647\u0648\u0631 \u0641\u0648\u0642 \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u0627\u062a\u00bb"
+
+    const/4 v1, 0x1
+
+    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    .line 341
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+
+    .line 343
+    :goto_36
+    return-void
+.end method
+
+.method private startBall()V
+    .registers 3
+
+    .line 325
+    :try_start_0
+    new-instance v0, Landroid/content/Intent;
+
+    const-string v1, "com.mastermod.survey.FloatingService"
+
+    invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v1
+
+    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    invoke-virtual {p0, v0}, Lcom/mastermod/survey/HomeActivity;->startForegroundService(Landroid/content/Intent;)Landroid/content/ComponentName;
+
+    .line 326
+    const-string v0, "\u062a\u0645 \u062a\u0634\u063a\u064a\u0644 \u0627\u0644\u0643\u0631\u0629 \u0627\u0644\u0639\u0627\u0626\u0645\u0629"
+
+    const/4 v1, 0x0
+
+    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+    :try_end_18
+    .catchall {:try_start_0 .. :try_end_18} :catchall_19
+
+    .line 329
+    goto :goto_24
+
+    .line 327
+    :catchall_19
+    move-exception v0
+
+    .line 328
+    const-string v0, "\u062a\u0639\u0630\u0651\u0631 \u062a\u0634\u063a\u064a\u0644 \u0627\u0644\u0643\u0631\u0629 \u0627\u0644\u0639\u0627\u0626\u0645\u0629"
+
+    const/4 v1, 0x1
+
+    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+
+    .line 330
+    :goto_24
+    invoke-direct {p0}, Lcom/mastermod/survey/HomeActivity;->updateBallStatus()V
+
+    .line 331
+    return-void
+.end method
+
+.method private startLens()V
+    .registers 3
+
+    .line 278
+    invoke-static {p0}, Landroid/provider/Settings;->canDrawOverlays(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_e
+
+    .line 279
+    const-string v0, "lens"
+
+    iput-object v0, p0, Lcom/mastermod/survey/HomeActivity;->pendingAction:Ljava/lang/String;
+
+    .line 280
+    invoke-direct {p0}, Lcom/mastermod/survey/HomeActivity;->requestOverlay()V
+
+    .line 281
+    return-void
+
+    .line 283
+    :cond_e
+    invoke-static {}, Lcom/mastermod/survey/Svc;->ballRunning()Z
+
+    move-result v0
+
+    if-nez v0, :cond_34
+
+    invoke-static {}, Lcom/mastermod/survey/CaptureService;->isActive()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1b
+
+    goto :goto_34
+
+    .line 290
+    :cond_1b
+    :try_start_1b
+    new-instance v0, Landroid/content/Intent;
+
+    const-class v1, Lcom/mastermod/survey/CapturePermissionActivity;
+
+    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    const/16 v1, 0x1e21
+
+    invoke-virtual {p0, v0, v1}, Lcom/mastermod/survey/HomeActivity;->startActivityForResult(Landroid/content/Intent;I)V
+    :try_end_27
+    .catchall {:try_start_1b .. :try_end_27} :catchall_28
+
+    .line 293
+    goto :goto_33
+
+    .line 291
+    :catchall_28
+    move-exception v0
+
+    .line 292
+    const-string v0, "\u062a\u0639\u0630\u0651\u0631 \u0637\u0644\u0628 \u0625\u0630\u0646 \u0627\u0644\u062a\u0642\u0627\u0637 \u0627\u0644\u0634\u0627\u0634\u0629"
+
+    const/4 v1, 0x1
+
+    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+
+    .line 294
+    :goto_33
+    return-void
+
+    .line 284
+    :cond_34
+    :goto_34
+    invoke-direct {p0}, Lcom/mastermod/survey/HomeActivity;->openLens()V
+
+    .line 285
     return-void
 .end method
 
 .method private toggleBall()V
     .registers 3
 
-    .line 291
+    .line 306
     invoke-static {}, Lcom/mastermod/survey/Svc;->ballRunning()Z
 
     move-result v0
 
     if-eqz v0, :cond_24
 
-    .line 293
+    .line 308
     :try_start_6
     new-instance v0, Landroid/content/Intent;
 
@@ -958,7 +1024,7 @@
 
     invoke-virtual {p0, v0}, Lcom/mastermod/survey/HomeActivity;->stopService(Landroid/content/Intent;)Z
 
-    .line 294
+    .line 309
     const-string v0, "\u062a\u0645 \u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u0643\u0631\u0629 \u0627\u0644\u0639\u0627\u0626\u0645\u0629"
 
     const/4 v1, 0x0
@@ -971,21 +1037,21 @@
     :try_end_1e
     .catchall {:try_start_6 .. :try_end_1e} :catchall_1f
 
-    .line 296
+    .line 311
     goto :goto_20
 
-    .line 295
+    .line 310
     :catchall_1f
     move-exception v0
 
-    .line 297
+    .line 312
     :goto_20
     invoke-direct {p0}, Lcom/mastermod/survey/HomeActivity;->updateBallStatus()V
 
-    .line 298
+    .line 313
     return-void
 
-    .line 300
+    .line 315
     :cond_24
     invoke-static {p0}, Landroid/provider/Settings;->canDrawOverlays(Landroid/content/Context;)Z
 
@@ -993,37 +1059,37 @@
 
     if-nez v0, :cond_32
 
-    .line 301
+    .line 316
     const-string v0, "ball"
 
     iput-object v0, p0, Lcom/mastermod/survey/HomeActivity;->pendingAction:Ljava/lang/String;
 
-    .line 302
+    .line 317
     invoke-direct {p0}, Lcom/mastermod/survey/HomeActivity;->requestOverlay()V
 
-    .line 303
+    .line 318
     return-void
 
-    .line 305
+    .line 320
     :cond_32
     invoke-direct {p0}, Lcom/mastermod/survey/HomeActivity;->startBall()V
 
-    .line 306
+    .line 321
     return-void
 .end method
 
 .method private updateBallStatus()V
     .registers 3
 
-    .line 351
+    .line 375
     iget-object v0, p0, Lcom/mastermod/survey/HomeActivity;->ballStatus:Landroid/widget/TextView;
 
     if-nez v0, :cond_5
 
-    .line 352
+    .line 376
     return-void
 
-    .line 355
+    .line 379
     :cond_5
     :try_start_5
     iget-object v0, p0, Lcom/mastermod/survey/HomeActivity;->ballStatus:Landroid/widget/TextView;
@@ -1034,29 +1100,29 @@
 
     if-eqz v1, :cond_10
 
-    .line 356
+    .line 380
     const-string v1, "\u25cf \u0627\u0644\u0643\u0631\u0629 \u0627\u0644\u0639\u0627\u0626\u0645\u0629 \u062a\u0639\u0645\u0644 \u0627\u0644\u0622\u0646 \u2014 \u0627\u0636\u063a\u0637 \u0644\u0644\u0625\u064a\u0642\u0627\u0641"
 
     goto :goto_12
 
-    .line 357
+    .line 381
     :cond_10
     const-string v1, "\u25cb \u0627\u0644\u0643\u0631\u0629 \u0627\u0644\u0639\u0627\u0626\u0645\u0629 \u0645\u062a\u0648\u0642\u0641\u0629 \u2014 \u0627\u0636\u063a\u0637 \u0644\u0644\u062a\u0634\u063a\u064a\u0644"
 
-    .line 355
+    .line 379
     :goto_12
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
     :try_end_15
     .catchall {:try_start_5 .. :try_end_15} :catchall_16
 
-    .line 359
+    .line 383
     goto :goto_17
 
-    .line 358
+    .line 382
     :catchall_16
     move-exception v0
 
-    .line 360
+    .line 384
     :goto_17
     return-void
 .end method
@@ -1064,91 +1130,122 @@
 
 # virtual methods
 .method protected onActivityResult(IILandroid/content/Intent;)V
-    .registers 4
+    .registers 5
 
-    .line 332
+    .line 347
     invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onActivityResult(IILandroid/content/Intent;)V
 
-    .line 333
-    const/16 p2, 0x2261
+    .line 348
+    const/16 p3, 0x1e21
 
-    if-eq p1, p2, :cond_8
+    const/4 v0, 0x1
 
-    .line 334
+    if-ne p1, p3, :cond_19
+
+    .line 349
+    const/4 p1, -0x1
+
+    if-ne p2, p1, :cond_f
+
+    .line 350
+    invoke-direct {p0}, Lcom/mastermod/survey/HomeActivity;->openLens()V
+
+    goto :goto_18
+
+    .line 352
+    :cond_f
+    const-string p1, "\u064a\u0644\u0632\u0645 \u0627\u0644\u0633\u0645\u0627\u062d \u0628\u0627\u0644\u062a\u0642\u0627\u0637 \u0627\u0644\u0634\u0627\u0634\u0629 \u0644\u0644\u062a\u0631\u062c\u0645\u0629 \u0627\u0644\u062c\u0632\u0626\u064a\u0629"
+
+    invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+
+    move-result-object p1
+
+    .line 353
+    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
+
+    .line 355
+    :goto_18
     return-void
 
-    .line 336
-    :cond_8
+    .line 357
+    :cond_19
+    const/16 p2, 0x2261
+
+    if-eq p1, p2, :cond_1e
+
+    .line 358
+    return-void
+
+    .line 360
+    :cond_1e
     iget-object p1, p0, Lcom/mastermod/survey/HomeActivity;->pendingAction:Ljava/lang/String;
 
-    .line 337
+    .line 361
     const/4 p2, 0x0
 
     iput-object p2, p0, Lcom/mastermod/survey/HomeActivity;->pendingAction:Ljava/lang/String;
 
-    .line 338
+    .line 362
     invoke-static {p0}, Landroid/provider/Settings;->canDrawOverlays(Landroid/content/Context;)Z
 
     move-result p2
 
-    if-nez p2, :cond_1e
+    if-nez p2, :cond_33
 
-    .line 339
+    .line 363
     const-string p1, "\u064a\u0644\u0632\u0645 \u0625\u0630\u0646 \u00ab\u0627\u0644\u0638\u0647\u0648\u0631 \u0641\u0648\u0642 \u0627\u0644\u062a\u0637\u0628\u064a\u0642\u0627\u062a\u00bb \u0644\u0647\u0630\u0647 \u0627\u0644\u0623\u062f\u0627\u0629"
 
-    const/4 p2, 0x1
-
-    invoke-static {p0, p1, p2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
     move-result-object p1
 
-    .line 340
+    .line 364
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 341
+    .line 365
     return-void
 
-    .line 343
-    :cond_1e
+    .line 367
+    :cond_33
     const-string p2, "lens"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p2
 
-    if-eqz p2, :cond_2a
+    if-eqz p2, :cond_3f
 
-    .line 344
+    .line 368
     invoke-direct {p0}, Lcom/mastermod/survey/HomeActivity;->startLens()V
 
-    goto :goto_35
+    goto :goto_4a
 
-    .line 345
-    :cond_2a
+    .line 369
+    :cond_3f
     const-string p2, "ball"
 
     invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_35
+    if-eqz p1, :cond_4a
 
-    .line 346
+    .line 370
     invoke-direct {p0}, Lcom/mastermod/survey/HomeActivity;->startBall()V
 
-    .line 348
-    :cond_35
-    :goto_35
+    .line 372
+    :cond_4a
+    :goto_4a
     return-void
 .end method
 
 .method protected onCreate(Landroid/os/Bundle;)V
     .registers 4
 
-    .line 52
+    .line 53
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
-    .line 54
+    .line 55
     :try_start_3
     invoke-virtual {p0}, Lcom/mastermod/survey/HomeActivity;->getApplicationContext()Landroid/content/Context;
 
@@ -1158,18 +1255,18 @@
     :try_end_a
     .catchall {:try_start_3 .. :try_end_a} :catchall_b
 
-    .line 56
+    .line 57
     goto :goto_c
 
-    .line 55
+    .line 56
     :catchall_b
     move-exception v0
 
-    .line 57
+    .line 58
     :goto_c
     if-eqz p1, :cond_16
 
-    .line 58
+    .line 59
     const-string v0, "pending_action"
 
     invoke-virtual {p1, v0}, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;
@@ -1178,21 +1275,21 @@
 
     iput-object p1, p0, Lcom/mastermod/survey/HomeActivity;->pendingAction:Ljava/lang/String;
 
-    .line 61
+    .line 62
     :cond_16
     :try_start_16
     invoke-direct {p0}, Lcom/mastermod/survey/HomeActivity;->buildUi()V
     :try_end_19
     .catchall {:try_start_16 .. :try_end_19} :catchall_1a
 
-    .line 64
+    .line 65
     goto :goto_3a
 
-    .line 62
+    .line 63
     :catchall_1a
     move-exception p1
 
-    .line 63
+    .line 64
     invoke-static {p1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p1
@@ -1223,7 +1320,7 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 65
+    .line 66
     :goto_3a
     return-void
 .end method
@@ -1231,35 +1328,35 @@
 .method protected onResume()V
     .registers 1
 
-    .line 77
+    .line 78
     invoke-super {p0}, Landroid/app/Activity;->onResume()V
 
-    .line 78
+    .line 79
     invoke-direct {p0}, Lcom/mastermod/survey/HomeActivity;->updateBallStatus()V
 
-    .line 79
+    .line 80
     return-void
 .end method
 
 .method protected onSaveInstanceState(Landroid/os/Bundle;)V
     .registers 4
 
-    .line 69
+    .line 70
     invoke-super {p0, p1}, Landroid/app/Activity;->onSaveInstanceState(Landroid/os/Bundle;)V
 
-    .line 70
+    .line 71
     iget-object v0, p0, Lcom/mastermod/survey/HomeActivity;->pendingAction:Ljava/lang/String;
 
     if-eqz v0, :cond_e
 
-    .line 71
+    .line 72
     const-string v0, "pending_action"
 
     iget-object v1, p0, Lcom/mastermod/survey/HomeActivity;->pendingAction:Ljava/lang/String;
 
     invoke-virtual {p1, v0, v1}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 73
+    .line 74
     :cond_e
     return-void
 .end method

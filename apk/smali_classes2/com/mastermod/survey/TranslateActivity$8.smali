@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 312
+    .line 334
     iput-object p1, p0, Lcom/mastermod/survey/TranslateActivity$8;->this$0:Lcom/mastermod/survey/TranslateActivity;
 
     iput-object p2, p0, Lcom/mastermod/survey/TranslateActivity$8;->val$s:Ljava/lang/String;
@@ -47,7 +47,7 @@
 .method public run()V
     .registers 3
 
-    .line 315
+    .line 337
     iget-object v0, p0, Lcom/mastermod/survey/TranslateActivity$8;->this$0:Lcom/mastermod/survey/TranslateActivity;
 
     invoke-static {v0}, Lcom/mastermod/survey/TranslateActivity;->-$$Nest$fgetstatus(Lcom/mastermod/survey/TranslateActivity;)Landroid/widget/TextView;
@@ -58,6 +58,6 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 316
+    .line 338
     return-void
 .end method

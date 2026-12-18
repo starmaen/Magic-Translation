@@ -3,12 +3,12 @@
 .source "LensOverlay.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Lkotlin/jvm/functions/Function1;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/mastermod/survey/LensOverlay;->setHint(Ljava/lang/String;)V
+    value = Lcom/mastermod/survey/LensOverlay;->onCaptured([B)Z
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -16,13 +16,23 @@
     name = null
 .end annotation
 
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Lkotlin/jvm/functions/Function1<",
+        "Ljava/lang/String;",
+        "Lkotlin/Unit;",
+        ">;"
+    }
+.end annotation
+
 
 # instance fields
-.field final synthetic val$t:Ljava/lang/String;
+.field final synthetic val$first:[Z
 
 
 # direct methods
-.method constructor <init>(Ljava/lang/String;)V
+.method constructor <init>([Z)V
     .registers 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -30,8 +40,8 @@
         }
     .end annotation
 
-    .line 457
-    iput-object p1, p0, Lcom/mastermod/survey/LensOverlay$11;->val$t:Ljava/lang/String;
+    .line 558
+    iput-object p1, p0, Lcom/mastermod/survey/LensOverlay$11;->val$first:[Z
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -40,26 +50,53 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 3
+.method public bridge synthetic invoke(Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 2
 
-    .line 460
-    invoke-static {}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$sfgethintView()Landroid/widget/TextView;
+    .line 558
+    check-cast p1, Ljava/lang/String;
 
-    move-result-object v0
+    invoke-virtual {p0, p1}, Lcom/mastermod/survey/LensOverlay$11;->invoke(Ljava/lang/String;)Lkotlin/Unit;
 
-    if-eqz v0, :cond_f
+    move-result-object p1
 
-    .line 461
-    invoke-static {}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$sfgethintView()Landroid/widget/TextView;
+    return-object p1
+.end method
 
-    move-result-object v0
+.method public invoke(Ljava/lang/String;)Lkotlin/Unit;
+    .registers 4
 
-    iget-object v1, p0, Lcom/mastermod/survey/LensOverlay$11;->val$t:Ljava/lang/String;
+    .line 561
+    iget-object v0, p0, Lcom/mastermod/survey/LensOverlay$11;->val$first:[Z
 
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    const/4 v1, 0x0
 
-    .line 463
+    aget-boolean v0, v0, v1
+
+    if-eqz v0, :cond_13
+
+    .line 562
+    iget-object v0, p0, Lcom/mastermod/survey/LensOverlay$11;->val$first:[Z
+
+    aput-boolean v1, v0, v1
+
+    .line 563
+    if-nez p1, :cond_f
+
+    const-string p1, ""
+
     :cond_f
-    return-void
+    invoke-static {p1}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$smsetZone(Ljava/lang/String;)V
+
+    goto :goto_16
+
+    .line 565
+    :cond_13
+    invoke-static {p1}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$smappendZone(Ljava/lang/String;)V
+
+    .line 567
+    :goto_16
+    sget-object p1, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object p1
 .end method

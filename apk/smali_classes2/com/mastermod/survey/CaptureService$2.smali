@@ -22,7 +22,7 @@
 .method constructor <init>(Lcom/mastermod/survey/CaptureService;)V
     .registers 2
 
-    .line 105
+    .line 121
     iput-object p1, p0, Lcom/mastermod/survey/CaptureService$2;->this$0:Lcom/mastermod/survey/CaptureService;
 
     invoke-direct {p0}, Landroid/media/projection/MediaProjection$Callback;-><init>()V
@@ -35,11 +35,11 @@
 .method public onStop()V
     .registers 2
 
-    .line 108
+    .line 124
     iget-object v0, p0, Lcom/mastermod/survey/CaptureService$2;->this$0:Lcom/mastermod/survey/CaptureService;
 
     invoke-static {v0}, Lcom/mastermod/survey/CaptureService;->-$$Nest$mreleaseSession(Lcom/mastermod/survey/CaptureService;)V
 
-    .line 109
+    .line 125
     return-void
 .end method

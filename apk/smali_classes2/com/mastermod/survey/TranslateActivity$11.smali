@@ -35,7 +35,7 @@
 .method constructor <init>(Lcom/mastermod/survey/TranslateActivity;)V
     .registers 2
 
-    .line 363
+    .line 385
     iput-object p1, p0, Lcom/mastermod/survey/TranslateActivity$11;->this$0:Lcom/mastermod/survey/TranslateActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -48,7 +48,7 @@
 .method public bridge synthetic invoke(Ljava/lang/Object;)Ljava/lang/Object;
     .registers 2
 
-    .line 363
+    .line 385
     check-cast p1, Ljava/lang/String;
 
     invoke-virtual {p0, p1}, Lcom/mastermod/survey/TranslateActivity$11;->invoke(Ljava/lang/String;)Lkotlin/Unit;
@@ -61,7 +61,7 @@
 .method public invoke(Ljava/lang/String;)Lkotlin/Unit;
     .registers 2
 
-    .line 366
+    .line 388
     sget-object p1, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
 
     return-object p1

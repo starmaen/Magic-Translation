@@ -37,6 +37,7 @@ public final class CaptureService extends Service {
     private static final long IDLE_MS = 10L * 60L * 1000L;
 
     private static volatile CaptureService instance;
+    private static volatile boolean pendingCapture;
 
     private volatile MediaProjection projection;
     private volatile ImageReader reader;
@@ -57,6 +58,16 @@ public final class CaptureService extends Service {
 
     // ------------------------------------------------------------ public entry
 
+    public static void cancelPending() {
+        pendingCapture = false;
+    }
+
+    /** True when a live capture session already exists (no permission dialog needed). */
+    public static boolean isActive() {
+        CaptureService s = instance;
+        return s != null && s.projection != null && !s.released;
+    }
+
     /** Ask for one capture. Returns false only if we could not even start the flow. */
     public static boolean request(Context ctx) {
         try {
@@ -65,11 +76,13 @@ public final class CaptureService extends Service {
                 s.captureNow();
                 return true;
             }
+            pendingCapture = true;
             Intent i = new Intent(ctx, CapturePermissionActivity.class);
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             ctx.startActivity(i);
             return true;
         } catch (Throwable t) {
+            pendingCapture = false;
             return false;
         }
     }
@@ -85,6 +98,9 @@ public final class CaptureService extends Service {
     public int onStartCommand(Intent intent, int flags, int startId) {
         if (intent == null || !ACTION_START.equals(intent.getAction())) {
             stopSelf();
+            return START_NOT_STICKY;
+        }
+        if (isActive()) {
             return START_NOT_STICKY;
         }
         try {
@@ -118,8 +134,12 @@ public final class CaptureService extends Service {
             display = projection.createVirtualDisplay("MagicLens", w, h, dm.densityDpi,
                     16 /* VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR */, reader.getSurface(), null, bg);
             instance = this;
-            captureNow();
+            if (pendingCapture) {
+                pendingCapture = false;
+                captureNow();
+            }
         } catch (Throwable t) {
+            pendingCapture = false;
             releaseSession();
             LensOverlay.onCaptured(null);
         }

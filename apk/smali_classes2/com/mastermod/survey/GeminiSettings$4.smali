@@ -41,7 +41,7 @@
     .line 226
     iget-object p1, p0, Lcom/mastermod/survey/GeminiSettings$4;->this$0:Lcom/mastermod/survey/GeminiSettings;
 
-    invoke-static {p1}, Lcom/mastermod/survey/LensOverlay;->show(Landroid/content/Context;)V
+    invoke-static {p1}, Lcom/mastermod/survey/GeminiSettings;->-$$Nest$mstartLens(Lcom/mastermod/survey/GeminiSettings;)V
 
     .line 227
     return-void

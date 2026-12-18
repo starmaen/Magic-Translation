@@ -223,7 +223,7 @@ public final class GeminiSettings extends Activity {
         lensBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                LensOverlay.show(GeminiSettings.this);
+                startLens();
             }
         });
         LinearLayout.LayoutParams lensLp = new LinearLayout.LayoutParams(
@@ -302,6 +302,42 @@ public final class GeminiSettings extends Activity {
 
         setContentView(scroll);
         refreshActive();
+    }
+
+    private static final int REQ_CAPTURE = 7713;
+
+    private void startLens() {
+        if (Svc.ballRunning() || CaptureService.isActive()) {
+            openLens();
+            return;
+        }
+        try {
+            startActivityForResult(new Intent(this, CapturePermissionActivity.class), REQ_CAPTURE);
+        } catch (Throwable t) {
+            Toast.makeText(this, "تعذّر طلب إذن التقاط الشاشة", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void openLens() {
+        try {
+            LensOverlay.show(this);
+            moveTaskToBack(true);
+        } catch (Throwable t) {
+            Toast.makeText(this, "تعذّر فتح العدسة: " + t, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req == REQ_CAPTURE) {
+            if (res == RESULT_OK) {
+                openLens();
+            } else {
+                Toast.makeText(this, "يلزم السماح بالتقاط الشاشة للترجمة الجزئية",
+                        Toast.LENGTH_LONG).show();
+            }
+        }
     }
 
     private void styleButton(Button b, int color) {

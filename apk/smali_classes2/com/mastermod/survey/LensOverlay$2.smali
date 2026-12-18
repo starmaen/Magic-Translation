@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 130
+    .line 133
     iput-object p1, p0, Lcom/mastermod/survey/LensOverlay$2;->val$ctx:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 134
+    .line 137
     :try_start_0
     iget-object p1, p0, Lcom/mastermod/survey/LensOverlay$2;->val$ctx:Landroid/content/Context;
 
@@ -55,7 +55,7 @@
 
     check-cast p1, Landroid/content/ClipboardManager;
 
-    .line 135
+    .line 138
     const-string v0, "translation"
 
     invoke-static {}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$sfgetlastTranslation()Ljava/lang/String;
@@ -68,7 +68,7 @@
 
     invoke-virtual {p1, v0}, Landroid/content/ClipboardManager;->setPrimaryClip(Landroid/content/ClipData;)V
 
-    .line 136
+    .line 139
     iget-object p1, p0, Lcom/mastermod/survey/LensOverlay$2;->val$ctx:Landroid/content/Context;
 
     const-string v0, "\u2705 \u062a\u0645 \u0646\u0633\u062e \u0627\u0644\u062a\u0631\u062c\u0645\u0629"
@@ -83,14 +83,14 @@
     :try_end_23
     .catchall {:try_start_0 .. :try_end_23} :catchall_24
 
-    .line 138
+    .line 141
     goto :goto_25
 
-    .line 137
+    .line 140
     :catchall_24
     move-exception p1
 
-    .line 139
+    .line 142
     :goto_25
     return-void
 .end method

@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/mastermod/survey/TranslateActivity;)V
     .registers 2
 
-    .line 610
+    .line 632
     iput-object p1, p0, Lcom/mastermod/survey/TranslateActivity$16;->this$0:Lcom/mastermod/survey/TranslateActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,13 +38,13 @@
 .method public run()V
     .registers 3
 
-    .line 613
+    .line 635
     iget-object v0, p0, Lcom/mastermod/survey/TranslateActivity$16;->this$0:Lcom/mastermod/survey/TranslateActivity;
 
     const-string v1, "\u23f3 \u062c\u0627\u0631\u064d \u0627\u0644\u062a\u0631\u062c\u0645\u0629\u2026"
 
     invoke-static {v0, v1}, Lcom/mastermod/survey/TranslateActivity;->-$$Nest$msetStatus(Lcom/mastermod/survey/TranslateActivity;Ljava/lang/String;)V
 
-    .line 614
+    .line 636
     return-void
 .end method

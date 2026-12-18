@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/mastermod/survey/TranslateActivity;)V
     .registers 2
 
-    .line 253
+    .line 271
     iput-object p1, p0, Lcom/mastermod/survey/TranslateActivity$6;->this$0:Lcom/mastermod/survey/TranslateActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 256
+    .line 274
     iget-object p1, p0, Lcom/mastermod/survey/TranslateActivity$6;->this$0:Lcom/mastermod/survey/TranslateActivity;
 
     invoke-static {p1}, Lcom/mastermod/survey/TranslateActivity;->-$$Nest$mspeak(Lcom/mastermod/survey/TranslateActivity;)V
 
-    .line 257
+    .line 275
     return-void
 .end method

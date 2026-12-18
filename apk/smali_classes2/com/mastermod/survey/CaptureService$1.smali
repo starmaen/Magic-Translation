@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/mastermod/survey/CaptureService;)V
     .registers 2
 
-    .line 51
+    .line 52
     iput-object p1, p0, Lcom/mastermod/survey/CaptureService$1;->this$0:Lcom/mastermod/survey/CaptureService;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,11 +38,11 @@
 .method public run()V
     .registers 2
 
-    .line 54
+    .line 55
     iget-object v0, p0, Lcom/mastermod/survey/CaptureService$1;->this$0:Lcom/mastermod/survey/CaptureService;
 
     invoke-static {v0}, Lcom/mastermod/survey/CaptureService;->-$$Nest$mreleaseSession(Lcom/mastermod/survey/CaptureService;)V
 
-    .line 55
+    .line 56
     return-void
 .end method

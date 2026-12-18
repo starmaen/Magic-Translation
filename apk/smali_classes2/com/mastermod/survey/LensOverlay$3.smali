@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 154
+    .line 157
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,9 +32,9 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 157
-    invoke-static {}, Lcom/mastermod/survey/LensOverlay;->hide()V
+    .line 160
+    invoke-static {}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$smcollapse()V
 
-    .line 158
+    .line 161
     return-void
 .end method

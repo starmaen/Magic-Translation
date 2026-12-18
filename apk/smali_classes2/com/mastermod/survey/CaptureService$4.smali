@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 196
+    .line 216
     iput-object p1, p0, Lcom/mastermod/survey/CaptureService$4;->this$0:Lcom/mastermod/survey/CaptureService;
 
     iput-object p2, p0, Lcom/mastermod/survey/CaptureService$4;->val$result:[B
@@ -47,11 +47,11 @@
 .method public run()V
     .registers 2
 
-    .line 199
+    .line 219
     iget-object v0, p0, Lcom/mastermod/survey/CaptureService$4;->val$result:[B
 
     invoke-static {v0}, Lcom/mastermod/survey/LensOverlay;->onCaptured([B)Z
 
-    .line 200
+    .line 220
     return-void
 .end method
