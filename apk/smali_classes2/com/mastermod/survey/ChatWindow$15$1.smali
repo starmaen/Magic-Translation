@@ -28,6 +28,11 @@
 # direct methods
 .method constructor <init>(Lcom/mastermod/survey/ChatWindow$15;Ljava/lang/Object;Ljava/lang/String;)V
     .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
     .line 608
     iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$15$1;->this$0:Lcom/mastermod/survey/ChatWindow$15;

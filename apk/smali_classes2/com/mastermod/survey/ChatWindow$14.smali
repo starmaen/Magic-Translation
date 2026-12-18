@@ -38,6 +38,11 @@
 # direct methods
 .method constructor <init>(ILjava/lang/StringBuilder;Landroid/widget/TextView;)V
     .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
     .line 580
     iput p1, p0, Lcom/mastermod/survey/ChatWindow$14;->val$gen:I

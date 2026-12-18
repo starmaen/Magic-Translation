@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/mastermod/survey/LensOverlay;->appendResult(Landroid/content/Context;Ljava/lang/String;)V
+    value = Lcom/mastermod/survey/LensOverlay;->setZone(Ljava/lang/String;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,19 +18,20 @@
 
 
 # instance fields
-.field final synthetic val$piece:Ljava/lang/String;
-
-.field final synthetic val$tv:Landroid/widget/TextView;
+.field final synthetic val$text:Ljava/lang/String;
 
 
 # direct methods
-.method constructor <init>(Landroid/widget/TextView;Ljava/lang/String;)V
-    .registers 3
+.method constructor <init>(Ljava/lang/String;)V
+    .registers 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 517
-    iput-object p1, p0, Lcom/mastermod/survey/LensOverlay$12;->val$tv:Landroid/widget/TextView;
-
-    iput-object p2, p0, Lcom/mastermod/survey/LensOverlay$12;->val$piece:Ljava/lang/String;
+    .line 468
+    iput-object p1, p0, Lcom/mastermod/survey/LensOverlay$12;->val$text:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -40,15 +41,86 @@
 
 # virtual methods
 .method public run()V
-    .registers 3
+    .registers 5
 
-    .line 520
-    iget-object v0, p0, Lcom/mastermod/survey/LensOverlay$12;->val$tv:Landroid/widget/TextView;
+    .line 472
+    :try_start_0
+    invoke-static {}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$sfgetzoneText()Landroid/widget/TextView;
 
-    iget-object v1, p0, Lcom/mastermod/survey/LensOverlay$12;->val$piece:Ljava/lang/String;
+    move-result-object v0
 
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->append(Ljava/lang/CharSequence;)V
+    if-eqz v0, :cond_3c
 
-    .line 521
+    invoke-static {}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$sfgetzoneScroll()Landroid/widget/ScrollView;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_3c
+
+    invoke-static {}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$sfgetlastCtx()Landroid/content/Context;
+
+    move-result-object v0
+
+    if-nez v0, :cond_13
+
+    goto :goto_3c
+
+    .line 475
+    :cond_13
+    invoke-static {}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$sfgetzoneText()Landroid/widget/TextView;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/mastermod/survey/LensOverlay$12;->val$text:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 476
+    invoke-static {}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$sfgetzoneScroll()Landroid/widget/ScrollView;
+
+    move-result-object v0
+
+    invoke-static {}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$sfgetlastCtx()Landroid/content/Context;
+
+    move-result-object v1
+
+    const v2, -0xdf4ede0
+
+    const/high16 v3, 0x41200000    # 10.0f
+
+    invoke-static {v2, v3, v1}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$smbg(IFLandroid/content/Context;)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 477
+    invoke-static {}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$sfgetzoneScroll()Landroid/widget/ScrollView;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1, v1}, Landroid/widget/ScrollView;->scrollTo(II)V
+
+    .line 478
+    invoke-static {}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$smfit()V
+    :try_end_3b
+    .catchall {:try_start_0 .. :try_end_3b} :catchall_3d
+
+    .line 480
+    goto :goto_3e
+
+    .line 473
+    :cond_3c
+    :goto_3c
+    return-void
+
+    .line 479
+    :catchall_3d
+    move-exception v0
+
+    .line 481
+    :goto_3e
     return-void
 .end method

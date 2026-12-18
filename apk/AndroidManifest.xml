@@ -15,6 +15,8 @@
             </intent-filter>
         </activity>
         <activity android:exported="false" android:name="com.mastermod.survey.MainActivity"/>
+        <activity android:exported="false" android:label="Magic Translation" android:name="com.mastermod.survey.HomeActivity" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
+        <activity android:exported="false" android:label="الترجمة" android:name="com.mastermod.survey.TranslateActivity" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
         <activity android:exported="false" android:label="الإعدادات" android:name="com.mastermod.survey.GeminiSettings" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
         <activity android:exported="false" android:label="الدخول" android:name="com.mastermod.survey.LoginGateActivity" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
         <activity android:exported="false" android:label="حسابي الشخصي" android:name="com.mastermod.survey.ProfileActivity" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>

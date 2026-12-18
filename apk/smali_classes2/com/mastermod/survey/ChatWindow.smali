@@ -2291,7 +2291,7 @@
     .line 426
     :cond_30e
     :goto_30e
-    goto :goto_332
+    goto :goto_336
 
     .line 424
     :catchall_30f
@@ -2313,6 +2313,10 @@
 
     .line 425
     :goto_317
+    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
+
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -2323,7 +2327,7 @@
 
     move-result-object v2
 
-    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -2340,7 +2344,7 @@
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
     .line 427
-    :goto_332
+    :goto_336
     return-void
 .end method
 
@@ -2452,7 +2456,7 @@
     .catchall {:try_start_41 .. :try_end_54} :catchall_55
 
     .line 643
-    goto :goto_6e
+    goto :goto_72
 
     .line 640
     :catchall_55
@@ -2462,6 +2466,10 @@
     sput-boolean v10, Lcom/mastermod/survey/ChatWindow;->busy:Z
 
     .line 642
+    invoke-static {p1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p1
+
     new-instance p2, Ljava/lang/StringBuilder;
 
     invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
@@ -2472,7 +2480,7 @@
 
     move-result-object p2
 
-    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p1
 
@@ -2483,7 +2491,7 @@
     invoke-virtual {p0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 644
-    :goto_6e
+    :goto_72
     return-void
 .end method
 

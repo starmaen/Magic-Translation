@@ -273,7 +273,7 @@ public final class LoginGateActivity extends Activity {
     private void finishLogin(String type, String email) {
         LoginManager.login(type, email);
         try {
-            Intent i = new Intent(this, Class.forName("com.mastermod.survey.MainActivity"));
+            Intent i = new Intent(this, Class.forName("com.mastermod.survey.HomeActivity"));
             i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(i);
         } catch (Throwable ignored) {

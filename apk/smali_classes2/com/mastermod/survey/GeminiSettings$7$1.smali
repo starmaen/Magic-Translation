@@ -30,6 +30,11 @@
 # direct methods
 .method constructor <init>(Lcom/mastermod/survey/GeminiSettings$7;ILjava/lang/String;I)V
     .registers 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
     .line 388
     iput-object p1, p0, Lcom/mastermod/survey/GeminiSettings$7$1;->this$1:Lcom/mastermod/survey/GeminiSettings$7;

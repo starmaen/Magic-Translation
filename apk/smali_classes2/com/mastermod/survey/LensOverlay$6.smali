@@ -3,12 +3,12 @@
 .source "LensOverlay.java"
 
 # interfaces
-.implements Lkotlin/jvm/functions/Function1;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/mastermod/survey/LensOverlay;->onCaptured([B)Z
+    value = Lcom/mastermod/survey/LensOverlay;->show(Landroid/content/Context;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -16,27 +16,26 @@
     name = null
 .end annotation
 
-.annotation system Ldalvik/annotation/Signature;
-    value = {
-        "Ljava/lang/Object;",
-        "Lkotlin/jvm/functions/Function1<",
-        "Ljava/lang/String;",
-        "Lkotlin/Unit;",
-        ">;"
-    }
-.end annotation
-
 
 # instance fields
 .field final synthetic val$ctx:Landroid/content/Context;
 
+.field final synthetic val$header:Landroid/widget/LinearLayout;
+
 
 # direct methods
-.method constructor <init>(Landroid/content/Context;)V
-    .registers 2
+.method constructor <init>(Landroid/widget/LinearLayout;Landroid/content/Context;)V
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 310
-    iput-object p1, p0, Lcom/mastermod/survey/LensOverlay$6;->val$ctx:Landroid/content/Context;
+    .line 277
+    iput-object p1, p0, Lcom/mastermod/survey/LensOverlay$6;->val$header:Landroid/widget/LinearLayout;
+
+    iput-object p2, p0, Lcom/mastermod/survey/LensOverlay$6;->val$ctx:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -45,29 +44,38 @@
 
 
 # virtual methods
-.method public bridge synthetic invoke(Ljava/lang/Object;)Ljava/lang/Object;
-    .registers 2
-
-    .line 310
-    check-cast p1, Ljava/lang/String;
-
-    invoke-virtual {p0, p1}, Lcom/mastermod/survey/LensOverlay$6;->invoke(Ljava/lang/String;)Lkotlin/Unit;
-
-    move-result-object p1
-
-    return-object p1
-.end method
-
-.method public invoke(Ljava/lang/String;)Lkotlin/Unit;
+.method public run()V
     .registers 3
 
-    .line 313
+    .line 280
+    iget-object v0, p0, Lcom/mastermod/survey/LensOverlay$6;->val$header:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getHeight()I
+
+    move-result v0
+
+    if-lez v0, :cond_f
+
+    iget-object v0, p0, Lcom/mastermod/survey/LensOverlay$6;->val$header:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v0}, Landroid/widget/LinearLayout;->getHeight()I
+
+    move-result v0
+
+    goto :goto_17
+
+    :cond_f
     iget-object v0, p0, Lcom/mastermod/survey/LensOverlay$6;->val$ctx:Landroid/content/Context;
 
-    invoke-static {v0, p1}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$smappendResult(Landroid/content/Context;Ljava/lang/String;)V
+    const/high16 v1, 0x42300000    # 44.0f
 
-    .line 314
-    sget-object p1, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+    invoke-static {v0, v1}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$smdp(Landroid/content/Context;F)I
 
-    return-object p1
+    move-result v0
+
+    :goto_17
+    invoke-static {v0}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$sfputheaderH(I)V
+
+    .line 281
+    return-void
 .end method

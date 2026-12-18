@@ -24,6 +24,11 @@
 # direct methods
 .method constructor <init>(Ljava/lang/Runnable;)V
     .registers 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
     .line 152
     iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$2;->val$onClick:Ljava/lang/Runnable;

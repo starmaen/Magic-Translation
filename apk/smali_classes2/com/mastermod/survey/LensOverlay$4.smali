@@ -22,35 +22,32 @@
 
 .field downY:F
 
-.field startH:I
+.field startX:I
 
-.field startW:I
+.field startY:I
 
 .field final synthetic val$box:Landroid/widget/LinearLayout;
-
-.field final synthetic val$ctx:Landroid/content/Context;
 
 .field final synthetic val$manager:Landroid/view/WindowManager;
 
 .field final synthetic val$params:Landroid/view/WindowManager$LayoutParams;
 
-.field final synthetic val$zoneLp:Landroid/widget/LinearLayout$LayoutParams;
-
 
 # direct methods
-.method constructor <init>(Landroid/view/WindowManager$LayoutParams;Landroid/widget/LinearLayout$LayoutParams;Landroid/content/Context;Landroid/view/WindowManager;Landroid/widget/LinearLayout;)V
-    .registers 6
+.method constructor <init>(Landroid/view/WindowManager$LayoutParams;Landroid/view/WindowManager;Landroid/widget/LinearLayout;)V
+    .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 193
+    .line 212
     iput-object p1, p0, Lcom/mastermod/survey/LensOverlay$4;->val$params:Landroid/view/WindowManager$LayoutParams;
 
-    iput-object p2, p0, Lcom/mastermod/survey/LensOverlay$4;->val$zoneLp:Landroid/widget/LinearLayout$LayoutParams;
+    iput-object p2, p0, Lcom/mastermod/survey/LensOverlay$4;->val$manager:Landroid/view/WindowManager;
 
-    iput-object p3, p0, Lcom/mastermod/survey/LensOverlay$4;->val$ctx:Landroid/content/Context;
-
-    iput-object p4, p0, Lcom/mastermod/survey/LensOverlay$4;->val$manager:Landroid/view/WindowManager;
-
-    iput-object p5, p0, Lcom/mastermod/survey/LensOverlay$4;->val$box:Landroid/widget/LinearLayout;
+    iput-object p3, p0, Lcom/mastermod/survey/LensOverlay$4;->val$box:Landroid/widget/LinearLayout;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -60,41 +57,47 @@
 
 # virtual methods
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
-    .registers 10
+    .registers 7
 
-    .line 199
+    .line 218
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getAction()I
 
     move-result p1
 
     const/4 v0, 0x1
 
-    packed-switch p1, :pswitch_data_98
+    packed-switch p1, :pswitch_data_4e
 
-    .line 221
+    .line 234
     :pswitch_8
     const/4 p1, 0x0
 
     return p1
 
-    .line 207
+    .line 226
     :pswitch_a
-    iget p1, p0, Lcom/mastermod/survey/LensOverlay$4;->startW:I
+    iget-object p1, p0, Lcom/mastermod/survey/LensOverlay$4;->val$params:Landroid/view/WindowManager$LayoutParams;
+
+    iget v1, p0, Lcom/mastermod/survey/LensOverlay$4;->startX:I
 
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawX()F
 
-    move-result v1
+    move-result v2
 
-    iget v2, p0, Lcom/mastermod/survey/LensOverlay$4;->downX:F
+    iget v3, p0, Lcom/mastermod/survey/LensOverlay$4;->downX:F
 
-    sub-float/2addr v1, v2
+    sub-float/2addr v2, v3
 
-    float-to-int v1, v1
+    float-to-int v2, v2
 
-    add-int/2addr p1, v1
+    add-int/2addr v1, v2
 
-    .line 208
-    iget v1, p0, Lcom/mastermod/survey/LensOverlay$4;->startH:I
+    iput v1, p1, Landroid/view/WindowManager$LayoutParams;->x:I
+
+    .line 227
+    iget-object p1, p0, Lcom/mastermod/survey/LensOverlay$4;->val$params:Landroid/view/WindowManager$LayoutParams;
+
+    iget v1, p0, Lcom/mastermod/survey/LensOverlay$4;->startY:I
 
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawY()F
 
@@ -108,98 +111,10 @@
 
     add-int/2addr v1, p2
 
-    .line 209
-    iget-object p2, p0, Lcom/mastermod/survey/LensOverlay$4;->val$ctx:Landroid/content/Context;
+    iput v1, p1, Landroid/view/WindowManager$LayoutParams;->y:I
 
-    const/high16 v2, 0x43340000    # 180.0f
-
-    invoke-static {p2, v2}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$smdp(Landroid/content/Context;F)I
-
-    move-result p2
-
-    .line 210
-    iget-object v2, p0, Lcom/mastermod/survey/LensOverlay$4;->val$ctx:Landroid/content/Context;
-
-    invoke-virtual {v2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
-
-    move-result-object v2
-
-    iget v2, v2, Landroid/util/DisplayMetrics;->widthPixels:I
-
-    iget-object v3, p0, Lcom/mastermod/survey/LensOverlay$4;->val$ctx:Landroid/content/Context;
-
-    const/high16 v4, 0x41a00000    # 20.0f
-
-    invoke-static {v3, v4}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$smdp(Landroid/content/Context;F)I
-
-    move-result v3
-
-    sub-int/2addr v2, v3
-
-    .line 211
-    iget-object v3, p0, Lcom/mastermod/survey/LensOverlay$4;->val$ctx:Landroid/content/Context;
-
-    const/high16 v4, 0x42700000    # 60.0f
-
-    invoke-static {v3, v4}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$smdp(Landroid/content/Context;F)I
-
-    move-result v3
-
-    .line 212
-    iget-object v4, p0, Lcom/mastermod/survey/LensOverlay$4;->val$ctx:Landroid/content/Context;
-
-    invoke-virtual {v4}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v4
-
-    invoke-virtual {v4}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
-
-    move-result-object v4
-
-    iget v4, v4, Landroid/util/DisplayMetrics;->heightPixels:I
-
-    iget-object v5, p0, Lcom/mastermod/survey/LensOverlay$4;->val$ctx:Landroid/content/Context;
-
-    const/high16 v6, 0x43200000    # 160.0f
-
-    invoke-static {v5, v6}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$smdp(Landroid/content/Context;F)I
-
-    move-result v5
-
-    sub-int/2addr v4, v5
-
-    .line 213
-    iget-object v5, p0, Lcom/mastermod/survey/LensOverlay$4;->val$params:Landroid/view/WindowManager$LayoutParams;
-
-    invoke-static {v2, p1}, Ljava/lang/Math;->min(II)I
-
-    move-result p1
-
-    invoke-static {p2, p1}, Ljava/lang/Math;->max(II)I
-
-    move-result p1
-
-    iput p1, v5, Landroid/view/WindowManager$LayoutParams;->width:I
-
-    .line 214
-    iget-object p1, p0, Lcom/mastermod/survey/LensOverlay$4;->val$zoneLp:Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-static {v4, v1}, Ljava/lang/Math;->min(II)I
-
-    move-result p2
-
-    invoke-static {v3, p2}, Ljava/lang/Math;->max(II)I
-
-    move-result p2
-
-    iput p2, p1, Landroid/widget/LinearLayout$LayoutParams;->height:I
-
-    .line 216
-    :try_start_72
+    .line 229
+    :try_start_28
     iget-object p1, p0, Lcom/mastermod/survey/LensOverlay$4;->val$manager:Landroid/view/WindowManager;
 
     iget-object p2, p0, Lcom/mastermod/survey/LensOverlay$4;->val$box:Landroid/widget/LinearLayout;
@@ -207,57 +122,57 @@
     iget-object v1, p0, Lcom/mastermod/survey/LensOverlay$4;->val$params:Landroid/view/WindowManager$LayoutParams;
 
     invoke-interface {p1, p2, v1}, Landroid/view/WindowManager;->updateViewLayout(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-    :try_end_7b
-    .catchall {:try_start_72 .. :try_end_7b} :catchall_7c
+    :try_end_31
+    .catchall {:try_start_28 .. :try_end_31} :catchall_32
 
-    .line 218
-    goto :goto_7d
+    .line 231
+    goto :goto_33
 
-    .line 217
-    :catchall_7c
+    .line 230
+    :catchall_32
     move-exception p1
 
-    .line 219
-    :goto_7d
+    .line 232
+    :goto_33
     return v0
 
-    .line 201
-    :pswitch_7e
+    .line 220
+    :pswitch_34
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawX()F
 
     move-result p1
 
     iput p1, p0, Lcom/mastermod/survey/LensOverlay$4;->downX:F
 
-    .line 202
+    .line 221
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getRawY()F
 
     move-result p1
 
     iput p1, p0, Lcom/mastermod/survey/LensOverlay$4;->downY:F
 
-    .line 203
+    .line 222
     iget-object p1, p0, Lcom/mastermod/survey/LensOverlay$4;->val$params:Landroid/view/WindowManager$LayoutParams;
 
-    iget p1, p1, Landroid/view/WindowManager$LayoutParams;->width:I
+    iget p1, p1, Landroid/view/WindowManager$LayoutParams;->x:I
 
-    iput p1, p0, Lcom/mastermod/survey/LensOverlay$4;->startW:I
+    iput p1, p0, Lcom/mastermod/survey/LensOverlay$4;->startX:I
 
-    .line 204
-    iget-object p1, p0, Lcom/mastermod/survey/LensOverlay$4;->val$zoneLp:Landroid/widget/LinearLayout$LayoutParams;
+    .line 223
+    iget-object p1, p0, Lcom/mastermod/survey/LensOverlay$4;->val$params:Landroid/view/WindowManager$LayoutParams;
 
-    iget p1, p1, Landroid/widget/LinearLayout$LayoutParams;->height:I
+    iget p1, p1, Landroid/view/WindowManager$LayoutParams;->y:I
 
-    iput p1, p0, Lcom/mastermod/survey/LensOverlay$4;->startH:I
+    iput p1, p0, Lcom/mastermod/survey/LensOverlay$4;->startY:I
 
-    .line 205
+    .line 224
     return v0
 
     nop
 
-    :pswitch_data_98
+    :pswitch_data_4e
     .packed-switch 0x0
-        :pswitch_7e
+        :pswitch_34
         :pswitch_8
         :pswitch_a
     .end packed-switch

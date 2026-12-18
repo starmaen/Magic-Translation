@@ -24,6 +24,11 @@
 # direct methods
 .method constructor <init>(Landroid/content/Context;)V
     .registers 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
     .line 172
     iput-object p1, p0, Lcom/mastermod/survey/EdgeStripHelper$1;->val$fctx:Landroid/content/Context;

@@ -26,6 +26,11 @@
 # direct methods
 .method constructor <init>(Landroid/widget/EditText;Landroid/content/Context;)V
     .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
     .line 393
     iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$9;->val$input:Landroid/widget/EditText;

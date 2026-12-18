@@ -36,6 +36,11 @@
 # direct methods
 .method constructor <init>(Lcom/mastermod/survey/ProvidersActivity;Lcom/mastermod/survey/ProviderStore$Provider;)V
     .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
     .line 493
     iput-object p1, p0, Lcom/mastermod/survey/ProvidersActivity$11;->this$0:Lcom/mastermod/survey/ProvidersActivity;

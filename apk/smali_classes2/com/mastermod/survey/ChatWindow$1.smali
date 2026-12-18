@@ -24,6 +24,11 @@
 # direct methods
 .method constructor <init>(Lcom/mastermod/survey/ChatWindow$InsetSink;)V
     .registers 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
     .line 94
     iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$1;->val$sink:Lcom/mastermod/survey/ChatWindow$InsetSink;

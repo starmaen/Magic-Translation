@@ -40,6 +40,11 @@
 # direct methods
 .method constructor <init>(Landroid/widget/LinearLayout;[ILandroid/view/WindowManager$LayoutParams;IILandroid/content/Context;IILandroid/view/WindowManager;)V
     .registers 10
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
     .line 328
     iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$6;->val$root:Landroid/widget/LinearLayout;

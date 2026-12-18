@@ -1330,13 +1330,17 @@
 
     .line 150
     :cond_80
-    goto :goto_9d
+    goto :goto_a1
 
     .line 148
     :catchall_81
     move-exception v0
 
     .line 149
+    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
+
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1347,7 +1351,7 @@
 
     move-result-object v1
 
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -1364,7 +1368,7 @@
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
     .line 151
-    :goto_9d
+    :goto_a1
     return-void
 .end method
 

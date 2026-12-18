@@ -28,6 +28,11 @@
 # direct methods
 .method constructor <init>(Lcom/mastermod/survey/ProviderStore$Provider;Landroid/content/Context;Lcom/mastermod/survey/ProviderStore$Callback;)V
     .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
     .line 186
     iput-object p1, p0, Lcom/mastermod/survey/ProviderStore$1;->val$p:Lcom/mastermod/survey/ProviderStore$Provider;

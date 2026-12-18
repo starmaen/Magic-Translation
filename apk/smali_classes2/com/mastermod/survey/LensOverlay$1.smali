@@ -22,19 +22,20 @@
 
 .field final synthetic val$ctx:Landroid/content/Context;
 
-.field final synthetic val$header:Landroid/widget/LinearLayout;
-
 
 # direct methods
-.method constructor <init>(Landroid/content/Context;Landroid/widget/LinearLayout;Landroid/widget/LinearLayout;)V
-    .registers 4
+.method constructor <init>(Landroid/content/Context;Landroid/widget/LinearLayout;)V
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 105
+    .line 115
     iput-object p1, p0, Lcom/mastermod/survey/LensOverlay$1;->val$ctx:Landroid/content/Context;
 
     iput-object p2, p0, Lcom/mastermod/survey/LensOverlay$1;->val$box:Landroid/widget/LinearLayout;
-
-    iput-object p3, p0, Lcom/mastermod/survey/LensOverlay$1;->val$header:Landroid/widget/LinearLayout;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,17 +45,15 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 4
+    .registers 3
 
-    .line 108
+    .line 118
     iget-object p1, p0, Lcom/mastermod/survey/LensOverlay$1;->val$ctx:Landroid/content/Context;
 
     iget-object v0, p0, Lcom/mastermod/survey/LensOverlay$1;->val$box:Landroid/widget/LinearLayout;
 
-    iget-object v1, p0, Lcom/mastermod/survey/LensOverlay$1;->val$header:Landroid/widget/LinearLayout;
+    invoke-static {p1, v0}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$smtranslate(Landroid/content/Context;Landroid/widget/LinearLayout;)V
 
-    invoke-static {p1, v0, v1}, Lcom/mastermod/survey/LensOverlay;->-$$Nest$smtranslate(Landroid/content/Context;Landroid/widget/LinearLayout;Landroid/view/View;)V
-
-    .line 109
+    .line 119
     return-void
 .end method

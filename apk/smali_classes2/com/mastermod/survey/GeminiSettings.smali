@@ -1569,13 +1569,17 @@
     .catchall {:try_start_3 .. :try_end_9} :catchall_a
 
     .line 57
-    goto :goto_26
+    goto :goto_2a
 
     .line 55
     :catchall_a
     move-exception p1
 
     .line 56
+    invoke-static {p1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p1
+
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1586,7 +1590,7 @@
 
     move-result-object v0
 
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p1
 
@@ -1603,7 +1607,7 @@
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
     .line 58
-    :goto_26
+    :goto_2a
     return-void
 .end method
 

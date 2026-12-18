@@ -24,6 +24,11 @@
 # direct methods
 .method constructor <init>(Landroid/app/Activity;)V
     .registers 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
     .line 66
     iput-object p1, p0, Lcom/mastermod/survey/SettingsLauncher$1;->val$a:Landroid/app/Activity;

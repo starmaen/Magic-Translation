@@ -34,6 +34,11 @@
 # direct methods
 .method constructor <init>(Landroid/widget/LinearLayout;Landroid/content/Context;II[I[Ljava/lang/Runnable;)V
     .registers 7
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
     .line 367
     iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$8;->val$root:Landroid/widget/LinearLayout;

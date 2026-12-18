@@ -30,6 +30,11 @@
 # direct methods
 .method constructor <init>([II[Ljava/lang/Runnable;Landroid/widget/ScrollView;)V
     .registers 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
     .line 348
     iput-object p1, p0, Lcom/mastermod/survey/ChatWindow$7;->val$lastBottom:[I

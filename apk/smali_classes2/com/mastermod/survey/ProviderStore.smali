@@ -6,8 +6,8 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Lcom/mastermod/survey/ProviderStore$Callback;,
-        Lcom/mastermod/survey/ProviderStore$Provider;
+        Lcom/mastermod/survey/ProviderStore$Provider;,
+        Lcom/mastermod/survey/ProviderStore$Callback;
     }
 .end annotation
 

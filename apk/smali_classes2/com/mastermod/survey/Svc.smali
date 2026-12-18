@@ -14,10 +14,31 @@
     return-void
 .end method
 
+.method public static ballRunning()Z
+    .registers 1
+
+    .line 26
+    invoke-static {}, Lcom/mastermod/survey/Svc;->running()Ljava/lang/Object;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_8
+
+    const/4 v0, 0x1
+
+    goto :goto_9
+
+    :cond_8
+    const/4 v0, 0x0
+
+    :goto_9
+    return v0
+.end method
+
 .method public static moveBall(II)Z
     .registers 10
 
-    .line 54
+    .line 59
     const/4 v0, 0x0
 
     :try_start_1
@@ -25,13 +46,13 @@
 
     move-result-object v1
 
-    .line 55
+    .line 60
     if-nez v1, :cond_8
 
-    .line 56
+    .line 61
     return v0
 
-    .line 58
+    .line 63
     :cond_8
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -43,23 +64,23 @@
 
     move-result-object v2
 
-    .line 59
+    .line 64
     const/4 v3, 0x1
 
     invoke-virtual {v2, v3}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 60
+    .line 65
     invoke-virtual {v2, v1}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
 
-    .line 61
+    .line 66
     if-nez v1, :cond_1d
 
-    .line 62
+    .line 67
     return v0
 
-    .line 64
+    .line 69
     :cond_1d
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -83,7 +104,7 @@
 
     move-result-object v2
 
-    .line 65
+    .line 70
     new-array v4, v5, [Ljava/lang/Object;
 
     invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -102,14 +123,14 @@
     :try_end_43
     .catchall {:try_start_1 .. :try_end_43} :catchall_44
 
-    .line 66
+    .line 71
     return v3
 
-    .line 67
+    .line 72
     :catchall_44
     move-exception p0
 
-    .line 68
+    .line 73
     return v0
 .end method
 
@@ -153,19 +174,19 @@
 .method public static setPendingLabel(Ljava/lang/String;)V
     .registers 4
 
-    .line 41
+    .line 46
     :try_start_0
     invoke-static {}, Lcom/mastermod/survey/Svc;->running()Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 42
+    .line 47
     if-nez v0, :cond_7
 
-    .line 43
+    .line 48
     return-void
 
-    .line 45
+    .line 50
     :cond_7
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -177,24 +198,24 @@
 
     move-result-object v1
 
-    .line 46
+    .line 51
     const/4 v2, 0x1
 
     invoke-virtual {v1, v2}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 47
+    .line 52
     invoke-virtual {v1, v0, p0}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
     :try_end_18
     .catchall {:try_start_0 .. :try_end_18} :catchall_19
 
-    .line 49
+    .line 54
     goto :goto_1a
 
-    .line 48
+    .line 53
     :catchall_19
     move-exception p0
 
-    .line 50
+    .line 55
     :goto_1a
     return-void
 .end method
@@ -202,7 +223,7 @@
 .method public static triggerCapture()Z
     .registers 5
 
-    .line 26
+    .line 31
     const/4 v0, 0x0
 
     :try_start_1
@@ -210,13 +231,13 @@
 
     move-result-object v1
 
-    .line 27
+    .line 32
     if-nez v1, :cond_8
 
-    .line 28
+    .line 33
     return v0
 
-    .line 30
+    .line 35
     :cond_8
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -230,25 +251,25 @@
 
     move-result-object v2
 
-    .line 31
+    .line 36
     const/4 v3, 0x1
 
     invoke-virtual {v2, v3}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 32
+    .line 37
     new-array v4, v0, [Ljava/lang/Object;
 
     invoke-virtual {v2, v1, v4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
     :try_end_1d
     .catchall {:try_start_1 .. :try_end_1d} :catchall_1e
 
-    .line 33
+    .line 38
     return v3
 
-    .line 34
+    .line 39
     :catchall_1e
     move-exception v1
 
-    .line 35
+    .line 40
     return v0
 .end method

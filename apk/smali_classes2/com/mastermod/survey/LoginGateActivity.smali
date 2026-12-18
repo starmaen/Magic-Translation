@@ -746,7 +746,7 @@
     :try_start_3
     new-instance p1, Landroid/content/Intent;
 
-    const-string p2, "com.mastermod.survey.MainActivity"
+    const-string p2, "com.mastermod.survey.HomeActivity"
 
     invoke-static {p2}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
@@ -1141,13 +1141,17 @@
     .catchall {:try_start_3 .. :try_end_6} :catchall_7
 
     .line 93
-    goto :goto_23
+    goto :goto_27
 
     .line 91
     :catchall_7
     move-exception p1
 
     .line 92
+    invoke-static {p1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p1
+
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1158,7 +1162,7 @@
 
     move-result-object v0
 
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p1
 
@@ -1175,6 +1179,6 @@
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
     .line 94
-    :goto_23
+    :goto_27
     return-void
 .end method
