@@ -20,12 +20,14 @@
         <activity android:exported="false" android:label="حسابي الشخصي" android:name="com.mastermod.survey.ProfileActivity" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
         <activity android:exported="false" android:label="المزودون" android:name="com.mastermod.survey.ProvidersActivity" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
         <activity android:exported="false" android:name="com.mastermod.survey.PermissionActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <activity android:excludeFromRecents="true" android:exported="false" android:name="com.mastermod.survey.CapturePermissionActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
         <activity android:exported="false" android:name="com.mastermod.survey.LoginActivity"/>
         <activity android:exported="false" android:name="com.mastermod.survey.AccountActivity"/>
         <activity android:exported="false" android:label="سياسة الخصوصية" android:name="com.mastermod.survey.PrivacyPolicyActivity" android:parentActivityName="com.mastermod.survey.SplashActivity"/>
         <service android:exported="false" android:foregroundServiceType="mediaProjection|specialUse" android:name="com.mastermod.survey.FloatingService">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Floating overlay assistant ball"/>
         </service>
+        <service android:exported="false" android:foregroundServiceType="mediaProjection" android:name="com.mastermod.survey.CaptureService"/>
         <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.mastermod.survey.TelegramAuthPollingService">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-initiated Telegram login confirmation polling"/>
         </service>
