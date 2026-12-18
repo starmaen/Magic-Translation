@@ -519,28 +519,28 @@
     invoke-direct {v0, v3, v5}, Lcom/mastermod/survey/GeminiSettings;->styleButton(Landroid/widget/Button;I)V
 
     .line 153
-    new-instance v5, Lcom/mastermod/survey/GeminiSettings$1;
+    new-instance v9, Lcom/mastermod/survey/GeminiSettings$1;
 
-    invoke-direct {v5, v0}, Lcom/mastermod/survey/GeminiSettings$1;-><init>(Lcom/mastermod/survey/GeminiSettings;)V
+    invoke-direct {v9, v0}, Lcom/mastermod/survey/GeminiSettings$1;-><init>(Lcom/mastermod/survey/GeminiSettings;)V
 
-    invoke-virtual {v3, v5}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v3, v9}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 159
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v5, v11, v7, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v9, v11, v7, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     .line 161
-    const/high16 v9, 0x40c00000    # 6.0f
+    const/high16 v10, 0x40c00000    # 6.0f
 
-    invoke-direct {v0, v9}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
+    invoke-direct {v0, v10}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
 
-    move-result v10
+    move-result v12
 
-    iput v10, v5, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+    iput v12, v9, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
 
     .line 162
-    invoke-virtual {v2, v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v2, v3, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 164
     new-instance v3, Landroid/widget/Button;
@@ -548,36 +548,36 @@
     invoke-direct {v3, v0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
 
     .line 165
-    const-string v5, "\ud83d\udcbe  \u062d\u0641\u0638"
+    const-string v9, "\ud83d\udcbe  \u062d\u0641\u0638"
 
-    invoke-virtual {v3, v5}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v3, v9}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
     .line 166
-    const v5, -0xe95cb6
+    const v9, -0xe95cb6
 
-    invoke-direct {v0, v3, v5}, Lcom/mastermod/survey/GeminiSettings;->styleButton(Landroid/widget/Button;I)V
+    invoke-direct {v0, v3, v9}, Lcom/mastermod/survey/GeminiSettings;->styleButton(Landroid/widget/Button;I)V
 
     .line 167
-    new-instance v10, Lcom/mastermod/survey/GeminiSettings$2;
+    new-instance v12, Lcom/mastermod/survey/GeminiSettings$2;
 
-    invoke-direct {v10, v0}, Lcom/mastermod/survey/GeminiSettings$2;-><init>(Lcom/mastermod/survey/GeminiSettings;)V
+    invoke-direct {v12, v0}, Lcom/mastermod/survey/GeminiSettings$2;-><init>(Lcom/mastermod/survey/GeminiSettings;)V
 
-    invoke-virtual {v3, v10}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v3, v12}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 174
-    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v10, v11, v7, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v12, v11, v7, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
     .line 176
-    invoke-direct {v0, v9}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
+    invoke-direct {v0, v10}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
 
-    move-result v12
+    move-result v15
 
-    iput v12, v10, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+    iput v15, v12, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
     .line 177
-    invoke-virtual {v2, v3, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v2, v3, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 179
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
@@ -585,13 +585,13 @@
     invoke-direct {v3, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 181
-    const/high16 v10, 0x41a00000    # 20.0f
+    const/high16 v12, 0x41a00000    # 20.0f
 
-    invoke-direct {v0, v10}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
+    invoke-direct {v0, v12}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
 
-    move-result v12
+    move-result v15
 
-    iput v12, v3, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+    iput v15, v3, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
     .line 182
     invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
@@ -601,11 +601,11 @@
 
     const/4 v3, 0x1
 
-    const/high16 v10, 0x41700000    # 15.0f
+    const/high16 v12, 0x41700000    # 15.0f
 
-    const v12, -0x1d1710
+    const v15, -0x1d1710
 
-    invoke-direct {v0, v2, v10, v12, v3}, Lcom/mastermod/survey/GeminiSettings;->label(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    invoke-direct {v0, v2, v12, v15, v3}, Lcom/mastermod/survey/GeminiSettings;->label(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v2
 
@@ -614,7 +614,7 @@
     .line 186
     const-string v2, ""
 
-    invoke-direct {v0, v2, v13, v5, v3}, Lcom/mastermod/survey/GeminiSettings;->label(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    invoke-direct {v0, v2, v13, v9, v3}, Lcom/mastermod/survey/GeminiSettings;->label(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v2
 
@@ -627,21 +627,21 @@
 
     invoke-direct {v0, v3}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
 
-    move-result v5
+    move-result v9
 
-    invoke-direct {v0, v9}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
+    invoke-direct {v0, v10}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
 
-    move-result v10
+    move-result v12
 
     invoke-direct {v0, v3}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
 
     move-result v3
 
-    invoke-direct {v0, v9}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
+    invoke-direct {v0, v10}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
 
-    move-result v9
+    move-result v13
 
-    invoke-virtual {v2, v5, v10, v3, v9}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v2, v9, v12, v3, v13}, Landroid/widget/TextView;->setPadding(IIII)V
 
     .line 188
     iget-object v2, v0, Lcom/mastermod/survey/GeminiSettings;->activeSummary:Landroid/widget/TextView;
@@ -658,21 +658,21 @@
     move-result-object v2
 
     .line 190
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v5, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v9, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 192
-    const/high16 v9, 0x41000000    # 8.0f
+    const/high16 v12, 0x41000000    # 8.0f
 
-    invoke-direct {v0, v9}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
+    invoke-direct {v0, v12}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
 
-    move-result v10
+    move-result v13
 
-    iput v10, v5, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+    iput v13, v9, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
     .line 193
-    invoke-virtual {v1, v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v2, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 195
     new-instance v2, Landroid/widget/Button;
@@ -680,49 +680,49 @@
     invoke-direct {v2, v0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
 
     .line 196
-    const-string v5, "\ud83c\udf10  \u0627\u0644\u0645\u0646\u0635\u0627\u062a \u0648\u0627\u0644\u0645\u0632\u0648\u062f\u0648\u0646 \u2014 \u0627\u0636\u063a\u0637 \u0644\u0644\u0627\u062e\u062a\u064a\u0627\u0631"
+    const-string v9, "\ud83c\udf10  \u0627\u0644\u0645\u0646\u0635\u0627\u062a \u0648\u0627\u0644\u0645\u0632\u0648\u062f\u0648\u0646 \u2014 \u0627\u0636\u063a\u0637 \u0644\u0644\u0627\u062e\u062a\u064a\u0627\u0631"
 
-    invoke-virtual {v2, v5}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v2, v9}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
     .line 197
-    const v5, -0x83c513
+    const v9, -0x83c513
 
-    invoke-direct {v0, v2, v5}, Lcom/mastermod/survey/GeminiSettings;->styleButton(Landroid/widget/Button;I)V
+    invoke-direct {v0, v2, v9}, Lcom/mastermod/survey/GeminiSettings;->styleButton(Landroid/widget/Button;I)V
 
     .line 198
-    new-instance v5, Lcom/mastermod/survey/GeminiSettings$3;
+    new-instance v12, Lcom/mastermod/survey/GeminiSettings$3;
 
-    invoke-direct {v5, v0}, Lcom/mastermod/survey/GeminiSettings$3;-><init>(Lcom/mastermod/survey/GeminiSettings;)V
+    invoke-direct {v12, v0}, Lcom/mastermod/survey/GeminiSettings$3;-><init>(Lcom/mastermod/survey/GeminiSettings;)V
 
-    invoke-virtual {v2, v5}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v2, v12}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 208
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v5, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v12, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 210
-    const/high16 v9, 0x41a00000    # 20.0f
+    const/high16 v13, 0x41a00000    # 20.0f
 
-    invoke-direct {v0, v9}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
+    invoke-direct {v0, v13}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
 
-    move-result v10
+    move-result v15
 
-    iput v10, v5, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+    iput v15, v12, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
     .line 211
-    invoke-virtual {v1, v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v2, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 214
     const-string v2, "\u0627\u0644\u062a\u0631\u062c\u0645\u0629 \u0627\u0644\u062c\u0632\u0626\u064a\u0629"
 
-    const/4 v5, 0x1
+    const/4 v12, 0x1
 
-    const/high16 v9, 0x41700000    # 15.0f
+    const/high16 v13, 0x41700000    # 15.0f
 
-    const v10, -0x1d1710
+    const v15, -0x1d1710
 
-    invoke-direct {v0, v2, v9, v10, v5}, Lcom/mastermod/survey/GeminiSettings;->label(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    invoke-direct {v0, v2, v13, v15, v12}, Lcom/mastermod/survey/GeminiSettings;->label(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v2
 
@@ -736,21 +736,21 @@
     move-result-object v2
 
     .line 216
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v5, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v12, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 218
-    const/high16 v9, 0x41000000    # 8.0f
+    const/high16 v13, 0x41000000    # 8.0f
 
-    invoke-direct {v0, v9}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
+    invoke-direct {v0, v13}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
 
-    move-result v10
+    move-result v15
 
-    iput v10, v5, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+    iput v15, v12, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
     .line 219
-    invoke-virtual {v1, v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v2, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 220
     new-instance v2, Landroid/widget/Button;
@@ -758,144 +758,322 @@
     invoke-direct {v2, v0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
 
     .line 221
-    const-string v5, "\u2702\ufe0f  \u0641\u062a\u062d \u0627\u0644\u0639\u062f\u0633\u0629 \u0627\u0644\u0622\u0646"
+    const-string v12, "\u2702\ufe0f  \u0641\u062a\u062d \u0627\u0644\u0639\u062f\u0633\u0629 \u0627\u0644\u0622\u0646"
 
-    invoke-virtual {v2, v5}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v2, v12}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
     .line 222
-    const v5, -0xdd3aa2
+    const v12, -0xdd3aa2
 
-    invoke-direct {v0, v2, v5}, Lcom/mastermod/survey/GeminiSettings;->styleButton(Landroid/widget/Button;I)V
+    invoke-direct {v0, v2, v12}, Lcom/mastermod/survey/GeminiSettings;->styleButton(Landroid/widget/Button;I)V
 
     .line 223
-    new-instance v5, Lcom/mastermod/survey/GeminiSettings$4;
+    new-instance v12, Lcom/mastermod/survey/GeminiSettings$4;
 
-    invoke-direct {v5, v0}, Lcom/mastermod/survey/GeminiSettings$4;-><init>(Lcom/mastermod/survey/GeminiSettings;)V
+    invoke-direct {v12, v0}, Lcom/mastermod/survey/GeminiSettings$4;-><init>(Lcom/mastermod/survey/GeminiSettings;)V
 
-    invoke-virtual {v2, v5}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v2, v12}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 229
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v5, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v12, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 231
-    const/high16 v9, 0x41a00000    # 20.0f
+    const/high16 v13, 0x41a00000    # 20.0f
 
-    invoke-direct {v0, v9}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
+    invoke-direct {v0, v13}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
 
-    move-result v10
+    move-result v15
 
-    iput v10, v5, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+    iput v15, v12, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
     .line 232
-    invoke-virtual {v1, v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v2, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 235
-    const-string v2, "\u0627\u0644\u0645\u062d\u0627\u062f\u062b\u0629 \u0627\u0644\u0630\u0643\u064a\u0629"
+    const-string v2, "\u062a\u0631\u062c\u0645\u0629 \u0627\u0644\u0635\u0648\u0631 \u0648\u0627\u0644\u0648\u062b\u0627\u0626\u0642 \u0648\u0627\u0644\u0646\u0635\u0648\u0635"
 
-    const/4 v5, 0x1
+    const/4 v12, 0x1
 
-    const/high16 v9, 0x41700000    # 15.0f
+    const/high16 v13, 0x41700000    # 15.0f
 
-    const v10, -0x1d1710
+    const v15, -0x1d1710
 
-    invoke-direct {v0, v2, v9, v10, v5}, Lcom/mastermod/survey/GeminiSettings;->label(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+    invoke-direct {v0, v2, v13, v15, v12}, Lcom/mastermod/survey/GeminiSettings;->label(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v2
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 236
-    const-string v2, "\u0646\u0627\u0641\u0630\u0629 \u062f\u0631\u062f\u0634\u0629 \u0643\u0627\u0645\u0644\u0629 \u0645\u0639 \u0627\u0644\u0646\u0645\u0648\u0630\u062c \u0627\u0644\u0645\u0641\u0639\u0651\u0644 \u2014 \u0623\u0633\u0626\u0644\u0629 \u0639\u0627\u0645\u0629 \u0648\u062a\u0631\u062c\u0645\u0627\u062a \u0645\u0633\u062a\u0642\u0644\u0629"
+    const-string v2, "\u062a\u0631\u062c\u0645\u0629 \u0635\u0648\u0631\u0629 \u0645\u0646 \u0627\u0644\u062c\u0647\u0627\u0632\u060c \u0623\u0648 \u0648\u062b\u064a\u0642\u0629 PDF / DOCX / TXT\u060c \u0623\u0648 \u0646\u0635 \u0645\u0643\u062a\u0648\u0628 \u2014 \u0643\u0644 \u0623\u062f\u0627\u0629 \u062a\u0639\u0645\u0644 \u0648\u062d\u062f\u0647\u0627"
 
     invoke-direct {v0, v2, v3, v8, v11}, Lcom/mastermod/survey/GeminiSettings;->label(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v2
 
     .line 237
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
 
-    invoke-direct {v5, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v12, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     .line 239
-    const/high16 v9, 0x41000000    # 8.0f
+    const/high16 v13, 0x41000000    # 8.0f
 
-    invoke-direct {v0, v9}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
+    invoke-direct {v0, v13}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
+
+    move-result v15
+
+    iput v15, v12, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    .line 240
+    invoke-virtual {v1, v2, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 241
+    new-instance v2, Landroid/widget/LinearLayout;
+
+    invoke-direct {v2, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
+
+    .line 242
+    invoke-virtual {v2, v11}, Landroid/widget/LinearLayout;->setOrientation(I)V
+
+    .line 243
+    const-string v12, "\ud83d\uddbc\ufe0f \u0635\u0648\u0631\u0629"
+
+    const-string v13, "image"
+
+    filled-new-array {v12, v13}, [Ljava/lang/String;
+
+    move-result-object v12
+
+    const-string v13, "\ud83d\udcc4 \u0648\u062b\u064a\u0642\u0629"
+
+    const-string v15, "doc"
+
+    filled-new-array {v13, v15}, [Ljava/lang/String;
+
+    move-result-object v13
+
+    const-string v15, "\u270d\ufe0f \u0646\u0635"
+
+    const-string v3, "text"
+
+    filled-new-array {v15, v3}, [Ljava/lang/String;
+
+    move-result-object v3
+
+    const/4 v15, 0x3
+
+    new-array v15, v15, [[Ljava/lang/String;
+
+    aput-object v12, v15, v11
+
+    const/4 v12, 0x1
+
+    aput-object v13, v15, v12
+
+    const/4 v12, 0x2
+
+    aput-object v3, v15, v12
+
+    .line 244
+    const v3, -0xa61f5
+
+    filled-new-array {v5, v9, v3}, [I
+
+    move-result-object v3
+
+    .line 245
+    move v5, v11
+
+    :goto_30c
+    const/4 v9, 0x3
+
+    if-ge v5, v9, :cond_340
+
+    .line 246
+    aget-object v9, v15, v5
+
+    const/4 v12, 0x1
+
+    aget-object v9, v9, v12
+
+    .line 247
+    new-instance v12, Landroid/widget/Button;
+
+    invoke-direct {v12, v0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
+
+    .line 248
+    aget-object v13, v15, v5
+
+    aget-object v13, v13, v11
+
+    invoke-virtual {v12, v13}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+
+    .line 249
+    aget v13, v3, v5
+
+    invoke-direct {v0, v12, v13}, Lcom/mastermod/survey/GeminiSettings;->styleButton(Landroid/widget/Button;I)V
+
+    .line 250
+    new-instance v13, Lcom/mastermod/survey/GeminiSettings$5;
+
+    invoke-direct {v13, v0, v9}, Lcom/mastermod/survey/GeminiSettings$5;-><init>(Lcom/mastermod/survey/GeminiSettings;Ljava/lang/String;)V
+
+    invoke-virtual {v12, v13}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 261
+    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v9, v11, v7, v14}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    .line 263
+    if-lez v5, :cond_33a
+
+    .line 264
+    invoke-direct {v0, v10}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
+
+    move-result v13
+
+    iput v13, v9, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
+
+    .line 266
+    :cond_33a
+    invoke-virtual {v2, v12, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 245
+    add-int/lit8 v5, v5, 0x1
+
+    goto :goto_30c
+
+    .line 268
+    :cond_340
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v3, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 270
+    const/high16 v5, 0x41a00000    # 20.0f
+
+    invoke-direct {v0, v5}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
 
     move-result v9
 
-    iput v9, v5, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+    iput v9, v3, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
-    .line 240
-    invoke-virtual {v1, v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 271
+    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 241
-    new-instance v2, Landroid/widget/Button;
+    .line 274
+    const-string v2, "\u0627\u0644\u0645\u062d\u0627\u062f\u062b\u0629 \u0627\u0644\u0630\u0643\u064a\u0629"
 
-    invoke-direct {v2, v0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
+    const/4 v3, 0x1
 
-    .line 242
-    const-string v5, "\ud83d\udcac  \u0641\u062a\u062d \u0645\u062d\u0627\u062f\u062b\u0629 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a"
+    const/high16 v5, 0x41700000    # 15.0f
 
-    invoke-virtual {v2, v5}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+    const v9, -0x1d1710
 
-    .line 243
-    const v5, -0xc47d0a
+    invoke-direct {v0, v2, v5, v9, v3}, Lcom/mastermod/survey/GeminiSettings;->label(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
-    invoke-direct {v0, v2, v5}, Lcom/mastermod/survey/GeminiSettings;->styleButton(Landroid/widget/Button;I)V
+    move-result-object v2
 
-    .line 244
-    new-instance v5, Lcom/mastermod/survey/GeminiSettings$5;
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    invoke-direct {v5, v0}, Lcom/mastermod/survey/GeminiSettings$5;-><init>(Lcom/mastermod/survey/GeminiSettings;)V
+    .line 275
+    const-string v2, "\u0646\u0627\u0641\u0630\u0629 \u062f\u0631\u062f\u0634\u0629 \u0643\u0627\u0645\u0644\u0629 \u0645\u0639 \u0627\u0644\u0646\u0645\u0648\u0630\u062c \u0627\u0644\u0645\u0641\u0639\u0651\u0644 \u2014 \u0623\u0633\u0626\u0644\u0629 \u0639\u0627\u0645\u0629 \u0648\u062a\u0631\u062c\u0645\u0627\u062a \u0645\u0633\u062a\u0642\u0644\u0629"
 
-    invoke-virtual {v2, v5}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 253
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v5, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    .line 255
-    const/high16 v6, 0x41a00000    # 20.0f
-
-    invoke-direct {v0, v6}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
-
-    move-result v6
-
-    iput v6, v5, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
-
-    .line 256
-    invoke-virtual {v1, v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 259
-    const-string v2, "\u0627\u0644\u0645\u0641\u062a\u0627\u062d \u0648\u0627\u0644\u0627\u062e\u062a\u064a\u0627\u0631 \u064a\u064f\u062d\u0641\u0638\u0627\u0646 \u062f\u0627\u062e\u0644 \u0627\u0644\u062c\u0647\u0627\u0632 \u0641\u0642\u0637.\n\u0644\u0644\u0623\u0648\u0627\u0645\u0631 \u062f\u0627\u062e\u0644 \u0627\u0644\u0634\u0627\u062a: /\u0646\u0645\u0627\u0630\u062c \u2014 /\u0645\u0648\u062f\u064a\u0644 \u0631\u0642\u0645 \u2014 /\u062a\u0644\u0642\u0627\u0626\u064a\nMagic Translation \u2014 \u0627\u0644\u0625\u0635\u062f\u0627\u0631 8.0"
+    const/high16 v3, 0x41300000    # 11.0f
 
     invoke-direct {v0, v2, v3, v8, v11}, Lcom/mastermod/survey/GeminiSettings;->label(Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v2
 
-    .line 262
+    .line 276
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v3, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 278
+    const/high16 v5, 0x41000000    # 8.0f
+
+    invoke-direct {v0, v5}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
+
+    move-result v5
+
+    iput v5, v3, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    .line 279
+    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 280
+    new-instance v2, Landroid/widget/Button;
+
+    invoke-direct {v2, v0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
+
+    .line 281
+    const-string v3, "\ud83d\udcac  \u0641\u062a\u062d \u0645\u062d\u0627\u062f\u062b\u0629 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a"
+
+    invoke-virtual {v2, v3}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+
+    .line 282
+    const v3, -0xc47d0a
+
+    invoke-direct {v0, v2, v3}, Lcom/mastermod/survey/GeminiSettings;->styleButton(Landroid/widget/Button;I)V
+
+    .line 283
+    new-instance v3, Lcom/mastermod/survey/GeminiSettings$6;
+
+    invoke-direct {v3, v0}, Lcom/mastermod/survey/GeminiSettings$6;-><init>(Lcom/mastermod/survey/GeminiSettings;)V
+
+    invoke-virtual {v2, v3}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 292
+    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v3, v6, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 294
+    const/high16 v5, 0x41a00000    # 20.0f
+
+    invoke-direct {v0, v5}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
+
+    move-result v5
+
+    iput v5, v3, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
+
+    .line 295
+    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 298
+    const-string v2, "\u0627\u0644\u0645\u0641\u062a\u0627\u062d \u0648\u0627\u0644\u0627\u062e\u062a\u064a\u0627\u0631 \u064a\u064f\u062d\u0641\u0638\u0627\u0646 \u062f\u0627\u062e\u0644 \u0627\u0644\u062c\u0647\u0627\u0632 \u0641\u0642\u0637.\n\u0644\u0644\u0623\u0648\u0627\u0645\u0631 \u062f\u0627\u062e\u0644 \u0627\u0644\u0634\u0627\u062a: /\u0646\u0645\u0627\u0630\u062c \u2014 /\u0645\u0648\u062f\u064a\u0644 \u0631\u0642\u0645 \u2014 /\u062a\u0644\u0642\u0627\u0626\u064a\nMagic Translation \u2014 \u0627\u0644\u0625\u0635\u062f\u0627\u0631 8.0"
+
+    const/high16 v3, 0x41300000    # 11.0f
+
+    invoke-direct {v0, v2, v3, v8, v11}, Lcom/mastermod/survey/GeminiSettings;->label(Ljava/lang/String;FIZ)Landroid/widget/TextView;
+
+    move-result-object v2
+
+    .line 301
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 264
+    .line 303
     invoke-virtual {v0, v4}, Lcom/mastermod/survey/GeminiSettings;->setContentView(Landroid/view/View;)V
 
-    .line 265
+    .line 304
     invoke-direct/range {p0 .. p0}, Lcom/mastermod/survey/GeminiSettings;->refreshActive()V
 
-    .line 266
+    .line 305
     return-void
 .end method
 
 .method private chosenModel()Ljava/lang/String;
     .registers 3
 
-    .line 307
+    .line 346
     sget-object v0, Lcom/mastermod/survey/GeminiChat;->prefModel:Ljava/lang/String;
 
-    .line 308
+    .line 347
     if-eqz v0, :cond_a
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -971,25 +1149,25 @@
 .method private makeRadio(Ljava/lang/String;)Landroid/widget/RadioButton;
     .registers 6
 
-    .line 280
+    .line 319
     new-instance v0, Landroid/widget/RadioButton;
 
     invoke-direct {v0, p0}, Landroid/widget/RadioButton;-><init>(Landroid/content/Context;)V
 
-    .line 281
+    .line 320
     invoke-virtual {v0, p1}, Landroid/widget/RadioButton;->setText(Ljava/lang/CharSequence;)V
 
-    .line 282
+    .line 321
     const p1, -0x1d1710
 
     invoke-virtual {v0, p1}, Landroid/widget/RadioButton;->setTextColor(I)V
 
-    .line 283
+    .line 322
     const/high16 p1, 0x41480000    # 12.5f
 
     invoke-virtual {v0, p1}, Landroid/widget/RadioButton;->setTextSize(F)V
 
-    .line 284
+    .line 323
     const/high16 p1, 0x40c00000    # 6.0f
 
     invoke-direct {p0, p1}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
@@ -1012,70 +1190,70 @@
 
     invoke-virtual {v0, v1, v3, p1, v2}, Landroid/widget/RadioButton;->setPadding(IIII)V
 
-    .line 285
+    .line 324
     return-object v0
 .end method
 
 .method private pingModel(Ljava/lang/String;Ljava/lang/String;)I
     .registers 7
 
-    .line 423
+    .line 462
     :try_start_0
     new-instance v0, Lorg/json/JSONObject;
 
     invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
 
-    .line 424
+    .line 463
     const-string v1, "text"
 
     const-string v2, "\u0645\u0631\u062d\u0628\u0627"
 
     invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 425
+    .line 464
     new-instance v1, Lorg/json/JSONArray;
 
     invoke-direct {v1}, Lorg/json/JSONArray;-><init>()V
 
-    .line 426
+    .line 465
     invoke-virtual {v1, v0}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    .line 427
+    .line 466
     new-instance v0, Lorg/json/JSONObject;
 
     invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
 
-    .line 428
+    .line 467
     const-string v2, "role"
 
     const-string v3, "user"
 
     invoke-virtual {v0, v2, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 429
+    .line 468
     const-string v2, "parts"
 
     invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 430
+    .line 469
     new-instance v1, Lorg/json/JSONArray;
 
     invoke-direct {v1}, Lorg/json/JSONArray;-><init>()V
 
-    .line 431
+    .line 470
     invoke-virtual {v1, v0}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    .line 432
+    .line 471
     new-instance v0, Lorg/json/JSONObject;
 
     invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
 
-    .line 433
+    .line 472
     const-string v2, "contents"
 
     invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 435
+    .line 474
     new-instance v1, Lokhttp3/Request$Builder;
 
     invoke-direct {v1}, Lokhttp3/Request$Builder;-><init>()V
@@ -1108,14 +1286,14 @@
 
     move-result-object p1
 
-    .line 436
+    .line 475
     invoke-virtual {v1, p1}, Lokhttp3/Request$Builder;->url(Ljava/lang/String;)Lokhttp3/Request$Builder;
 
     move-result-object p1
 
     sget-object p2, Lokhttp3/RequestBody;->Companion:Lokhttp3/RequestBody$Companion;
 
-    .line 438
+    .line 477
     invoke-virtual {v0}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
 
     move-result-object v0
@@ -1130,12 +1308,12 @@
 
     move-result-object p1
 
-    .line 439
+    .line 478
     invoke-virtual {p1}, Lokhttp3/Request$Builder;->build()Lokhttp3/Request;
 
     move-result-object p1
 
-    .line 440
+    .line 479
     sget-object p2, Lcom/mastermod/survey/GeminiChat;->CLIENT:Lokhttp3/OkHttpClient;
 
     invoke-virtual {p2, p1}, Lokhttp3/OkHttpClient;->newCall(Lokhttp3/Request;)Lokhttp3/Call;
@@ -1148,7 +1326,7 @@
     :try_end_7b
     .catchall {:try_start_0 .. :try_end_7b} :catchall_88
 
-    .line 442
+    .line 481
     :try_start_7b
     invoke-virtual {p1}, Lokhttp3/Response;->code()I
 
@@ -1156,29 +1334,29 @@
     :try_end_7f
     .catchall {:try_start_7b .. :try_end_7f} :catchall_83
 
-    .line 444
+    .line 483
     :try_start_7f
     invoke-virtual {p1}, Lokhttp3/Response;->close()V
 
-    .line 442
+    .line 481
     return p2
 
-    .line 444
+    .line 483
     :catchall_83
     move-exception p2
 
     invoke-virtual {p1}, Lokhttp3/Response;->close()V
 
-    .line 445
+    .line 484
     throw p2
     :try_end_88
     .catchall {:try_start_7f .. :try_end_88} :catchall_88
 
-    .line 446
+    .line 485
     :catchall_88
     move-exception p1
 
-    .line 447
+    .line 486
     const/4 p1, 0x0
 
     return p1
@@ -1187,7 +1365,7 @@
 .method private pingModelsList(Ljava/lang/String;)I
     .registers 5
 
-    .line 406
+    .line 445
     :try_start_0
     new-instance v0, Lokhttp3/Request$Builder;
 
@@ -1211,22 +1389,22 @@
 
     move-result-object p1
 
-    .line 407
+    .line 446
     invoke-virtual {v0, p1}, Lokhttp3/Request$Builder;->url(Ljava/lang/String;)Lokhttp3/Request$Builder;
 
     move-result-object p1
 
-    .line 408
+    .line 447
     invoke-virtual {p1}, Lokhttp3/Request$Builder;->get()Lokhttp3/Request$Builder;
 
     move-result-object p1
 
-    .line 409
+    .line 448
     invoke-virtual {p1}, Lokhttp3/Request$Builder;->build()Lokhttp3/Request;
 
     move-result-object p1
 
-    .line 410
+    .line 449
     sget-object v0, Lcom/mastermod/survey/GeminiChat;->CLIENT:Lokhttp3/OkHttpClient;
 
     invoke-virtual {v0, p1}, Lokhttp3/OkHttpClient;->newCall(Lokhttp3/Request;)Lokhttp3/Call;
@@ -1239,7 +1417,7 @@
     :try_end_2e
     .catchall {:try_start_0 .. :try_end_2e} :catchall_3b
 
-    .line 412
+    .line 451
     :try_start_2e
     invoke-virtual {p1}, Lokhttp3/Response;->code()I
 
@@ -1247,29 +1425,29 @@
     :try_end_32
     .catchall {:try_start_2e .. :try_end_32} :catchall_36
 
-    .line 414
+    .line 453
     :try_start_32
     invoke-virtual {p1}, Lokhttp3/Response;->close()V
 
-    .line 412
+    .line 451
     return v0
 
-    .line 414
+    .line 453
     :catchall_36
     move-exception v0
 
     invoke-virtual {p1}, Lokhttp3/Response;->close()V
 
-    .line 415
+    .line 454
     throw v0
     :try_end_3b
     .catchall {:try_start_32 .. :try_end_3b} :catchall_3b
 
-    .line 416
+    .line 455
     :catchall_3b
     move-exception p1
 
-    .line 417
+    .line 456
     const/4 p1, 0x0
 
     return p1
@@ -1278,13 +1456,13 @@
 .method private refreshActive()V
     .registers 6
 
-    .line 318
+    .line 357
     :try_start_0
     invoke-static {p0}, Lcom/mastermod/survey/ProviderStore;->getActive(Landroid/content/Context;)Lcom/mastermod/survey/ProviderStore$Provider;
 
     move-result-object v0
 
-    .line 319
+    .line 358
     iget-object v1, v0, Lcom/mastermod/survey/ProviderStore$Provider;->model:Ljava/lang/String;
 
     if-eqz v1, :cond_13
@@ -1301,7 +1479,7 @@
 
     goto :goto_26
 
-    .line 320
+    .line 359
     :cond_13
     const-string v1, "auto"
 
@@ -1324,7 +1502,7 @@
 
     move-result-object v1
 
-    .line 321
+    .line 360
     :goto_26
     iget-object v2, p0, Lcom/mastermod/survey/GeminiSettings;->activeSummary:Landroid/widget/TextView;
 
@@ -1362,14 +1540,14 @@
     :try_end_4a
     .catchall {:try_start_0 .. :try_end_4a} :catchall_4b
 
-    .line 323
+    .line 362
     goto :goto_4c
 
-    .line 322
+    .line 361
     :catchall_4b
     move-exception v0
 
-    .line 324
+    .line 363
     :goto_4c
     return-void
 .end method
@@ -1377,7 +1555,7 @@
 .method private runTest()V
     .registers 6
 
-    .line 338
+    .line 377
     iget-object v0, p0, Lcom/mastermod/survey/GeminiSettings;->keyInput:Landroid/widget/EditText;
 
     invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
@@ -1392,12 +1570,12 @@
 
     move-result-object v0
 
-    .line 339
+    .line 378
     invoke-direct {p0}, Lcom/mastermod/survey/GeminiSettings;->chosenModel()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 340
+    .line 379
     const-string v2, "\ud83d\udfe1  \u062c\u0627\u0631\u064d \u0627\u062e\u062a\u0628\u0627\u0631 \u0627\u0644\u0627\u062a\u0635\u0627\u0644 ..."
 
     const v3, -0x21976
@@ -1406,26 +1584,26 @@
 
     invoke-direct {p0, v4, v2, v3}, Lcom/mastermod/survey/GeminiSettings;->setStatus(ILjava/lang/String;I)V
 
-    .line 341
+    .line 380
     new-instance v2, Ljava/lang/Thread;
 
-    new-instance v3, Lcom/mastermod/survey/GeminiSettings$7;
+    new-instance v3, Lcom/mastermod/survey/GeminiSettings$8;
 
-    invoke-direct {v3, p0, v0, v1}, Lcom/mastermod/survey/GeminiSettings$7;-><init>(Lcom/mastermod/survey/GeminiSettings;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct {v3, p0, v0, v1}, Lcom/mastermod/survey/GeminiSettings$8;-><init>(Lcom/mastermod/survey/GeminiSettings;Ljava/lang/String;Ljava/lang/String;)V
 
     invoke-direct {v2, v3}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
 
-    .line 401
+    .line 440
     invoke-virtual {v2}, Ljava/lang/Thread;->start()V
 
-    .line 402
+    .line 441
     return-void
 .end method
 
 .method private saveNow()V
     .registers 2
 
-    .line 312
+    .line 351
     iget-object v0, p0, Lcom/mastermod/survey/GeminiSettings;->keyInput:Landroid/widget/EditText;
 
     invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
@@ -1440,79 +1618,79 @@
 
     move-result-object v0
 
-    .line 313
+    .line 352
     invoke-static {v0}, Lcom/mastermod/survey/GeminiChat;->applyKey(Ljava/lang/String;)V
 
-    .line 314
+    .line 353
     return-void
 .end method
 
 .method private setDot(I)V
     .registers 4
 
-    .line 289
+    .line 328
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 290
+    .line 329
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
 
-    .line 291
+    .line 330
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 292
+    .line 331
     iget-object p1, p0, Lcom/mastermod/survey/GeminiSettings;->statusDot:Landroid/view/View;
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 293
+    .line 332
     return-void
 .end method
 
 .method private setStatus(ILjava/lang/String;I)V
     .registers 5
 
-    .line 296
-    new-instance v0, Lcom/mastermod/survey/GeminiSettings$6;
+    .line 335
+    new-instance v0, Lcom/mastermod/survey/GeminiSettings$7;
 
-    invoke-direct {v0, p0, p1, p2, p3}, Lcom/mastermod/survey/GeminiSettings$6;-><init>(Lcom/mastermod/survey/GeminiSettings;ILjava/lang/String;I)V
+    invoke-direct {v0, p0, p1, p2, p3}, Lcom/mastermod/survey/GeminiSettings$7;-><init>(Lcom/mastermod/survey/GeminiSettings;ILjava/lang/String;I)V
 
     invoke-virtual {p0, v0}, Lcom/mastermod/survey/GeminiSettings;->runOnUiThread(Ljava/lang/Runnable;)V
 
-    .line 304
+    .line 343
     return-void
 .end method
 
 .method private styleButton(Landroid/widget/Button;I)V
     .registers 6
 
-    .line 269
+    .line 308
     const/4 v0, -0x1
 
     invoke-virtual {p1, v0}, Landroid/widget/Button;->setTextColor(I)V
 
-    .line 270
+    .line 309
     const/high16 v0, 0x41500000    # 13.0f
 
     invoke-virtual {p1, v0}, Landroid/widget/Button;->setTextSize(F)V
 
-    .line 271
+    .line 310
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Landroid/widget/Button;->setAllCaps(Z)V
 
-    .line 272
+    .line 311
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 273
+    .line 312
     invoke-virtual {v0, p2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 274
+    .line 313
     const/high16 p2, 0x41400000    # 12.0f
 
     invoke-direct {p0, p2}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
@@ -1523,10 +1701,10 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 275
+    .line 314
     invoke-virtual {p1, v0}, Landroid/widget/Button;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 276
+    .line 315
     const/high16 v0, 0x41000000    # 8.0f
 
     invoke-direct {p0, v0}, Lcom/mastermod/survey/GeminiSettings;->dp(F)I
@@ -1547,7 +1725,7 @@
 
     invoke-virtual {p1, v1, v2, v0, p2}, Landroid/widget/Button;->setPadding(IIII)V
 
-    .line 277
+    .line 316
     return-void
 .end method
 
@@ -1614,23 +1792,23 @@
 .method protected onResume()V
     .registers 2
 
-    .line 328
+    .line 367
     invoke-super {p0}, Landroid/app/Activity;->onResume()V
 
-    .line 330
+    .line 369
     :try_start_3
     invoke-direct {p0}, Lcom/mastermod/survey/GeminiSettings;->refreshActive()V
     :try_end_6
     .catchall {:try_start_3 .. :try_end_6} :catchall_7
 
-    .line 332
+    .line 371
     goto :goto_8
 
-    .line 331
+    .line 370
     :catchall_7
     move-exception v0
 
-    .line 333
+    .line 372
     :goto_8
     return-void
 .end method

@@ -231,6 +231,45 @@ public final class GeminiSettings extends Activity {
         lensLp.bottomMargin = dp(20);
         root.addView(lensBtn, lensLp);
 
+        // ---- image / document / text translation ----
+        root.addView(label("ترجمة الصور والوثائق والنصوص", 15, 0xFFE2E8F0, true));
+        TextView fileHint = label("ترجمة صورة من الجهاز، أو وثيقة PDF / DOCX / TXT، أو نص مكتوب — كل أداة تعمل وحدها", 11, 0xFF64748B, false);
+        LinearLayout.LayoutParams fhLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        fhLp.bottomMargin = dp(8);
+        root.addView(fileHint, fhLp);
+        LinearLayout fileRow = new LinearLayout(this);
+        fileRow.setOrientation(LinearLayout.HORIZONTAL);
+        String[][] tools = {{"🖼️ صورة", "image"}, {"📄 وثيقة", "doc"}, {"✍️ نص", "text"}};
+        int[] toolColors = {0xFF0EA5E9, 0xFF7C3AED, 0xFFF59E0B};
+        for (int i = 0; i < tools.length; i++) {
+            final String mode = tools[i][1];
+            Button tb = new Button(this);
+            tb.setText(tools[i][0]);
+            styleButton(tb, toolColors[i]);
+            tb.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    try {
+                        Intent i = new Intent(GeminiSettings.this, TranslateActivity.class);
+                        i.putExtra(TranslateActivity.EXTRA_MODE, mode);
+                        startActivity(i);
+                    } catch (Throwable ignored) {
+                    }
+                }
+            });
+            LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
+                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            if (i > 0) {
+                tlp.leftMargin = dp(6);
+            }
+            fileRow.addView(tb, tlp);
+        }
+        LinearLayout.LayoutParams frLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        frLp.bottomMargin = dp(20);
+        root.addView(fileRow, frLp);
+
         // ---- AI chat window ----
         root.addView(label("المحادثة الذكية", 15, 0xFFE2E8F0, true));
         TextView chatHint = label("نافذة دردشة كاملة مع النموذج المفعّل — أسئلة عامة وترجمات مستقلة", 11, 0xFF64748B, false);

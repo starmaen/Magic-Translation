@@ -20,13 +20,22 @@
 # instance fields
 .field final synthetic this$0:Lcom/mastermod/survey/GeminiSettings;
 
+.field final synthetic val$mode:Ljava/lang/String;
+
 
 # direct methods
-.method constructor <init>(Lcom/mastermod/survey/GeminiSettings;)V
-    .registers 2
+.method constructor <init>(Lcom/mastermod/survey/GeminiSettings;Ljava/lang/String;)V
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 244
+    .line 250
     iput-object p1, p0, Lcom/mastermod/survey/GeminiSettings$5;->this$0:Lcom/mastermod/survey/GeminiSettings;
+
+    iput-object p2, p0, Lcom/mastermod/survey/GeminiSettings$5;->val$mode:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -36,24 +45,40 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 2
+    .registers 4
 
-    .line 248
+    .line 254
     :try_start_0
-    iget-object p1, p0, Lcom/mastermod/survey/GeminiSettings$5;->this$0:Lcom/mastermod/survey/GeminiSettings;
+    new-instance p1, Landroid/content/Intent;
 
-    invoke-static {p1}, Lcom/mastermod/survey/ChatWindow;->show(Landroid/content/Context;)V
-    :try_end_5
-    .catchall {:try_start_0 .. :try_end_5} :catchall_6
+    iget-object v0, p0, Lcom/mastermod/survey/GeminiSettings$5;->this$0:Lcom/mastermod/survey/GeminiSettings;
 
-    .line 250
-    goto :goto_7
+    const-class v1, Lcom/mastermod/survey/TranslateActivity;
 
-    .line 249
-    :catchall_6
+    invoke-direct {p1, v0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    .line 255
+    const-string v0, "mode"
+
+    iget-object v1, p0, Lcom/mastermod/survey/GeminiSettings$5;->val$mode:Ljava/lang/String;
+
+    invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+
+    .line 256
+    iget-object v0, p0, Lcom/mastermod/survey/GeminiSettings$5;->this$0:Lcom/mastermod/survey/GeminiSettings;
+
+    invoke-virtual {v0, p1}, Lcom/mastermod/survey/GeminiSettings;->startActivity(Landroid/content/Intent;)V
+    :try_end_15
+    .catchall {:try_start_0 .. :try_end_15} :catchall_16
+
+    .line 258
+    goto :goto_17
+
+    .line 257
+    :catchall_16
     move-exception p1
 
-    .line 251
-    :goto_7
+    .line 259
+    :goto_17
     return-void
 .end method
